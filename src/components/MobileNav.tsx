@@ -31,7 +31,17 @@ import { gsap, useGSAP, reduced } from '@/components/motion/gsap';
 
 interface NavItem { label: string; href: string }
 
-export function MobileNav({ nav, ctaText, ctaHref }: { nav: NavItem[]; ctaText: string; ctaHref: string }) {
+export function MobileNav({
+  nav,
+  ctaText,
+  ctaHref,
+  demoCta,
+}: {
+  nav: NavItem[];
+  ctaText: string;
+  ctaHref: string;
+  demoCta?: { label: string; href: string };
+}) {
   const [open, setOpen] = useState(false);
   // Campaign page: same button, campaign link and label.
   const campaign = blackFridayCta(usePathname());
@@ -148,13 +158,24 @@ export function MobileNav({ nav, ctaText, ctaHref }: { nav: NavItem[]; ctaText: 
           <a
             data-nav-tail
             href={campaign?.href ?? ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(campaign ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             onClick={close}
             className="btn btn-primary w-full justify-center py-4 text-base"
           >
             {campaign?.label ?? ctaText}
           </a>
+          {demoCta && !campaign && (
+            <a
+              data-nav-tail
+              href={demoCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+              className="btn btn-ghost w-full justify-center py-4 text-base mt-3"
+            >
+              {demoCta.label}
+            </a>
+          )}
           <p data-nav-tail className="mt-4 text-center text-xs text-muted-dark">
             No code. No app. No friction.
           </p>

@@ -15,6 +15,7 @@ import { SITE_URL, ORG_ID } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const CALENDLY = calendlyHref('features');
 
@@ -212,17 +213,7 @@ export default function FeaturesPage() {
             capability reference, grouped into five pillars.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Book a Demo
-            </a>
-            <Link href="/#demo" className="btn btn-ghost">
-              Try the live demo
-            </Link>
+            <StartFreeCtas campaign={'features'} />
           </div>
 
           {/* Pillar jump chips — scannable index of the five pillars. */}
@@ -378,17 +369,7 @@ export default function FeaturesPage() {
             See every capability on your own catalog.
           </h2>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary px-8 py-4 text-base"
-            >
-              Book a Demo
-            </a>
-            <Link href="/#demo" className="btn btn-ghost px-8 py-4 text-base">
-              Try the live demo
-            </Link>
+            <StartFreeCtas campaign={'features'} primaryClassName="btn btn-primary px-8 py-4 text-base" secondaryClassName="btn btn-ghost px-8 py-4 text-base" />
           </div>
           <p className="mt-6 text-sm text-muted-dark">
             Or explore{" "}

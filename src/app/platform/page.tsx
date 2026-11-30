@@ -1,3 +1,4 @@
+import { CtaLink } from '@/components/CtaLink';
 import Link from "next/link";
 import {
   LayoutPanelTop,
@@ -205,19 +206,14 @@ export default function PlatformPage() {
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center reveal">
             {c.hero.primaryCta && (
-              <a
-                href={c.hero.primaryCta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
+              <CtaLink href={c.hero.primaryCta.href} className="btn btn-primary">
                 {ctaLabel(c.hero.primaryCta)}
-              </a>
+              </CtaLink>
             )}
             {c.hero.secondaryCta && (
-              <Link href={c.hero.secondaryCta.href} className="btn btn-ghost">
+              <CtaLink href={c.hero.secondaryCta.href} className="btn btn-ghost">
                 {ctaLabel(c.hero.secondaryCta)}
-              </Link>
+              </CtaLink>
             )}
           </div>
 
@@ -496,7 +492,7 @@ export default function PlatformPage() {
       {/* CTA BAND */}
       <CTABand
         headline={c.cta.title}
-        ctaLabel={ctaLabel(c.cta.primaryCta) || "Book a Demo"}
+        ctaLabel={ctaLabel(c.cta.primaryCta) || undefined} campaign="platform-cta-band"
       />
     </>
   );

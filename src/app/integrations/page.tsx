@@ -26,6 +26,7 @@ import { homeContent } from '@/lib/content';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const SITE_URL =
   process.env.SITE_URL ?? 'https://team-website-moj7aqqd.sites.tyashin.com';
@@ -125,15 +126,7 @@ export default function IntegrationsIndexPage() {
               re-platforming, no app for your shoppers.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={calendlyHref('integrations')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                Book a Demo
-              </a>
-              <Link href="/#demo" className="btn btn-ghost">Try the live demo</Link>
+              <StartFreeCtas campaign={'integrations'} />
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <ShopifyAppNote text="New: Thridify is live on the Shopify App Store." />

@@ -98,7 +98,7 @@ export default function ContactPage() {
       </section>
 
       {/* CTA BAND — the one primary CTA, for visitors who skip the form. */}
-      <CTABand headline="Prefer to talk it through live?" />
+      <CTABand headline="Prefer to talk it through live?" campaign="contact-cta-band" demoOnly />
     </>
   );
 }

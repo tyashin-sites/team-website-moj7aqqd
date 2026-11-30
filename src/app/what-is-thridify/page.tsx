@@ -12,6 +12,7 @@ import { SectionIndex } from '@/components/SectionIndex';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const CALENDLY = calendlyHref('what-is-thridify');
 const CANONICAL = '/what-is-thridify';
@@ -170,10 +171,7 @@ export default function WhatIsThridifyPage() {
         <h1 className="tt-1 max-w-4xl">What is Thridify?</h1>
         <p className="mt-6 max-w-[65ch] text-foreground/80 leading-relaxed">{CANONICAL_DESCRIPTION}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Book a Demo
-          </a>
-          <Link href="/#demo" className="btn btn-ghost">Try the live demo</Link>
+          <StartFreeCtas campaign={'what-is-thridify'} />
         </div>
       </section>
 

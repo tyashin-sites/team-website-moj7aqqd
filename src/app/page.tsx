@@ -1,3 +1,5 @@
+import { CtaLink } from '@/components/CtaLink';
+import { START_FREE_LABEL, signupHref } from '@/lib/signup';
 import Link from 'next/link';
 import { ShopifyAppNote } from '@/components/ShopifyAppNote';
 import { WooCommercePluginNote } from '@/components/WooCommercePluginNote';
@@ -73,22 +75,23 @@ export default function HomePage() {
             <h1 data-hero="title" className="tt-display text-paper">{home.hero.title}</h1>
             <p data-hero="lead" className="lead max-w-xl">{home.hero.subtitle}</p>
             <div data-hero="ctas" className="mt-10 flex flex-wrap gap-4">
-              <a
-                href={home.hero.primaryCta?.href ?? calendlyHref('home')}
-                target="_blank"
-                rel="noopener noreferrer"
+              <CtaLink
+                href={home.hero.primaryCta?.href ?? signupHref('home')}
                 className="btn btn-primary px-7 py-4 text-base"
               >
-                {ctaLabel(home.hero.primaryCta) || 'Book a Demo'}
-              </a>
+                {ctaLabel(home.hero.primaryCta) || START_FREE_LABEL}
+              </CtaLink>
               {home.hero.secondaryCta && (
-                <Link
+                <CtaLink
                   href={home.hero.secondaryCta.href}
                   className="btn btn-ghost px-7 py-4 text-base"
                 >
                   {ctaLabel(home.hero.secondaryCta)}
-                </Link>
+                </CtaLink>
               )}
+              <p className="basis-full text-sm text-paper/70">
+                Free plan, no card needed. Pick a ready-made 3D experience and make it yours.
+              </p>
             </div>
           </div>
           {/* The HeroObject IS the live demo (§9 no-gate secondary CTA target).
@@ -280,7 +283,7 @@ export default function HomePage() {
       )}
 
       {/* 9. CTA BAND (§7.7). */}
-      <CTABand headline={home.cta.title} ctaLabel={ctaLabel(home.cta.primaryCta) || 'Book a Demo'} />
+      <CTABand headline={home.cta.title} ctaLabel={ctaLabel(home.cta.primaryCta) || undefined} campaign="home-cta-band" />
     </>
   );
 }

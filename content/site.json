@@ -28,7 +28,11 @@
       }
     ],
     "cta": {
-      "label": "Book a Demo",
+      "label": "Start free",
+      "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=header"
+    },
+    "demoCta": {
+      "label": "Book a demo",
       "href": "https://calendly.com/hello-thridify/30min"
     }
   },
@@ -39,12 +43,12 @@
         "title": "Reimagine how the world experiences your products.",
         "subtitle": "Empower customers to decide faster, engage deeper, and buy with confidence — in interactive 3D and AR, no code required.",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=home"
         },
         "secondaryCta": {
-          "text": "Try the live demo",
-          "href": "#demo"
+          "text": "Book a demo",
+          "href": "https://calendly.com/hello-thridify/30min"
         }
       },
       "clients": {
@@ -179,8 +183,8 @@
       "cta": {
         "title": "Ready to retire flat product pages?",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=home-cta-band"
         }
       }
     },
@@ -190,12 +194,12 @@
         "title": "Five modules. One immersive commerce stack.",
         "subtitle": "Viewer, configurator, AR, done-for-you 3D modelling and analytics — one no-code layer that ships in days.",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=platform"
         },
         "secondaryCta": {
-          "text": "Try the live demo",
-          "href": "/#demo"
+          "text": "Book a demo",
+          "href": "https://calendly.com/hello-thridify/30min"
         }
       },
       "products": {
@@ -257,8 +261,8 @@
       "cta": {
         "title": "See your top SKU rebuilt in 3D — live.",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=platform-cta-band"
         }
       }
     },
@@ -335,8 +339,8 @@
       "cta": {
         "title": "Bring us one product. We'll show you the difference.",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=about-cta-band"
         }
       }
     },
@@ -417,12 +421,12 @@
         "title": "Don't see your category?",
         "subtitle": "If it has a SKU, we can make it interactive. Tell us what you sell.",
         "primaryCta": {
-          "text": "Book a Demo",
-          "href": "https://calendly.com/hello-thridify/30min"
+          "text": "Start free",
+          "href": "https://admin.thridify.com/signup?utm_source=website&utm_medium=cta&utm_campaign=industries-cta-band"
         },
         "secondaryCta": {
-          "text": "Try the live demo",
-          "href": "/#demo"
+          "text": "Book a demo",
+          "href": "https://calendly.com/hello-thridify/30min"
         }
       }
     },

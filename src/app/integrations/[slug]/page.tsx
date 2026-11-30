@@ -46,6 +46,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ORG_ID } from "@/lib/schema";
 import { calendlyHref } from '@/lib/calendly';
 import { getInstallGuide } from '@/lib/integration-install-guides';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 // Pillar icons for the rich capability groups (Shopify).
 const PILLAR_ICON: Record<PillarId, LucideIcon> = {
@@ -626,17 +627,7 @@ export default async function IntegrationPage({
             Add 3D & AR to your {it.name} store — live.
           </h2>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary px-8 py-4 text-base"
-            >
-              Book a Demo
-            </a>
-            <Link href="/#demo" className="btn btn-ghost px-8 py-4 text-base">
-              Try the live demo
-            </Link>
+            <StartFreeCtas campaign={'integrations'} primaryClassName="btn btn-primary px-8 py-4 text-base" secondaryClassName="btn btn-ghost px-8 py-4 text-base" />
           </div>
         </div>
       </section>

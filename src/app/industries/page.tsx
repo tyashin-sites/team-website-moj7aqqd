@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CtaLink } from '@/components/CtaLink';
 import { ArrowRight } from 'lucide-react';
 import { industriesContent, homeContent } from '@/lib/content';
 import { INDUSTRIES } from '@/lib/industries';
@@ -7,6 +8,7 @@ import { ctaLabel } from '@/lib/cta';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const SITE_URL =
   process.env.SITE_URL ?? 'https://team-website-moj7aqqd.sites.tyashin.com';
@@ -58,17 +60,7 @@ export default function IndustriesPage() {
             <h1 className="tt-display">{page.hero.title}</h1>
             <p className="mt-7 lead max-w-2xl">{page.hero.subtitle}</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={calendlyHref('industries')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                Book a Demo
-              </a>
-              <Link href="/#demo" className="btn btn-ghost">
-                Try the live demo
-              </Link>
+              <StartFreeCtas campaign={'industries'} />
             </div>
           </div>
 
@@ -142,21 +134,19 @@ export default function IndustriesPage() {
                 <p className="mt-5 text-lg text-muted-dark leading-relaxed">{page.cta.subtitle}</p>
               )}
               <div className="mt-9 flex flex-wrap gap-3">
-                <a
+                <CtaLink
                   href={page.cta.primaryCta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-paper text-ink font-semibold hover:bg-primary hover:text-primary-contrast transition-colors"
                 >
                   {ctaLabel(page.cta.primaryCta)} <ArrowRight className="w-4 h-4" aria-hidden />
-                </a>
+                </CtaLink>
                 {page.cta.secondaryCta && (
-                  <Link
+                  <CtaLink
                     href={page.cta.secondaryCta.href}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper/30 text-paper font-semibold hover:bg-paper/10 transition-colors"
                   >
                     {ctaLabel(page.cta.secondaryCta)}
-                  </Link>
+                  </CtaLink>
                 )}
               </div>
             </div>

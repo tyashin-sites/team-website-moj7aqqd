@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * HeaderCta — the header's booking button (desktop). A client leaf only so it
+ * HeaderCta — the header's primary button (desktop, "Start free"). A client leaf only so it
  * can read the path: on the campaign page it carries the campaign link and
  * label (src/lib/black-friday.ts), everywhere else the site-wide ones.
  */
@@ -14,8 +14,7 @@ export function HeaderCta({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={campaign?.href ?? href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(campaign ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="hidden md:inline-flex btn btn-primary"
     >
       {campaign ? (

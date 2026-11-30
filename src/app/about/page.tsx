@@ -184,7 +184,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA BAND */}
-      <CTABand headline={d.cta.title} ctaLabel={ctaLabel(d.cta.primaryCta) || 'Book a Demo'} />
+      <CTABand headline={d.cta.title} ctaLabel={ctaLabel(d.cta.primaryCta) || undefined} campaign="about-cta-band" />
     </>
   );
 }

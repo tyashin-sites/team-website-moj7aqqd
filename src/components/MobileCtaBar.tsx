@@ -1,18 +1,18 @@
 'use client';
 
 /**
- * MobileCtaBar — DESIGN-SPEC §9: sticky bottom "Book a Demo" bar on mobile,
+ * MobileCtaBar — DESIGN-SPEC §9: sticky bottom "Start free" bar on mobile,
  * appearing once the visitor has scrolled 50% of the page. Mobile-only
- * (hidden md+), single Calendly CTA (the one primary CTA sitewide).
+ * (hidden md+), single CTA: the admin sign-up (the one primary CTA sitewide).
  * Slide-up is a CSS transition — killed by the reduced-motion block.
  */
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { calendlyHref } from '@/lib/calendly';
+import { START_FREE_LABEL, signupHref } from '@/lib/signup';
 import { blackFridayCta } from '@/lib/black-friday';
 
-const CALENDLY_URL = calendlyHref('mobile-cta-bar');
+const SIGNUP_URL = signupHref('mobile-cta-bar');
 
 export function MobileCtaBar() {
   const [show, setShow] = useState(false);
@@ -51,13 +51,12 @@ export function MobileCtaBar() {
     >
       <div className="bg-ink/95 backdrop-blur border-t border-paper/15 px-4 py-3">
         <a
-          href={campaign?.href ?? CALENDLY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={campaign?.href ?? SIGNUP_URL}
+          {...(campaign ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           tabIndex={show ? 0 : -1}
           className="btn btn-primary w-full justify-center py-3.5 text-base"
         >
-          {campaign?.label ?? 'Book a Demo'}
+          {campaign?.label ?? START_FREE_LABEL}
         </a>
       </div>
     </div>
