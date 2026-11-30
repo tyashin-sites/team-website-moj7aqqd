@@ -12,6 +12,7 @@ import { compareStaticParams } from '@/lib/site-routes';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const CALENDLY = calendlyHref('compare');
 
@@ -110,10 +111,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         <h1 className="tt-1 max-w-4xl">Thridify vs {c.name}: an honest comparison</h1>
         <p className="mt-6 lead max-w-3xl">{c.intro}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Book a Demo
-          </a>
-          <Link href="/#demo" className="btn btn-ghost">Try the live demo</Link>
+          <StartFreeCtas campaign={'compare'} />
         </div>
       </section>
 
@@ -196,10 +194,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         <div className="container-x section relative text-center">
           <h2 className="tt-1 text-paper max-w-3xl mx-auto">See Thridify on your own product — live.</h2>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-8 py-4 text-base">
-              Book a Demo
-            </a>
-            <Link href="/#demo" className="btn btn-ghost px-8 py-4 text-base">Try the live demo</Link>
+            <StartFreeCtas campaign={'compare'} primaryClassName="btn btn-primary px-8 py-4 text-base" secondaryClassName="btn btn-ghost px-8 py-4 text-base" />
           </div>
         </div>
       </section>

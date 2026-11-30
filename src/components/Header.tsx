@@ -17,7 +17,7 @@ export async function Header() {
   // brand kit if the logo changes (scratchpad sharp resize → /brand/*.webp).
   const logoUrl = '/brand/logo-light.webp';
   const siteName = brandKit.siteName || headerContent.siteName;
-  const { nav, cta } = headerContent;
+  const { nav, cta, demoCta } = headerContent;
 
   return (
     // 72px bar + blur per DESIGN-SPEC §7; logo 40px tall
@@ -53,8 +53,18 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
+          {demoCta && (
+            <a
+              href={demoCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex nav-link text-[15px] font-medium text-foreground/75 hover:text-foreground transition-colors"
+            >
+              {demoCta.label}
+            </a>
+          )}
           <HeaderCta href={cta.href} label={cta.label} />
-          <MobileNav nav={nav} ctaText={cta.label} ctaHref={cta.href} />
+          <MobileNav nav={nav} ctaText={cta.label} ctaHref={cta.href} demoCta={demoCta} />
         </div>
       </div>
     </header>

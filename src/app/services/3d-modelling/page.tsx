@@ -20,6 +20,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { ORG_ID } from '@/lib/schema';
 import { calendlyHref } from '@/lib/calendly';
+import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const SITE_URL =
   process.env.SITE_URL ?? 'https://team-website-moj7aqqd.sites.tyashin.com';
@@ -205,10 +206,7 @@ export default function ThreeDModellingServicePage() {
               (glTF/GLB/USDZ). No photoshoots, no in-house 3D team, no long timelines.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Book a Demo
-              </a>
-              <Link href="/#demo" className="btn btn-ghost">Try the live demo</Link>
+              <StartFreeCtas campaign={'services-3d-modelling'} />
             </div>
           </div>
           <div className="relative">
@@ -366,12 +364,7 @@ export default function ThreeDModellingServicePage() {
             Send us one SKU. See it rebuilt in 3D — live.
           </h2>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-8 py-4 text-base">
-              Book a Demo
-            </a>
-            <Link href="/#demo" className="btn btn-ghost px-8 py-4 text-base">
-              Try the live demo
-            </Link>
+            <StartFreeCtas campaign={'services-3d-modelling'} primaryClassName="btn btn-primary px-8 py-4 text-base" secondaryClassName="btn btn-ghost px-8 py-4 text-base" />
           </div>
         </div>
       </section>

@@ -135,6 +135,8 @@ export type HeaderContent = {
   siteName: string;
   nav: NavLink[];
   cta: { label: string; href: string };
+  /** Secondary header link (Book a demo). */
+  demoCta?: { label: string; href: string };
 };
 
 export type SiteContent = {
