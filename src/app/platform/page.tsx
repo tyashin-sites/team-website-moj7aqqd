@@ -492,7 +492,7 @@ export default function PlatformPage() {
       {/* CTA BAND */}
       <CTABand
         headline={c.cta.title}
-        ctaLabel={ctaLabel(c.cta.primaryCta) || undefined}
+        ctaLabel={ctaLabel(c.cta.primaryCta) || undefined} campaign="platform-cta-band"
       />
     </>
   );

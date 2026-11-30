@@ -1,5 +1,7 @@
 /**
- * Sign-up links — the ONE place the self-serve URL and its tags are built.
+ * Sign-up links — where code builds the self-serve URL and its tags.
+ * content/site.json carries the same tagged URLs as literals for the
+ * content-driven CTAs; keep the two in step.
  *
  * "Start free" is the site's primary CTA: it opens the Thridify admin sign-up.
  * After onboarding the new account lands in the experience library and picks

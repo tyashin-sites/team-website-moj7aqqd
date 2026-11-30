@@ -283,7 +283,7 @@ export default function HomePage() {
       )}
 
       {/* 9. CTA BAND (§7.7). */}
-      <CTABand headline={home.cta.title} ctaLabel={ctaLabel(home.cta.primaryCta) || undefined} />
+      <CTABand headline={home.cta.title} ctaLabel={ctaLabel(home.cta.primaryCta) || undefined} campaign="home-cta-band" />
     </>
   );
 }
