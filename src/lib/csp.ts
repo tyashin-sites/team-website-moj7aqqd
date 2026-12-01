@@ -13,8 +13,13 @@
  *     blob:; mviewer.js imports the meshopt decoder from a data: URL →
  *     script-src data:.
  *   - Cloudflare Web Analytics (static.cloudflareinsights.com/beacon.min.js).
- * Those sources are allowed below, and the policy goes back to Report-Only
- * for a fresh soak before CSP_MODE flips to 'enforce'.
+ * Those sources were added (PR 49, 25 Nov) and the policy soaked again in
+ * Report-Only until 1 Dec 2026: no violations in the browser or in
+ * `wrangler tail` of /api/csp-report, so it is now enforcing.
+ *
+ * If the 3D viewer, configurator, AR, chat or analytics breaks: set CSP_MODE
+ * back to 'report-only' first, then find the missing source in the
+ * `csp_violation` log lines.
  *
  * Not ours: a second `content-security-policy-report-only` header with
  * `connect-src 'none'` and a report-uri on csp-reporting.cloudflare.com is
@@ -26,8 +31,8 @@
 
 export type CspMode = 'report-only' | 'enforce';
 
-/** Flip to 'enforce' only after a clean Report-Only soak of THIS policy. */
-export const CSP_MODE: CspMode = 'report-only';
+/** Soak any new directive in 'report-only' before enforcing it. */
+export const CSP_MODE: CspMode = 'enforce';
 
 export const CSP_DIRECTIVES: Record<string, string[]> = {
   'default-src': ["'self'"],
