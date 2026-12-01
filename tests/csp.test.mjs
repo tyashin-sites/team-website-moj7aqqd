@@ -42,3 +42,8 @@ test('header name follows the mode', () => {
   assert.equal(cspHeaderName(), CSP_MODE === 'enforce'
     ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only');
 });
+
+test('the site policy is enforcing (WCR-011, since 1 Dec 2026)', () => {
+  assert.equal(CSP_MODE, 'enforce');
+  assert.equal(cspHeaderName(), 'Content-Security-Policy');
+});
