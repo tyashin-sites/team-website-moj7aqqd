@@ -21,7 +21,7 @@ const DRIVERS = [
   { t: 'Number of products', b: 'The first cost is catalogue size: how many SKUs need a 3D model. Most teams start with one hero product, prove the lift, then batch the rest.' },
   { t: 'Model complexity', b: 'A flat-pack table and a 54-colourway suitcase are different jobs. Geometry, material count, moving parts and the references you can supply (photos, dimensions, CAD) set the modelling effort.' },
   { t: 'Variants and modules', b: 'A configurator carries finishes, sizes and modules as swappable options on one model. More options mean more materials and rules to build, but no extra models.' },
-  { t: 'Experiences you switch on', b: 'Viewer only, viewer plus AR, or full configurator with live pricing and quotes — each adds setup, not re-modelling.' },
+  { t: 'Experiences you switch on', b: 'Viewer only, viewer plus AR, or full configurator with live pricing and lead capture — each adds setup, not re-modelling.' },
   { t: 'Integration path', b: 'A plugin on Shopify, WooCommerce or WordPress installs in minutes. A custom storefront uses the SDK, where a developer does one embed.' },
   { t: 'Who runs it after launch', b: 'Self-serve on the no-code Studio, or managed services where Thridify creates new experiences and changes for you.' },
 ];

@@ -3,8 +3,8 @@
 /**
  * PipelineStrip — DESIGN-SPEC §7.4, GSAP edition (luxury pass). Dark ink
  * section with one continuous SVG line drawing itself as the section scrolls
- * through the viewport: Configure → Live price → Instant quote → Spec to
- * your team. Each node is a glass card (icon + ≤10 words).
+ * through the viewport: Configure → Live price → Lead in your admin →
+ * Branded quote. Each node is a glass card (icon + ≤10 words).
  *
  * The draw is a ScrollTrigger-SCRUBBED timeline (smoothed, scrub: 0.6) —
  * the line advances with the reader and each node wakes (opacity 0.75 → 1,
@@ -16,14 +16,14 @@
  */
 
 import { useRef } from 'react';
-import { Sliders, BadgeDollarSign, FileText, Factory } from 'lucide-react';
+import { Sliders, BadgeDollarSign, Inbox, FileText } from 'lucide-react';
 import { gsap, useGSAP, reduced } from '@/components/motion/gsap';
 
 const NODES = [
   { icon: Sliders, title: 'Configure', copy: 'Buyers build their exact product.' },
   { icon: BadgeDollarSign, title: 'Live price', copy: 'Every change reprices instantly.' },
-  { icon: FileText, title: 'Instant quote', copy: 'A ready-to-sign quote, no waiting.' },
-  { icon: Factory, title: 'Spec to your team', copy: 'Every option the buyer picked comes with it.' },
+  { icon: Inbox, title: 'Lead in your admin', copy: 'Every configuration lands as a lead.' },
+  { icon: FileText, title: 'Branded quote', copy: 'Send it by email or WhatsApp in a click.' },
 ];
 
 const PATH_LENGTH = 1000;
@@ -89,7 +89,7 @@ export function PipelineStrip() {
   return (
     <section ref={sectionRef} className="on-dark section bg-ink text-paper relative overflow-hidden">
       <div className="container-x relative">
-        <p className="eyebrow">From click to confirmed quote</p>
+        <p className="eyebrow">From click to lead to quote</p>
         <h2 className="tt-1 text-paper">One continuous pipeline.</h2>
 
         <div className="relative mt-12">

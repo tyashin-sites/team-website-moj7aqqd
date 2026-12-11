@@ -243,21 +243,21 @@ export const INDUSTRIES: Industry[] = [
     ],
     seoTitle: 'Modular Kitchen 3D Design Tool & Configurator',
     seoDescription:
-      'A modular kitchen 3D design tool that lets buyers configure layouts, finishes and hardware online and get an instant quote. 3D kitchen visualizer that shortens the sales cycle.',
+      'A modular kitchen 3D design tool that lets buyers configure layouts, finishes and hardware online, with a live price. Every design reaches you as a lead you can quote.',
     hero: {
       eyebrow: 'Modular Kitchens & Wardrobes',
-      h1: 'A modular kitchen 3D design tool that quotes instantly.',
+      h1: 'A modular kitchen 3D design tool that prices as they design.',
       subtitle:
-        'Buyers configure layout, finishes and hardware in 3D and get a live price and quote instead of waiting days for a hand-built one.',
+        'Buyers configure layout, finishes and hardware in 3D and watch the price update as they go. Each design lands with you as a lead, ready for a branded quote.',
     },
     pain: 'Hand-built quotes for layouts, finishes and hardware keep serious buyers waiting for days.',
     helpsIntro:
-      'Kitchens and wardrobes sell on configuration and price. Thridify turns the quote itself into the experience — buyers build it, see it, and get a number in real time.',
+      'Kitchens and wardrobes sell on configuration and price. With Thridify, buyers build the kitchen, see it in 3D and get a live price while they do it. You get the exact build as a lead.',
     helps: [
       {
         capability: 'configurator',
         heading: 'Configure layout, finish & hardware',
-        body: 'Buyers assemble modules, swap finishes and pick hardware in 3D; every change reprices live, and the quote lists every choice.',
+        body: 'Buyers assemble modules, swap finishes and pick hardware in 3D; every change reprices live, and the lead you receive lists every choice.',
       },
       {
         capability: 'viewer',
@@ -271,7 +271,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     outcomes: [
-      { metric: 'conversion', context: 'Instant, configurable quotes convert serious buyers before they shop elsewhere.' },
+      { metric: 'conversion', context: 'A live price and a fast, branded quote keep serious buyers from shopping elsewhere.' },
       { metric: 'engagement', context: 'Building their own kitchen keeps buyers on the page far longer.' },
       { metric: 'inventory', context: 'Selling from one configurable 3D model reduces showroom and sample overhead.' },
     ],
@@ -279,11 +279,11 @@ export const INDUSTRIES: Industry[] = [
     faqs: [
       {
         q: 'Can buyers design a modular kitchen online in 3D?',
-        a: 'Yes. Thridify’s configurator lets buyers assemble modules, choose finishes and hardware in real-time 3D, then receive an instant price and quote from the same tool.',
+        a: 'Yes. Thridify’s configurator lets buyers assemble modules, choose finishes and hardware in real-time 3D, and see the price update live. The finished design reaches you as a lead.',
       },
       {
         q: 'Does the kitchen configurator generate a quote?',
-        a: 'Yes. Every configuration reprices live and produces a quote with each module, finish and hardware choice, so quoting takes minutes instead of days.',
+        a: 'It gets you most of the way. Every configuration reprices live and lands in your admin as a lead with each module, finish and hardware choice. You build a branded quote from that lead, with line items, taxes and notes, and send it by email or WhatsApp in a click.',
       },
       {
         q: 'Can I use the same tool for wardrobes and storage?',

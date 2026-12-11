@@ -4,9 +4,9 @@
  * ScrollStory — the signature scroll-driven 3D story (homepage).
  *
  * The flagship product stays pinned while scrolling advances a narrative
- * through the four pipeline beats (Configure → Live price → Instant quote →
- * BOM to factory): the camera orbits, the finish swaps, the price ticks, a
- * quote assembles, and part callouts land on the model with their BOM codes.
+ * through the four pipeline beats (Configure → Live price → Lead in your
+ * admin → Branded quote): the camera orbits, the finish swaps, the price
+ * ticks, a lead card lands, and option callouts land on the model.
  *
  * Three renderings of the same markup, chosen with gsap.matchMedia:
  *  - Desktop (≥1024px, motion OK): ScrollTrigger PIN + SCRUB. One timeline,
@@ -30,6 +30,7 @@ import {
   CALLOUTS,
   FINISHES,
   INITIAL_STATE,
+  LEAD,
   QUOTE,
   START_POSE,
   type Beat,
@@ -209,7 +210,7 @@ export function ScrollStory({ backend = 'model-viewer' }: { backend?: BackendKin
     >
       <div className="story-frame container-x">
         <div className="story-head">
-          <p className="eyebrow">From click to confirmed quote</p>
+          <p className="eyebrow">From click to lead to quote</p>
           <h2 id="scroll-story-title" className="tt-1 text-paper">
             One continuous pipeline.
           </h2>
@@ -292,19 +293,19 @@ function renderWidget(beat: Beat) {
       return (
         <div className="glass-card p-5 max-w-sm">
           <div className="flex items-center justify-between mb-3">
-            <span className="tt-mono text-primary-soft">Quote {QUOTE.ref}</span>
-            <span className="tt-mono text-muted-dark">ready to sign</span>
+            <span className="tt-mono text-primary-soft">Lead {LEAD.ref}</span>
+            <span className="tt-mono text-muted-dark">{LEAD.status}</span>
           </div>
           <dl className="divide-y divide-paper/10">
-            {QUOTE.lines.map(([k, v]) => (
+            {LEAD.lines.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-2 text-sm">
                 <dt className="text-muted-dark">{k}</dt>
                 <dd className="tt-mono text-paper">{v}</dd>
               </div>
             ))}
             <div className="flex justify-between gap-4 pt-3 text-sm font-medium">
-              <dt className="text-paper">Total</dt>
-              <dd className="tt-mono text-paper">{QUOTE.total}</dd>
+              <dt className="text-paper">{LEAD.last[0]}</dt>
+              <dd className="tt-mono text-paper">{LEAD.last[1]}</dd>
             </div>
           </dl>
         </div>
@@ -313,8 +314,8 @@ function renderWidget(beat: Beat) {
       return (
         <div className="glass-card p-5 max-w-sm">
           <div className="flex items-center justify-between mb-3">
-            <span className="tt-mono text-primary-soft">Spec · {QUOTE.ref}</span>
-            <span className="tt-mono text-muted-dark">→ your team</span>
+            <span className="tt-mono text-primary-soft">Quote {QUOTE.ref}</span>
+            <span className="tt-mono text-muted-dark">{QUOTE.channel}</span>
           </div>
           <ul className="divide-y divide-paper/10">
             {BOM.map((row) => {

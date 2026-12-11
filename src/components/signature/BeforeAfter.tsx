@@ -23,7 +23,7 @@ import { CapabilityDemo } from '@/components/signature/CapabilityDemo';
 import { EXP, posterFor } from '@/lib/thridify';
 
 const PAINS = ['Returns from guesswork', 'Quote delays', 'Photoshoot costs'];
-const GAINS = ['Buyers see exactly what ships', 'Instant quotes', 'One 3D asset, every angle'];
+const GAINS = ['Buyers see exactly what ships', 'Leads with the exact build', 'One 3D asset, every angle'];
 
 // The experience's poster (a still from the live viewer) — same source the SDK
 // handoff uses for the live 3D on the right (single-sourced from lib/thridify's

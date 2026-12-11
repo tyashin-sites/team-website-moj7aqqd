@@ -30,7 +30,7 @@ If your customers are not asking one of these, the corresponding tool will be ad
 | One fixed build, sold on detail and craft | 360° viewer | Configurator |
 | Many finishes and sizes, bought online | Configurator + 360° | — |
 | Large physical items, any option count | AR, plus whichever of the other two fits | — |
-| Made-to-order, quoted not carted | Configurator (with quote output) | Cart integration |
+| Made-to-order, quoted not carted | Configurator (with lead capture) | Cart integration |
 | Small, cheap, unambiguous items | Probably none of them | All three |
 
 That last row is worth saying out loud. A £12 desk accessory does not have a visualisation problem. Nobody hesitates, nobody returns it because it was not what they pictured, and no amount of 3D changes the economics. Deploying this on a catalogue of cheap unambiguous goods is the most reliable way to conclude 3D "doesn't work".
@@ -49,7 +49,7 @@ Where it disappoints: on a product whose options are the whole conversation. Sho
 
 The right answer when **options are the friction**. Furniture, kitchens, doors, windows, machinery, custom luggage — anywhere a dropdown is asking the customer to imagine something you have not shown them.
 
-Two effects, and the second is usually the underrated one. On the front end, the buyer sees their build rather than a representative build. On the back end, the configuration leaves as structured data (the chosen options and a quote) instead of as a screenshot and a phone call, which removes a whole class of manufacturing rework.
+Two effects, and the second is usually the underrated one. On the front end, the buyer sees their build rather than a representative build. On the back end, the configuration arrives as structured data (a lead with the chosen options) instead of as a screenshot and a phone call, which removes a whole class of rework.
 
 Where it disappoints: when it is installed as a visual toy with no connection to the cart or the quote. A configurator that changes the picture but not the order is a demo you are paying for monthly.
 

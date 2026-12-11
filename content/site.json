@@ -214,7 +214,7 @@
             "id": "configurator",
             "name": "3D Configurator",
             "tagline": "Customise before you buy.",
-            "description": "Buyers customise colours, materials and modules in real time. Every change reprices live and generates an instant quote with every option the buyer chose."
+            "description": "Buyers customise colours, materials and modules in real time. Every change reprices live, and every configuration lands as a lead with the exact build, ready for a branded quote."
           },
           {
             "id": "ar",
@@ -397,7 +397,7 @@
           },
           {
             "name": "Modular Kitchens & Wardrobes",
-            "description": "Real-time layout, finish and hardware configuration with live pricing and an instant quote."
+            "description": "Real-time layout, finish and hardware configuration with live pricing. Every design lands as a lead you can quote."
           },
           {
             "name": "Doors & Windows",

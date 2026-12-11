@@ -45,8 +45,8 @@ const CAPABILITIES = [
     b: 'The configured build — their finish, their size — opens in the phone camera. Android goes through Scene Viewer, iOS through AR Quick Look. No app install, no download step.',
   },
   {
-    t: 'A priced quote out the other end',
-    b: 'The configuration leaves with its price and every option the customer picked, not as a screenshot and a phone call, so your team quotes and builds from the real spec.',
+    t: 'A lead with the exact build',
+    b: 'When the shopper finishes, the configuration lands in your admin as a lead: contact, product, every option they picked and a link to share. Your team builds a branded quote from it and sends it by email or WhatsApp.',
   },
   {
     t: 'Variant-level analytics',
@@ -271,8 +271,8 @@ export default function ConfiguratorPage() {
               <p>
                 The product page shows a live 3D model in place of a photo gallery. Every option
                 the brand sells is a control the buyer can change, and the model updates as they
-                do. Each configuration has a price, maps to a variant in the store, and can go to
-                the sales team as a quotation.
+                do. Each configuration has a price, maps to a variant in the store, and can reach
+                the sales team as a lead they quote from.
               </p>
               <p>
                 It matters most where a photo per combination is impossible: furniture, kitchens,
@@ -314,7 +314,7 @@ export default function ConfiguratorPage() {
               expensive precisely because the product is large, custom or made to order.
             </p>
             <p>
-              The same gap exists further down the line. A configuration that reaches the factory as
+              The same gap exists further down the line. A configuration that reaches your team as
               a screenshot and a phone call gets interpreted, and interpretation is where rework
               comes from.
             </p>

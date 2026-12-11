@@ -44,7 +44,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A 3D product configurator lets a shopper change a product’s options — colour, material, size, parts — on an interactive 3D model and see the result and price instantly.',
     body: [
       'Instead of a static gallery, the product page shows a live 3D model. Every option the brand sells — fabric, finish, hardware, modules — is a control the buyer can change, and the model updates in real time.',
-      'A commerce-grade configurator is tied to real business rules: each configuration has a price, maps to the store’s variants, and can generate an instant quotation for the sales team.',
+      'A commerce-grade configurator is tied to real business rules: each configuration has a price, maps to the store’s variants, and can reach the sales team as a lead with the exact build.',
       'Configurators matter most for products that vary by size, finish or material — furniture, kitchens, doors and windows, luggage, lighting — where a photo per combination is impossible.',
     ],
     whyItMatters:
@@ -243,7 +243,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Visual commerce is selling through interactive product experiences — 3D viewers, configurators and augmented reality — instead of static photos, so buyers can explore, customise and place a product before purchase.',
     body: [
       'The term covers the experience layer (3D and AR on the product page), the content layer (photoreal 3D models replacing photoshoots) and the data layer (what shoppers configure and how that converts).',
-      'For custom and high-consideration products it changes the sales process itself: instant configuration and quotes shorten the cycle from enquiry to order.',
+      'For custom and high-consideration products it changes the sales process itself: live configuration and leads that arrive with the exact build shorten the cycle from enquiry to order.',
     ],
     whyItMatters:
       'Brands that adopt it early own the shopper’s confidence — and the returns, conversion and content-cost outcomes that follow.',

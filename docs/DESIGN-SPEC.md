@@ -239,13 +239,14 @@ MUST be, not an infographic, abstract SVG, or screenshot.
    still and the live `<model-viewer>` as the 3D — it must read as "same
    product, two experiences", not two different graphics.
 4. **PipelineStrip** — dark section; one continuous animated SVG line:
-   Configure → Live price → Instant quote → BOM to factory. Each node a
+   Configure → Live price → Lead in your admin → Branded quote (corrected
+   2026-12-11 per thridify-be#589: no instant quote, no lead time, no BOM). Each node a
    glass card with icon + ≤10 words.
    **ScrollStory** (homepage, feature-flagged in
    `components/signature/ScrollStory`) is the signature edition of the same
    four beats: the flagship product stays PINNED while native scroll scrubs
-   the camera orbit, a finish swap, the live price, an assembling quote and
-   BOM part callouts anchored on the model. Desktop = GSAP pin + scrub;
+   the camera orbit, a finish swap, the live price, a lead card and option
+   callouts anchored on the model. Desktop = GSAP pin + scrub;
    mobile/tablet = no pin (sticky stage, one camera move per beat);
    reduced motion = stacked content, poster only. Transform/opacity only,
    brand ease, palette unchanged. The product is driven through a

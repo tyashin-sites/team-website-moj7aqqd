@@ -33,7 +33,7 @@ What it does not do is let the shopper change the product, or see it next to any
 
 ## The 3D configurator: the version question
 
-A [3D product configurator](https://thridify.com/3d-product-configurator) replaces the gallery with a live model whose options the shopper controls: fabric, finish, size, modules, hardware. Each change renders on the model, each configuration carries a price, and the configured build can be sent to AR or into a quote.
+A [3D product configurator](https://thridify.com/3d-product-configurator) replaces the gallery with a live model whose options the shopper controls: fabric, finish, size, modules, hardware. Each change renders on the model, each configuration carries a price, and the configured build can open in AR or reach your team as a lead to quote from.
 
 It answers the version question, which is the one that matters when the catalogue has options. A sofa in four fabrics and three sizes is twelve products that cannot all be photographed; a configurator shows all twelve from one asset.
 

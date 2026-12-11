@@ -81,7 +81,7 @@ export default function GalleryPage() {
           <p className="tt-1">Heading tt-1</p>
           <p className="tt-2">Heading tt-2</p>
           <p className="lead max-w-2xl">Lead paragraph — clamp-based, line-height 1.55, used for section intros under 40 words.</p>
-          <p className="tt-mono mt-4">tt-mono 0.8125rem · $1,249 · BOM-4417</p>
+          <p className="tt-mono mt-4">tt-mono 0.8125rem · $1,249 · Q-4417</p>
           <p className="tt-mono text-lg mt-2">tt-mono + text-lg utility (must render 18px — cascade-layer check)</p>
         </div>
       </section>

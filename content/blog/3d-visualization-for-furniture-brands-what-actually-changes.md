@@ -46,7 +46,7 @@ This one gets overlooked, and for brands selling through dealers and interior de
 
 A dealer's problem is that they cannot stock your range. They hold three finishes and a swatch book and are asked to sell forty. The conversation they have to run is "imagine this, but in walnut, and 40 cm wider" — the same imagination problem as the website, but with a salesperson's credibility on the line.
 
-Give that dealer a configurator on a tablet and the conversation changes from description to demonstration. The specification that comes out the other end also arrives at your factory as structured data rather than as a marked-up PDF, which removes an entire class of rework.
+Give that dealer a configurator on a tablet and the conversation changes from description to demonstration. The specification that comes out the other end also reaches your team as structured data rather than as a marked-up PDF, which removes an entire class of rework.
 
 For brands doing exhibitions — and furniture is an exhibition-heavy business — the same asset means your stand can show the whole range rather than the four pieces that fitted in the truck.
 

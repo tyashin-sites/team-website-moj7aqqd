@@ -1,8 +1,8 @@
 /**
  * ScrollStory beats — the narrative data for the pinned 3D story.
  *
- * Four beats mirror the pipeline (Configure → Live price → Instant quote →
- * BOM to factory). Each beat owns a camera move (from → to, scrubbed with the
+ * Four beats mirror the pipeline (Configure → Live price → Lead in your admin →
+ * Branded quote). Each beat owns a camera move (from → to, scrubbed with the
  * scroll), an optional state change on the product (finish swap, price,
  * part callouts) and the copy + widget shown beside the product.
  *
@@ -10,7 +10,7 @@
  * percentage of the framed distance (100% = the viewer's own fit). The
  * poster is rendered at START_POSE, so the model reveals with no pop.
  *
- * Prices, quote and BOM values are illustrative demo values for the
+ * Prices, lead and quote values are illustrative demo values for the
  * interaction — not product claims (same rule as HeroObject).
  */
 
@@ -89,49 +89,56 @@ export const BEATS: Beat[] = [
   {
     id: 'quote',
     step: '03',
-    title: 'Instant quote',
-    copy: 'A ready-to-sign quote, no waiting.',
-    detail: 'Configuration, price and lead time — generated the moment they are done.',
+    title: 'Lead in your admin',
+    copy: 'Every configuration lands as a lead.',
+    detail: 'Contact, product and the exact build arrive in your admin, with a link to share.',
     camera: { from: P2, to: P3 },
     state: { variant: FINISHES[1].variant, price: FINISHES[1].price, callouts: false },
   },
   {
     id: 'bom',
     step: '04',
-    title: 'Spec to your team',
-    copy: 'The exact build travels with the quote.',
-    detail: 'Every option the buyer picked arrives with the order, so nobody rebuilds it from a screenshot.',
+    title: 'Branded quote',
+    copy: 'Send a branded quote in a click.',
+    detail: 'Built from the lead with your line items, taxes, notes and logo. Sent by email or WhatsApp.',
     camera: { from: P3, to: P4 },
     state: { variant: FINISHES[1].variant, price: FINISHES[1].price, callouts: true },
   },
 ];
 
-/** Quote lines (beat 03). */
-export const QUOTE = {
-  ref: 'Q-2481',
+/** Lead card (beat 03). What lands in admin when the shopper finishes:
+ *  contact, product, the full configuration and a share link. No price or
+ *  lead time is claimed on the lead (thridify-be#589). */
+export const LEAD = {
+  ref: 'L-2481',
+  status: 'new lead',
   lines: [
-    ['Lounge chair · Peacock velvet / black ash', '$1,349'],
-    ['Quantity', '1'],
-    ['Lead time', '3 weeks'],
+    ['Contact', 'Name · email · phone'],
+    ['Product', 'Lounge chair'],
+    ['Build', 'Peacock velvet / black ash'],
   ],
-  total: '$1,349',
+  last: ['Share link', 'Included'],
 } as const;
 
-/** Selected options (beat 04). Codes map 1:1 to the part callouts. Shown as
- *  the spec that travels with the quote, not as a bill of materials: BOM
- *  export is unconfirmed (WCR-024), so the site does not claim it. */
+/** Branded quote the brand builds from the lead and sends (beat 04). */
+export const QUOTE = { ref: 'Q-2481', channel: '→ email · WhatsApp' } as const;
+
+/** Quote line items (beat 04): the buyer's chosen options, as the brand
+ *  lists them on the quote. `code` is the option group and maps 1:1 to the
+ *  callouts on the model. Not a bill of materials: there is no BOM, part
+ *  code or factory export (thridify-be#589), so the site does not claim one. */
 export const BOM = [
-  { code: 'FAB-PCK-01', part: 'Peacock velvet', qty: 'Fabric' },
-  { code: 'FRM-ASH-02', part: 'Black ash', qty: 'Frame' },
-  { code: 'HW-STL-14', part: 'Brushed steel', qty: 'Hardware' },
-  { code: 'LBL-CARE-01', part: 'Standard', qty: 'Size' },
+  { code: 'Fabric', part: 'Peacock velvet', qty: '+$80' },
+  { code: 'Frame', part: 'Black ash', qty: 'incl.' },
+  { code: 'Hardware', part: 'Brushed steel', qty: 'incl.' },
+  { code: 'Size', part: 'Standard', qty: 'incl.' },
 ] as const;
 
 /** Part callouts anchored on the model (beat 04). Positions are in model
  *  space (metres); normals face the product's right side, which the camera
  *  orbits during the BOM beat, so every callout stays facing the camera. */
 export const CALLOUTS = [
-  { id: 'fabric', code: 'FAB-PCK-01', label: 'Peacock velvet', position: '0.18 0.43 0.17', normal: '1 0.3 0.5' },
-  { id: 'frame', code: 'FRM-ASH-02', label: 'Black ash frame', position: '0.25 0.56 -0.275', normal: '0.6 0 -0.8' },
-  { id: 'hardware', code: 'HW-STL-14', label: 'Steel fasteners', position: '0.26 0.22 0.10', normal: '1 -0.1 0.3' },
+  { id: 'fabric', code: 'Fabric', label: 'Peacock velvet', position: '0.18 0.43 0.17', normal: '1 0.3 0.5' },
+  { id: 'frame', code: 'Frame', label: 'Black ash', position: '0.25 0.56 -0.275', normal: '0.6 0 -0.8' },
+  { id: 'hardware', code: 'Hardware', label: 'Brushed steel', position: '0.26 0.22 0.10', normal: '1 -0.1 0.3' },
 ] as const;
