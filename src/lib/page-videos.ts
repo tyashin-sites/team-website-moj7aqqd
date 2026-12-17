@@ -31,6 +31,9 @@ export interface PageVideo {
   uploadDate: string;
   /** The spoken words, shown under the player and sent as `transcript`. */
   transcript: string;
+  /** Frame size in px. Defaults to the 720 x 720 product clips. */
+  width?: number;
+  height?: number;
 }
 
 const UPLOADED = '2026-11-15T00:00:00+00:00';
@@ -97,6 +100,25 @@ export const PAGE_VIDEOS: PageVideo[] = [
     transcript:
       'Will this sofa even fit in your customer’s room? Let them check it themselves. One tap on the button. On a laptop, a QR code hands it to their phone. The sofa lands at true scale, with no app to install. Your product, in their room, before they buy. Want AR on your store? Book a demo, 30 minutes.',
   },
+  {
+    // Sandbox & live (Enterprise). A 16:9 narrated feature film, not a 1:1
+    // product clip, so it renders in its own section on /features rather
+    // than through <PageVideo>; the sitemap and VideoObject still come from
+    // here. Source: the web master (no nudges) of the 17 Dec 2026 cut,
+    // re-encoded to 720p for the site.
+    path: '/features',
+    file: 'sandbox-to-live',
+    name: 'Sandbox & live: build 3D experiences in a sandbox, promote them to live',
+    description:
+      'How Thridify Enterprise teams build and test a 3D experience in a sandbox account, connect their live account once with a pairing code, promote the experience in one click, update the same live experience later and roll an update back.',
+    heading: 'Watch an experience go from sandbox to live',
+    durationSeconds: 96,
+    uploadDate: '2026-12-17T00:00:00+00:00',
+    width: 1280,
+    height: 720,
+    transcript:
+      'No serious software team ships straight to production. Every change is built in a sandbox, tested, reviewed, and only then promoted to production. That one habit is why the apps you rely on can change every day without breaking. So why are most 3D product experiences still built straight in the live account? One wrong finish. One hotspot in the wrong place. Published by mistake, and every shopper sees it. Thridify now gives your 3D experiences the same discipline as great software. Build your experience in a sandbox account. Change finishes, variants and hotspots, and test every one, where no shopper can see it. Connect your live account once. Its owner approves the connection with a one-time pairing code. When the experience is ready, promote it. One click. It lands in your live account exactly as you built it, and stays a draft until you say go. Change it in the sandbox and promote again. The same live experience updates, so its link, its embed and its store connection keep working. And every update is backed up, so you can roll it back. Sandbox first. Then live. The way great software ships, now for your 3D experiences.',
+  },
 ];
 
 export function getPageVideo(path: string): PageVideo | undefined {
@@ -122,8 +144,8 @@ export function videoObjectLd(v: PageVideo): LdNode {
     uploadDate: v.uploadDate,
     duration: videoDuration(v),
     contentUrl: `${SITE_URL}${videoSrc(v)}`,
-    width: SIZE,
-    height: SIZE,
+    width: v.width ?? SIZE,
+    height: v.height ?? SIZE,
     inLanguage: 'en',
     isFamilyFriendly: true,
     transcript: v.transcript,

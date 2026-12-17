@@ -11,6 +11,8 @@
  * RULES baked in here (DESIGN-SPEC):
  *   - No-Faking: every capability below is LIVE today (user-confirmed
  *     2026-08-03). Present accurately; do NOT embellish beyond the list.
+ *     Sandbox & live (Operate) went live on 15 Dec 2026 and is Enterprise-only:
+ *     keep the "(Enterprise plan)" qualifier wherever it is named.
  *   - Positioning stays 3D & AR commerce + a human-delivered 3D Modelling
  *     Service. NO automated content-generation claim (§8 correction).
  *   - PLATFORM-NEUTRAL surface: this catalog feeds /features AND /platform, so
@@ -121,6 +123,9 @@ export const PILLARS: Pillar[] = [
       "Multi-user teams, secure token handling, GDPR-ready endpoints and campaign vouchers.",
     icon: "ShieldCheck",
     features: [
+      // First, so /platform's top-6 shows it; "API token access" (dropped from
+      // /platform's Operate list by this) is still there under Distribute.
+      "Sandbox & live (Enterprise plan): build and test in a sandbox account, promote to your live account in one click",
       "Team and account management for multi-user brand ops",
       "Secure OAuth and webhook verification with encrypted token handling",
       "GDPR-ready endpoints for customer and shop data deletion",

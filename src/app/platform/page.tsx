@@ -479,6 +479,13 @@ export default function PlatformPage() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <SeeAll pillarId="operate" />
             <Link
+              href="/features#sandbox-and-live"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5 transition-all"
+            >
+              Sandbox & live (Enterprise){" "}
+              <ArrowRight className="w-4 h-4" aria-hidden />
+            </Link>
+            <Link
               href="/security"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5 transition-all"
             >
