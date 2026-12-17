@@ -134,6 +134,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         a: "Yes. Brand asset controls cover logo, colours, fonts and white-label, with theme customisation for the shopper-facing viewer, hotspot theming, and lighting presets for premium presentation.",
       },
       {
+        id: "sandbox-and-live",
+        q: "Can we build and test experiences before they go live?",
+        a: "Yes, on the Enterprise plan: with Sandbox & live your team builds and tests 3D experiences in a separate sandbox account, connects your live account once (its owner approves with a one-time pairing code) and promotes a finished experience in one click. Your live account's publishing rule decides whether it arrives as a draft or goes live. Promoting again updates the same live experience, so its link, embed and store connection keep working, and each update is backed up so the latest one can be rolled back.",
+        links: [{ label: "Sandbox & live", href: "/features#sandbox-and-live" }],
+      },
+      {
         id: "trade-shows",
         q: "Can sales teams use it at trade shows and in showrooms?",
         a: "Yes. Reps configure a product live with the buyer on a tablet or the visitor's own phone, save it as a lead and place it in the space with AR. There's no app to install and no samples to ship. B2B teams use the same flow, then send a branded quote from the lead.",

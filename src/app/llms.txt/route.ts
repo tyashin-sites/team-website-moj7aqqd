@@ -66,6 +66,16 @@ Five products, one no-code layer:
 - 3D Modelling Service — human-delivered, done-for-you: Thridify models your catalog into photoreal, AR-ready assets (glTF/GLB/USDZ). Thridify does NOT do automated content generation.
 - Analytics — engagement and conversion insight on 3D/AR interactions.
 
+## Sandbox & live (Enterprise plan only)
+Live since 15 December 2026. Enterprise teams build and test 3D experiences in a separate sandbox account that no shopper sees, then promote a finished experience to their live account in one click.
+- Connect once: the live account's owner approves the connection with a one-time pairing code. Either side can disconnect at any time.
+- Promote in one click: the experience lands in the live account exactly as built. The live account's publishing rule decides whether it arrives as a draft or goes live (by default an update to an experience that is already live stays live).
+- Re-promote to update: the same live experience is updated, so its link, embed and store connection keep working.
+- Every update is backed up; the live account can roll back the latest one.
+- Only the experience moves; leads and analytics stay in the account they came from.
+- Availability: Enterprise plan only; Thridify switches on sandbox access for the team. Not part of the Free plan.
+- Page: ${SITE_URL}/features#sandbox-and-live
+
 ## Industries served
 ${industryList}
 
@@ -121,6 +131,8 @@ ${compareList}
 - Shop the Look (brand-curated shoppable rooms, hosted per account): ${SITE_URL}/shop-the-look
 - Glossary (quotable definitions): ${SITE_URL}/glossary
 - Platform: ${SITE_URL}/platform
+- Features (full capability reference): ${SITE_URL}/features
+- Sandbox & live (Enterprise: build in a sandbox account, promote to live in one click): ${SITE_URL}/features#sandbox-and-live
 - 3D Modelling Service: ${SITE_URL}/services/3d-modelling
 - Industries: ${SITE_URL}/industries
 - Integrations: ${SITE_URL}/integrations

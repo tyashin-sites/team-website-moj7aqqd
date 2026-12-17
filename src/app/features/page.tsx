@@ -7,9 +7,21 @@ import {
   ShieldCheck,
   Check,
   ArrowRight,
+  FlaskConical,
+  KeyRound,
+  MousePointerClick,
+  History,
   type LucideIcon,
 } from "lucide-react";
 import { PILLARS, type Pillar } from "@/lib/features";
+import { ALL_FAQS } from "@/lib/faq";
+import {
+  getPageVideo,
+  videoCaptions,
+  videoObjectLd,
+  videoPoster,
+  videoSrc,
+} from "@/lib/page-videos";
 import { SectionIndex } from "@/components/SectionIndex";
 import { SITE_URL, ORG_ID } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +30,33 @@ import { calendlyHref } from '@/lib/calendly';
 import { StartFreeCtas } from '@/components/StartFreeCtas';
 
 const CALENDLY = calendlyHref('features');
+
+// Sandbox & live (Enterprise, live since 15 Dec 2026). The film, its sitemap
+// entry and its VideoObject all come from lib/page-videos.ts.
+const SANDBOX_VIDEO = getPageVideo("/features");
+const SANDBOX_DEMO = calendlyHref("features-sandbox-and-live");
+const SANDBOX_STEPS: { icon: LucideIcon; title: string; body: string }[] = [
+  {
+    icon: FlaskConical,
+    title: "Build and test in a sandbox",
+    body: "Change finishes, variants and hotspots in your sandbox account and test every one. Nothing you do there reaches your shoppers.",
+  },
+  {
+    icon: KeyRound,
+    title: "Connect your live account once",
+    body: "Your live account's owner approves the connection with a one-time pairing code. Either side can disconnect at any time.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "Promote in one click",
+    body: "The experience lands in your live account exactly as you built it. Your live account's publishing rule decides whether it arrives as a draft or goes live.",
+  },
+  {
+    icon: History,
+    title: "Update it, or roll it back",
+    body: "Promote again to update the same live experience. Its link, embed and store connection keep working. Each update is backed up, and the latest can be rolled back.",
+  },
+];
 
 // lucide export-name → component (features.ts stays server-safe).
 const PILLAR_ICON: Record<Pillar["icon"], LucideIcon> = {
@@ -67,8 +106,9 @@ const PILLAR_SEO: Record<
   },
   operate: {
     keyword: "enterprise 3D commerce & data compliance",
-    lead: "Multi-user teams, secure token handling, GDPR-ready endpoints and campaign vouchers — enterprise 3D commerce operations for brand teams.",
+    lead: "Sandbox & live on the Enterprise plan, multi-user teams, secure token handling, GDPR-ready endpoints and campaign vouchers — enterprise 3D commerce operations for brand teams.",
     links: [
+      { label: "Sandbox & live (Enterprise)", href: "#sandbox-and-live" },
       { label: "Security & practices", href: "/security" },
       { label: "Custom integration", href: "/integrations/custom-integration" },
     ],
@@ -96,6 +136,8 @@ const FAQS: { q: string; a: string }[] = [
     q: "Do I need a 3D team or code to publish?",
     a: "No. The Studio is a no-code draft-to-live workflow: create, edit and update 3D products, manage variants and materials, and control brand assets yourself. If you need models built, our human-delivered 3D Modelling Service produces AR-ready assets for you.",
   },
+  // One source with /faq, so the two FAQPage graphs can never disagree.
+  ...ALL_FAQS.filter((f) => f.id === "sandbox-and-live").map(({ q, a }) => ({ q, a })),
   {
     q: "Can I add 3D to any storefront?",
     a: "Yes. An embeddable widget, a CDN-light integration and API token access add the 3D viewer, configurator and AR to WooCommerce, Wix, BigCommerce, Adobe Commerce, commercetools, Squarespace, PrestaShop, Drupal or any custom storefront.",
@@ -172,7 +214,14 @@ export default function FeaturesPage() {
 
   return (
     <>
-      <JsonLd nodes={[serviceLd, faqLd, breadcrumbLd]} />
+      <JsonLd
+        nodes={[
+          serviceLd,
+          faqLd,
+          breadcrumbLd,
+          ...(SANDBOX_VIDEO ? [videoObjectLd(SANDBOX_VIDEO)] : []),
+        ]}
+      />
 
       {/* Breadcrumb (visible) */}
       <nav aria-label="Breadcrumb" className="container-x pt-8">
@@ -191,6 +240,7 @@ export default function FeaturesPage() {
       <SectionIndex
         items={[
           ...PILLARS.map((p) => ({ id: p.id, label: p.label })),
+          { id: "sandbox-and-live", label: "Sandbox & live" },
           { id: "faq", label: "FAQ" },
         ]}
       />
@@ -236,6 +286,22 @@ export default function FeaturesPage() {
                 </li>
               );
             })}
+            <li>
+              <a
+                href="#sandbox-and-live"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/12 bg-surface/50 px-4 py-2 text-sm font-semibold hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                <MousePointerClick
+                  className="w-4 h-4 text-primary"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                Sandbox &amp; live
+                <span className="text-xs font-medium text-foreground/70">
+                  · Enterprise
+                </span>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
@@ -319,6 +385,122 @@ export default function FeaturesPage() {
           </section>
         );
       })}
+
+      {/* SANDBOX & LIVE (Enterprise) — part of Operate, given its own band
+          because it is the one capability with a film. Dark, so the light
+          Operate section above and the light FAQ below keep the alternation. */}
+      <section
+        id="sandbox-and-live"
+        className="section scroll-mt-20 on-dark bg-ink text-paper"
+      >
+        <div className="container-x">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="w-12 h-12 rounded-xl flex items-center justify-center bg-primary-soft/10 text-primary-soft">
+                  <ShieldCheck className="w-6 h-6" strokeWidth={1.5} aria-hidden />
+                </span>
+                <p className="eyebrow mb-0">Operate · Sandbox &amp; live</p>
+                <span className="rounded-full border border-paper/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-paper/90">
+                  Enterprise plan
+                </span>
+              </div>
+              <h2 className="tt-2 text-paper text-balance">
+                Build in a sandbox. Promote to live in one click.
+              </h2>
+              <p className="mt-4 text-muted-dark leading-relaxed">
+                Enterprise teams build and test 3D experiences in a separate
+                sandbox account that no shopper can see. When one is ready,
+                promote it to your live account in one click, and update it
+                later without breaking a link.
+              </p>
+              <p className="mt-4 text-sm text-paper/80">
+                Available on the Enterprise plan. Thridify switches on sandbox
+                access for your team.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={SANDBOX_DEMO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  Book an Enterprise demo
+                </a>
+              </div>
+            </div>
+
+            {SANDBOX_VIDEO && (
+              <div className="lg:col-span-7">
+                <video
+                  className="w-full h-auto rounded-2xl border border-paper/10 bg-ink shadow-sm"
+                  style={{ aspectRatio: "16 / 9" }}
+                  width={SANDBOX_VIDEO.width}
+                  height={SANDBOX_VIDEO.height}
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={videoPoster(SANDBOX_VIDEO)}
+                  aria-label={SANDBOX_VIDEO.name}
+                >
+                  <source src={videoSrc(SANDBOX_VIDEO)} type="video/mp4" />
+                  {videoCaptions(SANDBOX_VIDEO) && (
+                    <track
+                      kind="captions"
+                      src={videoCaptions(SANDBOX_VIDEO)!}
+                      srcLang="en"
+                      label="English"
+                    />
+                  )}
+                  <a href={videoSrc(SANDBOX_VIDEO)}>Download the video (MP4)</a>
+                </video>
+                <details className="mt-4 text-sm text-muted-dark">
+                  <summary className="cursor-pointer font-medium text-paper/85">
+                    {SANDBOX_VIDEO.heading} · {SANDBOX_VIDEO.durationSeconds}{" "}
+                    seconds · read the words
+                  </summary>
+                  <p className="mt-3 leading-relaxed">
+                    {SANDBOX_VIDEO.transcript}
+                  </p>
+                </details>
+              </div>
+            )}
+          </div>
+
+          <ol className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SANDBOX_STEPS.map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <li key={step.title} className="glass-card p-6">
+                  <div className="flex items-center gap-3">
+                    <Icon
+                      className="w-5 h-5 text-primary-soft"
+                      strokeWidth={1.75}
+                      aria-hidden
+                    />
+                    <span
+                      className="text-xs font-semibold text-muted-dark"
+                      aria-hidden
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-paper">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/80">
+                    {step.body}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-8 text-sm text-muted-dark max-w-2xl">
+            Only the experience moves. Leads and analytics stay in the account
+            they came from.
+          </p>
+        </div>
+      </section>
 
       {/* FAQ — questions merchants Google (FAQPage schema above). */}
       <section id="faq" className="section scroll-mt-20">

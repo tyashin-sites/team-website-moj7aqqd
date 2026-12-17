@@ -1,4 +1,4 @@
-import { getPageVideo, videoPoster, videoSrc, VIDEO_SIZE } from '@/lib/page-videos';
+import { getPageVideo, videoCaptions, videoPoster, videoSrc, VIDEO_SIZE } from '@/lib/page-videos';
 
 /**
  * PageVideo — the short product video below a page's hero.
@@ -12,6 +12,9 @@ import { getPageVideo, videoPoster, videoSrc, VIDEO_SIZE } from '@/lib/page-vide
 export function PageVideo({ path }: { path: string }) {
   const v = getPageVideo(path);
   if (!v) return null;
+  const width = v.width ?? VIDEO_SIZE;
+  const height = v.height ?? VIDEO_SIZE;
+  const captions = videoCaptions(v);
   return (
     <section id="video" className="section pt-0 scroll-mt-20">
       <div className="container-x grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -28,9 +31,9 @@ export function PageVideo({ path }: { path: string }) {
         <div className="w-full max-w-[520px] mx-auto lg:mx-0 lg:justify-self-end">
           <video
             className="w-full h-auto rounded-2xl border border-border bg-surface shadow-sm"
-            style={{ aspectRatio: '1 / 1' }}
-            width={VIDEO_SIZE}
-            height={VIDEO_SIZE}
+            style={{ aspectRatio: `${width} / ${height}` }}
+            width={width}
+            height={height}
             controls
             playsInline
             preload="none"
@@ -38,6 +41,7 @@ export function PageVideo({ path }: { path: string }) {
             aria-label={v.name}
           >
             <source src={videoSrc(v)} type="video/mp4" />
+            {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}
             <a href={videoSrc(v)}>Download the video (MP4)</a>
           </video>
         </div>
