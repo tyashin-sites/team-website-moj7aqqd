@@ -125,7 +125,7 @@ export const PILLARS: Pillar[] = [
     features: [
       // First, so /platform's top-6 shows it; "API token access" (dropped from
       // /platform's Operate list by this) is still there under Distribute.
-      "Sandbox & live (Enterprise plan): build and test in a sandbox account, promote to your live account in one click",
+      "Sandbox & live (Enterprise plan): build in a sandbox, promote to live in one click",
       "Team and account management for multi-user brand ops",
       "Secure OAuth and webhook verification with encrypted token handling",
       "GDPR-ready endpoints for customer and shop data deletion",

@@ -14,8 +14,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PILLARS, type Pillar } from "@/lib/features";
+import { ALL_FAQS } from "@/lib/faq";
 import {
   getPageVideo,
+  videoCaptions,
   videoObjectLd,
   videoPoster,
   videoSrc,
@@ -47,12 +49,12 @@ const SANDBOX_STEPS: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: MousePointerClick,
     title: "Promote in one click",
-    body: "The experience lands in your live account exactly as you built it: as a draft, or live if that is the publishing rule your live account set.",
+    body: "The experience lands in your live account exactly as you built it. Your live account's publishing rule decides whether it arrives as a draft or goes live.",
   },
   {
     icon: History,
     title: "Update it, or roll it back",
-    body: "Promote again and the same live experience updates, so its link, embed and store connection keep working. Every update is backed up and can be rolled back.",
+    body: "Promote again to update the same live experience. Its link, embed and store connection keep working. Each update is backed up, and the latest can be rolled back.",
   },
 ];
 
@@ -134,10 +136,8 @@ const FAQS: { q: string; a: string }[] = [
     q: "Do I need a 3D team or code to publish?",
     a: "No. The Studio is a no-code draft-to-live workflow: create, edit and update 3D products, manage variants and materials, and control brand assets yourself. If you need models built, our human-delivered 3D Modelling Service produces AR-ready assets for you.",
   },
-  {
-    q: "Can we build and test experiences before they go live?",
-    a: "Yes, on the Enterprise plan. With Sandbox & live your team builds and tests 3D experiences in a sandbox account, then promotes each one to your live account in one click. It lands as a draft, or live if your live account's publishing rule says so. Promoting again updates the same live experience, keeping its link, embed and store connection, and every update can be rolled back.",
-  },
+  // One source with /faq, so the two FAQPage graphs can never disagree.
+  ...ALL_FAQS.filter((f) => f.id === "sandbox-and-live").map(({ q, a }) => ({ q, a })),
   {
     q: "Can I add 3D to any storefront?",
     a: "Yes. An embeddable widget, a CDN-light integration and API token access add the 3D viewer, configurator and AR to WooCommerce, Wix, BigCommerce, Adobe Commerce, commercetools, Squarespace, PrestaShop, Drupal or any custom storefront.",
@@ -297,8 +297,8 @@ export default function FeaturesPage() {
                   aria-hidden
                 />
                 Sandbox &amp; live
-                <span className="text-xs font-medium text-foreground/60">
-                  Enterprise
+                <span className="text-xs font-medium text-foreground/70">
+                  · Enterprise
                 </span>
               </a>
             </li>
@@ -444,6 +444,14 @@ export default function FeaturesPage() {
                   aria-label={SANDBOX_VIDEO.name}
                 >
                   <source src={videoSrc(SANDBOX_VIDEO)} type="video/mp4" />
+                  {videoCaptions(SANDBOX_VIDEO) && (
+                    <track
+                      kind="captions"
+                      src={videoCaptions(SANDBOX_VIDEO)!}
+                      srcLang="en"
+                      label="English"
+                    />
+                  )}
                   <a href={videoSrc(SANDBOX_VIDEO)}>Download the video (MP4)</a>
                 </video>
                 <details className="mt-4 text-sm text-muted-dark">
@@ -470,7 +478,10 @@ export default function FeaturesPage() {
                       strokeWidth={1.75}
                       aria-hidden
                     />
-                    <span className="text-xs font-semibold text-muted-dark">
+                    <span
+                      className="text-xs font-semibold text-muted-dark"
+                      aria-hidden
+                    >
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>

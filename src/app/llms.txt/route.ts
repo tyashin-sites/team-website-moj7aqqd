@@ -69,9 +69,9 @@ Five products, one no-code layer:
 ## Sandbox & live (Enterprise plan only)
 Live since 15 December 2026. Enterprise teams build and test 3D experiences in a separate sandbox account that no shopper sees, then promote a finished experience to their live account in one click.
 - Connect once: the live account's owner approves the connection with a one-time pairing code. Either side can disconnect at any time.
-- Promote in one click: the experience lands in the live account as a draft, or live if the live account's publishing rule says so.
+- Promote in one click: the experience lands in the live account exactly as built. The live account's publishing rule decides whether it arrives as a draft or goes live (by default an update to an experience that is already live stays live).
 - Re-promote to update: the same live experience is updated, so its link, embed and store connection keep working.
-- Every update is backed up and can be rolled back.
+- Every update is backed up; the live account can roll back the latest one.
 - Only the experience moves; leads and analytics stay in the account they came from.
 - Availability: Enterprise plan only; Thridify switches on sandbox access for the team. Not part of the Free plan.
 - Page: ${SITE_URL}/features#sandbox-and-live

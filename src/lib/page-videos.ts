@@ -4,10 +4,13 @@ import type { LdNode } from '@/lib/knowledge-graph';
 /**
  * Short product videos shown below the hero on the pages we push in search.
  *
- * Every video is a recording of a live Thridify experience from `EXP` in
+ * Most videos are recordings of a live Thridify experience from `EXP` in
  * lib/thridify.ts being used in the public viewer. The files live in
- * /public/videos: `<file>.mp4` (1:1, 720 px, H.264 + AAC) and `<file>.jpg`
- * (poster, also the VideoObject thumbnail).
+ * /public/videos: `<file>.mp4` (1:1, 720 px, H.264 + AAC unless `width` /
+ * `height` say otherwise), `<file>.jpg` (poster, also the VideoObject
+ * thumbnail) and, when `captions` is set, `<file>.en.vtt` (English captions).
+ * A 16:9 film (Sandbox & live on /features) renders in its page's own
+ * section; <PageVideo> also honours `width` / `height`.
  *
  * ONE source for three consumers, so they cannot drift:
  *  - <PageVideo> renders the player,
@@ -34,6 +37,8 @@ export interface PageVideo {
   /** Frame size in px. Defaults to the 720 x 720 product clips. */
   width?: number;
   height?: number;
+  /** True when /public/videos/<file>.en.vtt holds English captions. */
+  captions?: boolean;
 }
 
 const UPLOADED = '2026-11-15T00:00:00+00:00';
@@ -108,7 +113,7 @@ export const PAGE_VIDEOS: PageVideo[] = [
     // re-encoded to 720p for the site.
     path: '/features',
     file: 'sandbox-to-live',
-    name: 'Sandbox & live: build 3D experiences in a sandbox, promote them to live',
+    name: 'Sandbox & live (Enterprise): build 3D experiences in a sandbox, promote them to live',
     description:
       'How Thridify Enterprise teams build and test a 3D experience in a sandbox account, connect their live account once with a pairing code, promote the experience in one click, update the same live experience later and roll an update back.',
     heading: 'Watch an experience go from sandbox to live',
@@ -116,6 +121,7 @@ export const PAGE_VIDEOS: PageVideo[] = [
     uploadDate: '2026-12-17T00:00:00+00:00',
     width: 1280,
     height: 720,
+    captions: true,
     transcript:
       'No serious software team ships straight to production. Every change is built in a sandbox, tested, reviewed, and only then promoted to production. That one habit is why the apps you rely on can change every day without breaking. So why are most 3D product experiences still built straight in the live account? One wrong finish. One hotspot in the wrong place. Published by mistake, and every shopper sees it. Thridify now gives your 3D experiences the same discipline as great software. Build your experience in a sandbox account. Change finishes, variants and hotspots, and test every one, where no shopper can see it. Connect your live account once. Its owner approves the connection with a one-time pairing code. When the experience is ready, promote it. One click. It lands in your live account exactly as you built it, and stays a draft until you say go. Change it in the sandbox and promote again. The same live experience updates, so its link, its embed and its store connection keep working. And every update is backed up, so you can roll it back. Sandbox first. Then live. The way great software ships, now for your 3D experiences.',
   },
@@ -127,6 +133,9 @@ export function getPageVideo(path: string): PageVideo | undefined {
 
 export const videoSrc = (v: PageVideo) => `/videos/${v.file}.mp4`;
 export const videoPoster = (v: PageVideo) => `/videos/${v.file}.jpg`;
+/** English captions (WebVTT), or null when the video has none. */
+export const videoCaptions = (v: PageVideo) =>
+  v.captions ? `/videos/${v.file}.en.vtt` : null;
 export const VIDEO_SIZE = SIZE;
 
 /** ISO 8601 duration, e.g. PT21S. */

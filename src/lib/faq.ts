@@ -136,7 +136,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: "sandbox-and-live",
         q: "Can we build and test experiences before they go live?",
-        a: "Yes, on the Enterprise plan. With Sandbox & live your team builds and tests 3D experiences in a separate sandbox account, connects your live account once (its owner approves with a one-time pairing code) and promotes a finished experience in one click. It lands as a draft, or live if your live account's publishing rule says so. Promoting again updates the same live experience, so its link, embed and store connection keep working, and every update is backed up and can be rolled back.",
+        a: "Yes, on the Enterprise plan: with Sandbox & live your team builds and tests 3D experiences in a separate sandbox account, connects your live account once (its owner approves with a one-time pairing code) and promotes a finished experience in one click. Your live account's publishing rule decides whether it arrives as a draft or goes live. Promoting again updates the same live experience, so its link, embed and store connection keep working, and each update is backed up so the latest one can be rolled back.",
         links: [{ label: "Sandbox & live", href: "/features#sandbox-and-live" }],
       },
       {
