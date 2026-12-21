@@ -12,7 +12,6 @@ import {
 import {
   WOO_PLUGIN_URL,
   WOO_PLUGIN_NAME,
-  WOO_PLUGIN_VERSION,
   WOO_PLUGIN_SUMMARY,
   WOO_PAGE_PATH,
   WOO_DEMO_STORE_URL,
@@ -98,7 +97,7 @@ Not in the Shopify app yet: Shop the Look, Shop the Room and multi-product room 
 
 ## WooCommerce plugin
 ${WOO_PLUGIN_SUMMARY}
-- Plugin: ${WOO_PLUGIN_NAME} (slug: thridify, version ${WOO_PLUGIN_VERSION})
+- Plugin: ${WOO_PLUGIN_NAME} (slug: thridify; current version on WordPress.org)
 - WordPress.org: ${WOO_PLUGIN_URL}
 - Page on thridify.com: ${SITE_URL}${WOO_PAGE_PATH}
 - Live WooCommerce demo store: ${WOO_DEMO_STORE_URL}

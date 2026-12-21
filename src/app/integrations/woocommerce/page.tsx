@@ -11,7 +11,6 @@ import { calendlyHref } from '@/lib/calendly';
 import {
   WOO_PLUGIN_URL,
   WOO_PLUGIN_NAME,
-  WOO_PLUGIN_VERSION,
   WOO_PLUGIN_INTRO,
   WOO_PLUGIN_SUMMARY,
   WOO_PAGE_PATH,
@@ -82,7 +81,6 @@ export default function WooCommercePluginPage() {
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: '3D/AR/VR',
     operatingSystem: 'WordPress',
-    softwareVersion: WOO_PLUGIN_VERSION,
     softwareRequirements: `WordPress ${WOO_REQUIREMENTS.wordpress}+, PHP ${WOO_REQUIREMENTS.php}+, WooCommerce ${WOO_REQUIREMENTS.woocommerce}+, Thridify account`,
     url,
     downloadUrl: WOO_PLUGIN_URL,
