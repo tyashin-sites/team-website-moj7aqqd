@@ -6,6 +6,9 @@
  * Accuracy rules:
  *   - Capabilities match the plugin readme and source
  *     (thridify-adapters/packages/woocommerce, v1.0.3, checked 2026-11-04).
+ *   - No plugin version number anywhere (llms.txt, JSON-LD, copy). WordPress.org
+ *     is the source of truth for the current release; a constant here goes
+ *     stale with every plugin release (tyashin-platform#182).
  *     Shop the Look, Shop the Room, the 3D room visualizer and multi-product
  *     room scenes are thridify.com features, NOT in the plugin. Do not add them
  *     here until they ship in the plugin.
@@ -17,7 +20,6 @@
 export const WOO_PLUGIN_URL = 'https://wordpress.org/plugins/thridify/';
 export const WOO_PLUGIN_SLUG = 'thridify';
 export const WOO_PLUGIN_NAME = 'Thridify – 3D & AR Product Viewer for WooCommerce';
-export const WOO_PLUGIN_VERSION = '1.0.3';
 export const WOO_PAGE_PATH = '/integrations/woocommerce';
 export const WOO_DEMO_STORE_URL = 'https://woo.thridify.com';
 
