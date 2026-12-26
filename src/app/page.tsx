@@ -32,14 +32,12 @@ import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
 
 export const metadata = pageMetadata({
-  title: 'Thridify — Reimagine how the world experiences your products',
+  title: 'Thridify — 3D Product Configurator & AR Commerce Platform',
   description:
-    'No-code 3D and AR commerce: interactive product viewers, real-time configurators and app-free AR that help brands convert more and return less.',
+    'Thridify is a no-code 3D product configurator, 360° viewer and app-free AR platform for furniture, kitchen and custom-product brands.',
   path: '/',
   image: '/og/home.png',
   ogTitle: 'Thridify — 3D & AR Commerce Platform',
-  ogDescription:
-    'No-code 3D and AR product experiences: viewers, configurators and app-free AR for e-commerce brands.',
 });
 
 // Home content — typed, single-sourced from content/site.json (src/lib/content.ts).
@@ -71,8 +69,13 @@ export default function HomePage() {
         />
         <div className="container-x section grid lg:grid-cols-2 gap-14 items-center relative">
           <div>
-            <p data-hero="eyebrow" className="eyebrow">{home.hero.eyebrow}</p>
-            <h1 data-hero="title" className="tt-display text-paper">{home.hero.title}</h1>
+            {/* One h1 that names the category (eyebrow) and carries the headline.
+                The display styles and data-hero hooks sit on the spans, so each
+                line keeps its own entrance (see HeroMotion's LCP LAW). */}
+            <h1>
+              <span data-hero="eyebrow" className="eyebrow">{home.hero.eyebrow}</span>{' '}
+              <span data-hero="title" className="tt-display text-paper block">{home.hero.title}</span>
+            </h1>
             <p data-hero="lead" className="lead max-w-xl">{home.hero.subtitle}</p>
             <div data-hero="ctas" className="mt-10 flex flex-wrap gap-4">
               <CtaLink

@@ -22,7 +22,7 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Thridify — Reimagine how the world experiences your products',
+    default: 'Thridify — 3D Product Configurator & AR Commerce Platform',
     template: '%s | Thridify',
   },
   description:
