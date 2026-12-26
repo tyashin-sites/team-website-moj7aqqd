@@ -7,7 +7,8 @@
  * stage via closest('[data-hero-stage]') and choreographs the elements
  * tagged data-hero="eyebrow|title|lead|ctas|demo".
  *
- * LCP LAW (learned from a 13s lab LCP): the h1 IS this page's LCP element
+ * LCP LAW (learned from a 13s lab LCP): the headline (data-hero="title",
+ * inside the h1) IS this page's LCP element
  * (the demo frame renders nothing server-side — the viewer SDK owns its
  * poster). An element that is ever opacity-0/masked stops counting as
  * painted, and every re-paint stamps a NEW, later LCP candidate. So the
