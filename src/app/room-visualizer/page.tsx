@@ -21,9 +21,8 @@ import { calendlyHref } from '@/lib/calendly';
  * thridify-fe v11.6–v11.12 (Sept 28 – Oct 10 2026). Google ranks the page that
  * IS the subject, so this is a top-level slug.
  *
- * Content rules: only shipped capabilities are described as shipped (see
- * docs/ROOM-VISUALIZER-GTM.md §1 for the not-yet list); canonical metrics
- * only; no pricing (Rule 19); the only free offers are the Free plan and
+ * Content rules: only shipped capabilities are described as shipped;
+ * canonical metrics only; no pricing (Rule 19); the only free offers are the Free plan and
  * the 30-minute demo (Rule 23). Stills and recordings are real captures
  * (RoomCapture); the room films (RoomFilm) are not, and say so on the page.
  */
