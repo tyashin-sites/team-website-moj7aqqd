@@ -8,14 +8,11 @@ import { HeaderFX } from './motion/HeaderFX';
 
 export async function Header() {
   const brandKit = await getBrandKit();
-  // Self-hosted, pre-optimized brand mark (public/brand/logo-light.webp, 5KB).
-  // The platform image optimizer (/_next/image) returns 400 for the remote
-  // brand-kit PNG on OpenNext/Cloudflare — that surfaced as a console error on
-  // every page (Phase-5 best-practices). The remote source is also a 4000×4000
-  // 231KB PNG. Serving a local WebP kills the 400, the console error, the
-  // 231KB weight and the cross-origin runtime dependency. Regenerate from the
-  // brand kit if the logo changes (scratchpad sharp resize → /brand/*.webp).
-  const logoUrl = '/brand/logo-light.webp';
+  // Brand kit first: the route answers with the kit's logo when it changes, and
+  // with the small local WebP while it is the artwork that file was made from
+  // (the kit's own PNG is 4000px, 231KB). Never point next/image's optimizer at
+  // the remote PNG: it returns 400 on OpenNext/Cloudflare.
+  const logoUrl = '/brand-logo/light';
   const siteName = brandKit.siteName || headerContent.siteName;
   const { nav, cta, demoCta } = headerContent;
 

@@ -18,9 +18,8 @@ function socialIcon(label: string) {
 
 export async function Footer() {
   const brandKit = await getBrandKit();
-  // Self-hosted, pre-optimized brand mark — see Header.tsx note (the remote
-  // brand-kit PNG 400s through the OpenNext/Cloudflare image optimizer).
-  const logoUrl = '/brand/logo-dark.webp';
+  // Brand kit first, local file while unchanged; see app/brand-logo/[slot].
+  const logoUrl = '/brand-logo/dark';
   const siteName = brandKit.siteName || headerContent.siteName;
   const f = footerContent;
 
@@ -42,7 +41,7 @@ export async function Footer() {
                   width={220}
                   height={220}
                   unoptimized
-                  className="h-20 md:h-24 w-auto object-contain brightness-0 invert"
+                  className="h-20 md:h-24 w-auto object-contain"
                 />
               ) : (
                 <span className="text-4xl font-heading font-bold tracking-tight">{siteName}</span>

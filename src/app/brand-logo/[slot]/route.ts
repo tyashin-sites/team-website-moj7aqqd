@@ -1,0 +1,51 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { isLogoSlot, LOCAL_LOGO, newKitLogo } from '@/lib/brand-logo';
+
+/**
+ * The header and footer logo, resolved per request. This site's pages are
+ * static with a read-only cache (open-next.config.ts), so anything read from the
+ * brand kit while rendering a page would stay frozen until the next deploy.
+ * Resolving the image here instead keeps the pages static and the logo live.
+ */
+export const dynamic = 'force-dynamic';
+
+const KIT_URL =
+  'https://website-api.tyashin.com/api/v1/public/brand-kit.json?projectId=69f1354e7766b41fbc101ded';
+const TTL_MS = 300_000;
+/** A visitor is waiting: past this, answer with the local file and retry soon. */
+const DEADLINE_MS = 3_000;
+
+let memo: { at: number; kit: unknown } | undefined;
+
+async function brandKit(): Promise<unknown> {
+  if (memo && Date.now() - memo.at < TTL_MS) return memo.kit;
+  try {
+    const res = await fetch(KIT_URL, { cache: 'no-store', signal: AbortSignal.timeout(DEADLINE_MS) });
+    if (res.ok) memo = { at: Date.now(), kit: await res.json() };
+  } catch {
+    /* keep the last known kit */
+  }
+  return memo?.kit;
+}
+
+export async function GET(req: Request, { params }: { params: Promise<{ slot: string }> }) {
+  const { slot } = await params;
+  if (!isLogoSlot(slot)) return new Response('Not found', { status: 404 });
+
+  const kit = await brandKit();
+  const headers = {
+    'Cache-Control': kit ? 'public, max-age=300, stale-while-revalidate=86400' : 'public, max-age=30',
+  };
+  const url = newKitLogo(kit, slot);
+  if (url) return new Response(null, { status: 302, headers: { ...headers, Location: url } });
+
+  const local = LOCAL_LOGO[slot];
+  try {
+    const assets = (getCloudflareContext().env as { ASSETS?: { fetch(u: URL): Promise<Response> } }).ASSETS;
+    const file = await assets?.fetch(new URL(local, req.url));
+    if (file?.ok) return new Response(file.body, { headers: { ...headers, 'Content-Type': 'image/webp' } });
+  } catch {
+    /* next start: no assets binding */
+  }
+  return new Response(null, { status: 302, headers: { ...headers, Location: local } });
+}
