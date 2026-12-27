@@ -11,21 +11,55 @@ export const dynamic = 'force-dynamic';
 
 const KIT_URL =
   'https://website-api.tyashin.com/api/v1/public/brand-kit.json?projectId=69f1354e7766b41fbc101ded';
-const TTL_MS = 300_000;
-/** A visitor is waiting: past this, answer with the local file and retry soon. */
-const DEADLINE_MS = 3_000;
+const FRESH_MS = 300_000;
+/** A visitor is waiting: past this, answer with the local file; the read carries on for the next one. */
+const DEADLINE_MS = 1_000;
 
-let memo: { at: number; kit: unknown } | undefined;
+interface Entry {
+  at: number;
+  kit: unknown;
+}
+let memo: Entry | undefined;
 
-async function brandKit(): Promise<unknown> {
-  if (memo && Date.now() - memo.at < TTL_MS) return memo.kit;
+/** Cloudflare's per-location cache; undefined under `next start`. */
+const edge = () => (globalThis as { caches?: { default?: Cache } }).caches?.default;
+
+async function refresh(): Promise<Entry | undefined> {
   try {
-    const res = await fetch(KIT_URL, { cache: 'no-store', signal: AbortSignal.timeout(DEADLINE_MS) });
-    if (res.ok) memo = { at: Date.now(), kit: await res.json() };
+    const res = await fetch(KIT_URL, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return undefined;
+    memo = { at: Date.now(), kit: await res.json() };
+    await edge()?.put(
+      KIT_URL,
+      new Response(JSON.stringify(memo), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' },
+      }),
+    );
+    return memo;
   } catch {
-    /* keep the last known kit */
+    return undefined;
   }
-  return memo?.kit;
+}
+
+/**
+ * The last known kit at once, refreshed in the background when over 5 minutes
+ * old. A cold isolate reads it from the edge cache: asking the API every time
+ * made the header logo wait about a second.
+ */
+async function brandKit(): Promise<unknown> {
+  const known = memo ?? (await edge()?.match(KIT_URL).then((r) => r?.json() as Promise<Entry>).catch(() => undefined));
+  if (known) memo = known;
+  if (known && Date.now() - known.at < FRESH_MS) return known.kit;
+
+  const next = refresh();
+  try {
+    getCloudflareContext().ctx.waitUntil(next);
+  } catch {
+    /* next start */
+  }
+  if (known) return known.kit;
+  const deadline = new Promise<undefined>((r) => setTimeout(() => r(undefined), DEADLINE_MS));
+  return (await Promise.race([next, deadline]))?.kit;
 }
 
 export async function GET(req: Request, { params }: { params: Promise<{ slot: string }> }) {
