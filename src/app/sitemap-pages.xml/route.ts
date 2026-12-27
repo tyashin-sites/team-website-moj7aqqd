@@ -1,6 +1,7 @@
 import { getSiteRoutes } from "@/lib/site-routes";
 import { SITE_URL } from "@/lib/schema";
 import { getPageVideo, videoPoster, videoSrc } from "@/lib/page-videos";
+import { getRoomFilmVideos } from "@/lib/room-films";
 
 /**
  * /sitemap-pages.xml — the SITE'S OWN page sitemap.
@@ -54,11 +55,12 @@ export function GET(): Response {
     .filter((route) => !PLATFORM_LISTED_PATHS.has(route.path))
     .map((route) => {
       const loc = escapeXml(`${ORIGIN}${route.path}`);
-      // Video sitemap entry for pages that carry a product video (same data
-      // as the on-page player and the VideoObject JSON-LD: lib/page-videos.ts).
-      const video = getPageVideo(route.path);
-      const videoLines = video
-        ? [
+      // Video sitemap entries for pages that carry a product video or room
+      // films (same data as the on-page player and the VideoObject JSON-LD:
+      // lib/page-videos.ts and lib/room-films.ts).
+      const pageVideo = getPageVideo(route.path);
+      const videoLines = [...(pageVideo ? [pageVideo] : []), ...getRoomFilmVideos(route.path)].flatMap(
+        (video) => [
             "    <video:video>",
             `      <video:thumbnail_loc>${escapeXml(`${ORIGIN}${videoPoster(video)}`)}</video:thumbnail_loc>`,
             `      <video:title>${escapeXml(video.name)}</video:title>`,
@@ -68,8 +70,8 @@ export function GET(): Response {
             `      <video:publication_date>${video.uploadDate}</video:publication_date>`,
             "      <video:family_friendly>yes</video:family_friendly>",
             "    </video:video>",
-          ]
-        : [];
+        ],
+      );
       return [
         "  <url>",
         `    <loc>${loc}</loc>`,

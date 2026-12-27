@@ -5,6 +5,9 @@ import { breadcrumbLd, webPageLd, type LdNode } from '@/lib/knowledge-graph';
 import { JsonLd } from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
 import { RoomCapture, RoomRecording } from '@/components/RoomCapture';
+import { RoomFilm, RoomFilmNote } from '@/components/RoomFilm';
+import { getRoomFilmVideos, ROOM_FILMS } from '@/lib/room-films';
+import { videoObjectLd } from '@/lib/page-videos';
 import { calendlyHref } from '@/lib/calendly';
 
 /**
@@ -18,7 +21,8 @@ import { calendlyHref } from '@/lib/calendly';
  *
  * Content rules as /room-visualizer: shipped only (no save-and-share, no
  * embed, no BOQ — those are roadmap and are named as such in the FAQ),
- * no pricing, trial + demo are the only free offers, real captures only.
+ * no pricing, trial + demo are the only free offers. Stills and recordings are
+ * real captures; the room film (RoomFilm) is not, and says so on the page.
  */
 
 const PATH = '/shop-the-look';
@@ -169,6 +173,7 @@ export default function ShopTheLookPage() {
           }),
           serviceLd,
           faqLd,
+          ...getRoomFilmVideos(PATH).map(videoObjectLd),
           breadcrumbLd(PATH, [
             { name: 'Home', path: '/' },
             { name: '3D room visualizer', path: '/room-visualizer' },
@@ -279,17 +284,23 @@ export default function ShopTheLookPage() {
               sizes="(min-width: 768px) 33vw, 100vw"
             />
           </div>
-          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LOOP.map((d, i) => (
-              <li key={d.t} className="card p-6 relative">
-                <span className="absolute top-5 right-6 tt-mono text-foreground/30 text-sm">
-                  0{i + 1}
-                </span>
-                <h3 className="font-heading text-lg font-semibold tracking-tight pr-10">{d.t}</h3>
-                <p className="mt-3 text-sm text-foreground/70 leading-relaxed">{d.b}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="grid lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-5">
+              <RoomFilm film={ROOM_FILMS.livingRoom} sizes="(min-width: 1024px) 40vw, 100vw" />
+              <RoomFilmNote className="mt-3" />
+            </div>
+            <ol className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+              {LOOP.map((d, i) => (
+                <li key={d.t} className="card p-6 relative">
+                  <span className="absolute top-5 right-6 tt-mono text-foreground/30 text-sm">
+                    0{i + 1}
+                  </span>
+                  <h3 className="font-heading text-lg font-semibold tracking-tight pr-10">{d.t}</h3>
+                  <p className="mt-3 text-sm text-foreground/70 leading-relaxed">{d.b}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 

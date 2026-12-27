@@ -16,27 +16,37 @@ import type { LdNode } from '@/lib/knowledge-graph';
  *  - <PageVideo> renders the player,
  *  - videoObjectLd() adds the VideoObject node to the page's JSON-LD graph,
  *  - /sitemap-pages.xml adds the <video:video> entry for the page.
+ *
+ * The silent room films live in lib/room-films.ts and share the last two.
  */
-export interface PageVideo {
+/** What VideoObject and the video sitemap need, for any video on the site. */
+export interface SiteVideo {
   /** Root-relative page path the video lives on. */
   path: string;
+  /** Sets the VideoObject @id apart when a page has several videos. */
+  id?: string;
   /** Basename in /public/videos (no extension). */
   file: string;
   /** VideoObject name / sitemap title. */
   name: string;
   /** VideoObject description / sitemap description. */
   description: string;
-  /** Section heading above the player. */
-  heading: string;
   /** Whole seconds. */
   durationSeconds: number;
   /** ISO 8601 date the video was first published. */
   uploadDate: string;
-  /** The spoken words, shown under the player and sent as `transcript`. */
-  transcript: string;
   /** Frame size in px. Defaults to the 720 x 720 product clips. */
   width?: number;
   height?: number;
+  /** The spoken words, sent as `transcript`. Absent on silent films. */
+  transcript?: string;
+}
+
+export interface PageVideo extends SiteVideo {
+  /** Section heading above the player. */
+  heading: string;
+  /** The spoken words, also shown under the player. */
+  transcript: string;
   /** True when /public/videos/<file>.en.vtt holds English captions. */
   captions?: boolean;
 }
@@ -131,22 +141,22 @@ export function getPageVideo(path: string): PageVideo | undefined {
   return PAGE_VIDEOS.find((v) => v.path === path);
 }
 
-export const videoSrc = (v: PageVideo) => `/videos/${v.file}.mp4`;
-export const videoPoster = (v: PageVideo) => `/videos/${v.file}.jpg`;
+export const videoSrc = (v: SiteVideo) => `/videos/${v.file}.mp4`;
+export const videoPoster = (v: SiteVideo) => `/videos/${v.file}.jpg`;
 /** English captions (WebVTT), or null when the video has none. */
 export const videoCaptions = (v: PageVideo) =>
   v.captions ? `/videos/${v.file}.en.vtt` : null;
 export const VIDEO_SIZE = SIZE;
 
 /** ISO 8601 duration, e.g. PT21S. */
-export const videoDuration = (v: PageVideo) => `PT${v.durationSeconds}S`;
+export const videoDuration = (v: SiteVideo) => `PT${v.durationSeconds}S`;
 
 /** VideoObject node for the page's JSON-LD graph. */
-export function videoObjectLd(v: PageVideo): LdNode {
+export function videoObjectLd(v: SiteVideo): LdNode {
   const page = `${SITE_URL}${v.path}`;
   return {
     '@type': 'VideoObject',
-    '@id': `${page}#video`,
+    '@id': `${page}#${v.id ?? 'video'}`,
     name: v.name,
     description: v.description,
     thumbnailUrl: [`${SITE_URL}${videoPoster(v)}`],
@@ -155,9 +165,8 @@ export function videoObjectLd(v: PageVideo): LdNode {
     contentUrl: `${SITE_URL}${videoSrc(v)}`,
     width: v.width ?? SIZE,
     height: v.height ?? SIZE,
-    inLanguage: 'en',
     isFamilyFriendly: true,
-    transcript: v.transcript,
+    ...(v.transcript ? { inLanguage: 'en', transcript: v.transcript } : {}),
     publisher: { '@id': ORG_ID },
     isPartOf: { '@id': `${page}#webpage` },
   };
