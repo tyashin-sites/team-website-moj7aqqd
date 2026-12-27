@@ -5,6 +5,9 @@ import { breadcrumbLd, webPageLd, type LdNode } from '@/lib/knowledge-graph';
 import { JsonLd } from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
 import { RoomCapture, RoomRecording } from '@/components/RoomCapture';
+import { RoomFilm, RoomFilmNote } from '@/components/RoomFilm';
+import { getRoomFilmVideos, ROOM_FILMS } from '@/lib/room-films';
+import { videoObjectLd } from '@/lib/page-videos';
 import { CANONICAL_METRICS } from '@/lib/industries';
 import { calendlyHref } from '@/lib/calendly';
 
@@ -21,7 +24,8 @@ import { calendlyHref } from '@/lib/calendly';
  * Content rules: only shipped capabilities are described as shipped (see
  * docs/ROOM-VISUALIZER-GTM.md §1 for the not-yet list); canonical metrics
  * only; no pricing (Rule 19); the only free offers are the Free plan and
- * the 30-minute demo (Rule 23). All imagery is real captures (RoomCapture).
+ * the 30-minute demo (Rule 23). Stills and recordings are real captures
+ * (RoomCapture); the room films (RoomFilm) are not, and say so on the page.
  */
 
 const PATH = '/room-visualizer';
@@ -191,6 +195,7 @@ export default function RoomVisualizerPage() {
           }),
           serviceLd,
           faqLd,
+          ...getRoomFilmVideos(PATH).map(videoObjectLd),
           breadcrumbLd(PATH, [
             { name: 'Home', path: '/' },
             { name: '3D room visualizer', path: PATH },
@@ -252,6 +257,26 @@ export default function RoomVisualizerPage() {
               />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section id="rooms" className="section pt-0 scroll-mt-20">
+        <div className="container-x">
+          <div className="max-w-3xl mb-10">
+            <p className="eyebrow">One catalogue, five rooms</p>
+            <h2 className="tt-2">Your products, in rooms people recognise.</h2>
+            <p className="mt-4 lead">
+              Every product here is a Thridify experience from one account, placed at true size.
+              The camera walks through, and the floors and walls change on the way.
+            </p>
+          </div>
+          <RoomFilm film={ROOM_FILMS.livingRoomWide} sizes="(min-width: 1280px) 1200px, 100vw" />
+          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {[ROOM_FILMS.kitchen, ROOM_FILMS.office, ROOM_FILMS.playroom, ROOM_FILMS.wardrobe].map((film) => (
+              <RoomFilm key={film.file} film={film} sizes="(min-width: 1024px) 25vw, 50vw" />
+            ))}
+          </div>
+          <RoomFilmNote className="mt-4" />
         </div>
       </section>
 

@@ -33,6 +33,8 @@ import { HeroArt } from '@/components/HeroArt';
 import { JsonLd } from '@/components/JsonLd';
 import { PageVideo } from '@/components/PageVideo';
 import { getPageVideo, videoObjectLd } from '@/lib/page-videos';
+import { RoomFilm, RoomFilmNote } from '@/components/RoomFilm';
+import { getRoomFilmVideos, INDUSTRY_ROOM_FILM } from '@/lib/room-films';
 import { pageMetadata } from '@/lib/seo';
 import { ORG_ID } from '@/lib/schema';
 import { calendlyHref } from '@/lib/calendly';
@@ -141,10 +143,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
     .filter((x): x is Industry => Boolean(x));
 
   const pageVideo = getPageVideo(`/industries/${ind.slug}`);
+  const roomFilm = INDUSTRY_ROOM_FILM[ind.slug];
+  const videos = [...(pageVideo ? [pageVideo] : []), ...getRoomFilmVideos(`/industries/${ind.slug}`)];
 
   return (
     <>
-      <JsonLd nodes={[serviceLd, faqLd, ...(pageVideo ? [videoObjectLd(pageVideo)] : []), breadcrumbLd]} />
+      <JsonLd nodes={[serviceLd, faqLd, ...videos.map(videoObjectLd), breadcrumbLd]} />
 
       {/* Breadcrumb (visible) */}
       <nav aria-label="Breadcrumb" className="container-x pt-8">
@@ -193,9 +197,30 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <PageVideo path={`/industries/${ind.slug}`} />
 
+      {/* ROOM FILM: the vertical's products together in one room */}
+      {roomFilm ? (
+        <section id="room-film" className="section pt-0 scroll-mt-20">
+          <div className="container-x grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <p className="eyebrow">In a room</p>
+              <h2 className="tt-2 mt-3">{roomFilm.heading}</h2>
+              <p className="mt-5 text-foreground/80 max-w-xl">{roomFilm.text}</p>
+              <RoomFilmNote className="mt-5" />
+            </div>
+            <RoomFilm
+              film={roomFilm.film}
+              caption={false}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="w-full max-w-[520px] mx-auto lg:mx-0 lg:justify-self-end"
+            />
+          </div>
+        </section>
+      ) : null}
+
       <SectionIndex
         items={[
           ...(pageVideo ? [{ id: 'video', label: 'Video' }] : []),
+          ...(roomFilm ? [{ id: 'room-film', label: 'In a room' }] : []),
           { id: 'how-it-works', label: 'How it works' },
           { id: 'impact', label: 'The impact' },
           { id: 'faq', label: 'FAQ' },
