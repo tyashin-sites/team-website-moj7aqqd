@@ -4,8 +4,9 @@
  * SectionIndex — slim sticky wayfinding for the long pages (luxury pass,
  * editorial restraint track).
  *
- * Renders the same list twice: a fixed left-edge rail of hairline ticks on
- * xl+ and a slim chip strip pinned under the header on smaller screens
+ * Renders the same list twice: a fixed left-edge rail on wide screens
+ * (1640px+, where the labels clear the text column) and a slim chip strip
+ * pinned under the header on everything narrower
  * (styles: .section-index / .section-index-bar in globals.css). Scrollspy is
  * ScrollTrigger-driven — one trigger per target section spanning the
  * viewport's middle band, plus one visibility window from the first target
