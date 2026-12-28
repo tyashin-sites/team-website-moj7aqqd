@@ -70,16 +70,18 @@ export async function Footer() {
           </div>
 
           {/* Link columns — explicit grid widths so the Connect column has
-              breathing room for "+91-966-774-7082" without wrapping. */}
+              breathing room for "+91-966-774-7082" without wrapping. With
+              Solutions, Platform and Company filling the three columns, Connect
+              sits in a row of its own beneath them. */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
             {f.columns.map((col) => {
               const isConnect = col.title.toLowerCase() === 'connect';
               return (
-                <div key={col.title} className={isConnect ? 'sm:col-span-2 md:col-span-1' : ''}>
+                <div key={col.title} className={isConnect ? 'sm:col-span-2 md:col-span-3' : ''}>
                   <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-dark/80 mb-5">
                     {col.title}
                   </h4>
-                  <ul className="space-y-3">
+                  <ul className={isConnect ? 'flex flex-wrap gap-x-10 gap-y-3' : 'space-y-3'}>
                     {col.links.map((link) => {
                       const isPhone = link.href.startsWith('tel:');
                       const isMail = link.href.startsWith('mailto:');

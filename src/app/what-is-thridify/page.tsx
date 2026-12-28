@@ -79,7 +79,7 @@ const SECTIONS: { id: string; q: string; answer: string; more?: string[] }[] = [
       'Thridify pairs a no-code 3D and AR platform with a done-for-you 3D modelling service, so brands get the 3D assets AND the experience from one vendor.',
     more: [
       'Its AR is app-free: shoppers view products in their room from the browser, with no app to install.',
-      'Thridify does not do automated content generation — 3D models are built by its modelling team, not generated as synthetic photos or video.',
+      'There are two ways into 3D: the modelling team builds your catalogue for you, or you upload product photos and a short brief and review the model Thridify builds.',
       'Teams typically start by modelling one SKU to prove ROI, then expand to the configurator and AR across the catalog.',
     ],
   },

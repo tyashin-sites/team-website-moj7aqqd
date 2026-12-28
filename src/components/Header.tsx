@@ -4,6 +4,8 @@ import { getBrandKit } from '@/lib/brand-kit';
 import { headerContent } from '@/lib/content';
 import { MobileNav } from './MobileNav';
 import { HeaderCta } from './HeaderCta';
+import { SolutionsMenu } from './SolutionsMenu';
+import { SOLUTIONS_PATH } from '@/lib/solutions';
 import { HeaderFX } from './motion/HeaderFX';
 
 export async function Header() {
@@ -37,16 +39,21 @@ export async function Header() {
           )}
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-10 mx-auto">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="nav-link text-[15px] font-medium text-foreground/75 hover:text-foreground transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7 lg:gap-10 mx-auto">
+          {nav.map((item) =>
+            // The Solutions item opens the menu of every solution page.
+            item.href === SOLUTIONS_PATH ? (
+              <SolutionsMenu key={item.href} label={item.label} />
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav-link text-[15px] font-medium text-foreground/75 hover:text-foreground transition-colors"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">

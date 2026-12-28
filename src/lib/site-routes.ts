@@ -63,7 +63,18 @@ const STATIC_ROUTES: SiteRoute[] = [
   // Solution pages — one page per head term, because `/platform` (five
   // pillars) and `/features` (everything) are about the company, not about
   // the query. Top-level slugs on purpose: exact match, no parent segment.
+  { path: "/solutions", priority: 0.9, changeFrequency: "weekly" },
   { path: "/3d-product-configurator", priority: 0.95, changeFrequency: "weekly" },
+  // Solution pages added with the Solutions menu (lib/solutions.ts,
+  // lib/solution-pages.ts). tests/solutions.test.mjs fails if a menu entry
+  // has no page or no line here.
+  { path: "/photo-to-3d-model", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/text-to-3d-model", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/product-personalizer", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/price-configurator", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/material-library", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/3d-product-rendering", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/sandbox-environment", priority: 0.8, changeFrequency: "monthly" },
   { path: "/3d-product-visualization", priority: 0.9, changeFrequency: "weekly" },
   { path: "/360-product-viewer", priority: 0.9, changeFrequency: "weekly" },
   { path: "/ar-viewer", priority: 0.9, changeFrequency: "weekly" },

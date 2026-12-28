@@ -3,8 +3,8 @@
     "siteName": "Thridify",
     "nav": [
       {
-        "label": "Platform",
-        "href": "/platform"
+        "label": "Solutions",
+        "href": "/solutions"
       },
       {
         "label": "Features",
@@ -473,30 +473,50 @@
     ],
     "columns": [
       {
-        "title": "Platform",
+        "title": "Solutions",
         "links": [
           {
-            "label": "All features",
-            "href": "/features"
+            "label": "All solutions",
+            "href": "/solutions"
           },
           {
-            "label": "Demo store",
-            "href": "https://demo.thridify.com"
+            "label": "Photo to 3D Model",
+            "href": "/photo-to-3d-model"
+          },
+          {
+            "label": "Text to 3D Model",
+            "href": "/text-to-3d-model"
+          },
+          {
+            "label": "3D Modelling Service",
+            "href": "/services/3d-modelling"
+          },
+          {
+            "label": "Central Material Library",
+            "href": "/material-library"
           },
           {
             "label": "360° Product Viewer",
             "href": "/360-product-viewer"
           },
           {
-            "label": "3D Product Configurator",
-            "href": "/3d-product-configurator"
-          },
-          {
             "label": "AR Product Viewer",
             "href": "/ar-viewer"
           },
           {
-            "label": "3D Room Visualizer",
+            "label": "3D Product Configurator",
+            "href": "/3d-product-configurator"
+          },
+          {
+            "label": "Product Personalizer",
+            "href": "/product-personalizer"
+          },
+          {
+            "label": "Price Configurator",
+            "href": "/price-configurator"
+          },
+          {
+            "label": "3D Room Planner",
             "href": "/room-visualizer"
           },
           {
@@ -504,20 +524,45 @@
             "href": "/shop-the-look"
           },
           {
+            "label": "Image & Video Renders",
+            "href": "/3d-product-rendering"
+          },
+          {
             "label": "3D Product Visualization",
             "href": "/3d-product-visualization"
           },
           {
-            "label": "3D Modelling Service",
-            "href": "/services/3d-modelling"
+            "label": "Sandbox & Live",
+            "href": "/sandbox-environment"
+          }
+        ]
+      },
+      {
+        "title": "Platform",
+        "links": [
+          {
+            "label": "Platform overview",
+            "href": "/platform"
+          },
+          {
+            "label": "All features",
+            "href": "/features"
           },
           {
             "label": "Integrations",
             "href": "/integrations"
           },
           {
+            "label": "Industries",
+            "href": "/industries"
+          },
+          {
             "label": "Analytics",
             "href": "/platform#analytics"
+          },
+          {
+            "label": "Demo store",
+            "href": "https://demo.thridify.com"
           },
           {
             "label": "Device compatibility",
@@ -543,10 +588,6 @@
           {
             "label": "About",
             "href": "/about"
-          },
-          {
-            "label": "Industries",
-            "href": "/industries"
           },
           {
             "label": "Blog",

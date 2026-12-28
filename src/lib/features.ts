@@ -14,7 +14,10 @@
  *     Sandbox & live (Operate) went live on 15 Dec 2026 and is Enterprise-only:
  *     keep the "(Enterprise plan)" qualifier wherever it is named.
  *   - Positioning stays 3D & AR commerce + a human-delivered 3D Modelling
- *     Service. NO automated content-generation claim (§8 correction).
+ *     Service. Since 28 Dec 2026 the site also describes Create 3D model
+ *     (photos + brief, AI-built, per-account) and renders on their own
+ *     solution pages (lib/solution-pages.ts): describe them only as those
+ *     pages do, and never as text-only generation.
  *   - PLATFORM-NEUTRAL surface: this catalog feeds /features AND /platform, so
  *     it must NOT single out any one commerce platform (Shopify). The
  *     Shopify-SPECIFIC capabilities (Theme App Extension, App Blocks, theme

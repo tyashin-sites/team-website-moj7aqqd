@@ -858,6 +858,33 @@ html:root {
     transform: scaleX(1);
   }
 
+  /* Solutions menu panel: in the HTML always (crawlable), shown when open.
+     Fades and drops 6px; visibility flips after the fade so hidden links
+     leave the tab order. */
+  .solutions-menu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-ui) var(--ease-brand),
+      transform var(--dur-ui) var(--ease-brand),
+      visibility 0s linear var(--dur-ui);
+  }
+  .solutions-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .solutions-menu {
+      transition: none;
+      transform: none;
+    }
+  }
+
   /* Marquee logos: rest in quiet monochrome, wake to full color on hover. */
   .logo-quiet {
     filter: grayscale(1);

@@ -26,7 +26,8 @@ import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { blackFridayCta } from '@/lib/black-friday';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { SOLUTION_GROUPS, SOLUTIONS_PATH } from '@/lib/solutions';
 import { gsap, useGSAP, reduced } from '@/components/motion/gsap';
 
 interface NavItem { label: string; href: string }
@@ -89,7 +90,7 @@ export function MobileNav({
       if (!open || !panel) return;
       const links = panel.querySelectorAll<HTMLElement>('[data-nav-item]');
       const tail = panel.querySelectorAll<HTMLElement>('[data-nav-tail]');
-      (links[0]?.querySelector('a') as HTMLElement | null)?.focus({ preventScroll: true });
+      (links[0]?.querySelector('a, summary') as HTMLElement | null)?.focus({ preventScroll: true });
       if (reduced()) return;
       const t = gsap.timeline({ defaults: { ease: 'brand' } });
       t.fromTo(panel, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7 }, 0);
@@ -131,25 +132,66 @@ export function MobileNav({
 
         <nav aria-label="Primary" className="mt-6">
           <ol className="divide-y divide-paper/10 border-t border-paper/10">
-            {nav.map((item, i) => (
-              <li key={item.href} data-nav-item>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  className="group flex items-baseline gap-5 py-4 transition-micro hover:pl-1"
-                >
-                  <span className="tt-mono text-primary-soft w-7 shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="flex-1 font-heading text-[2rem] leading-none font-medium tracking-tight text-paper">
-                    {item.label}
-                  </span>
-                  <ArrowUpRight
-                    className="w-5 h-5 shrink-0 self-center text-primary-soft transition-micro group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    strokeWidth={1.75}
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
+            {nav.map((item, i) =>
+              item.href === SOLUTIONS_PATH ? (
+                // Solutions opens in place: every solution page, grouped the
+                // same way as the desktop menu (lib/solutions.ts).
+                <li key={item.href} data-nav-item>
+                  <details className="group/sol">
+                    <summary className="flex items-baseline gap-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                      <span className="tt-mono text-primary-soft w-7 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="flex-1 font-heading text-[2rem] leading-none font-medium tracking-tight text-paper">
+                        {item.label}
+                      </span>
+                      <ChevronDown
+                        className="w-5 h-5 shrink-0 self-center text-primary-soft transition-transform group-open/sol:rotate-180"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
+                    </summary>
+                    <div className="pl-12 pb-5 space-y-5">
+                      {SOLUTION_GROUPS.map((group) => (
+                        <div key={group.id}>
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-dark mb-1">
+                            {group.title}
+                          </p>
+                          <ul>
+                            {group.items.map((s) => (
+                              <li key={s.href}>
+                                <Link href={s.href} onClick={close} className="block py-2 text-lg text-paper">
+                                  {s.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <Link href={item.href} onClick={close} className="inline-block py-2 text-base font-semibold text-primary-soft">
+                        All solutions
+                      </Link>
+                    </div>
+                  </details>
+                </li>
+              ) : (
+                <li key={item.href} data-nav-item>
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    className="group flex items-baseline gap-5 py-4 transition-micro hover:pl-1"
+                  >
+                    <span className="tt-mono text-primary-soft w-7 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="flex-1 font-heading text-[2rem] leading-none font-medium tracking-tight text-paper">
+                      {item.label}
+                    </span>
+                    <ArrowUpRight
+                      className="w-5 h-5 shrink-0 self-center text-primary-soft transition-micro group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.75}
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ),
+            )}
           </ol>
         </nav>
 

@@ -78,15 +78,20 @@ const PILLAR_SEO: Record<
     keyword: "3D configurator material library",
     lead: "Build a 3D configurator with a full material library — wood, leather, metal, marble — and publish it yourself, no 3D team or code required.",
     links: [
+      { label: "Photo to 3D model", href: "/photo-to-3d-model" },
+      { label: "Central Material Library", href: "/material-library" },
+      { label: "Image & video renders", href: "/3d-product-rendering" },
       { label: "3D Modelling Service", href: "/services/3d-modelling" },
-      { label: "Furniture", href: "/industries/furniture" },
     ],
   },
   experience: {
     keyword: "AR furniture viewer & 3D product viewer",
     lead: "An AR furniture viewer and interactive 3D product viewer on every PDP — sofas, tables, chairs and beds shoppers can spin, configure and place in their own room.",
     links: [
-      { label: "3D Room Visualizer", href: "/room-visualizer" },
+      { label: "Product Configurator", href: "/3d-product-configurator" },
+      { label: "Product Personalizer", href: "/product-personalizer" },
+      { label: "Price Configurator", href: "/price-configurator" },
+      { label: "Room Planner", href: "/room-visualizer" },
       { label: "Shop the Look", href: "/shop-the-look" },
       { label: "Modular kitchens", href: "/industries/modular-kitchens" },
     ],
@@ -109,6 +114,7 @@ const PILLAR_SEO: Record<
     lead: "Sandbox & live on the Enterprise plan, multi-user teams, secure token handling, GDPR-ready endpoints and campaign vouchers — enterprise 3D commerce operations for brand teams.",
     links: [
       { label: "Sandbox & live (Enterprise)", href: "#sandbox-and-live" },
+      { label: "Sandbox environment", href: "/sandbox-environment" },
       { label: "Security & practices", href: "/security" },
       { label: "Custom integration", href: "/integrations/custom-integration" },
     ],

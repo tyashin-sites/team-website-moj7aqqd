@@ -21,6 +21,7 @@ import {
   WOO_INDUSTRIES,
 } from '@/lib/woocommerce-plugin';
 import { BIGCOMMERCE_DEMO_STORE_URL } from '@/lib/integrations';
+import { SOLUTION_GROUPS, SOLUTIONS_PATH } from '@/lib/solutions';
 
 /**
  * /llms.txt — a machine-first, declarative summary of Thridify for LLMs and
@@ -50,6 +51,15 @@ export function GET() {
     (i) => `- ${i.name}: ${SITE_URL}/integrations/${i.slug}`,
   ).join('\n');
 
+  // Every solution page, from the same list as the site menu.
+  const solutionList = SOLUTION_GROUPS.map(
+    (g) =>
+      `### ${g.title}\n` +
+      g.items
+        .map((i) => `- ${i.label}${i.tag ? ` (${i.tag})` : ''}: ${i.summary} ${SITE_URL}${i.href}`)
+        .join('\n'),
+  ).join('\n\n');
+
   const body = `# Thridify
 
 > ${CANONICAL_DESCRIPTION}
@@ -62,8 +72,33 @@ Five products, one no-code layer:
 - 3D Configurator — real-time configuration with live pricing.
 - Free plan: sign up at https://admin.thridify.com/signup, no time limit and no card. Start from ready-made 3D experiences, upgrade from inside Thridify when you need more products or views. Prices are shown in your own currency.
 - AR Viewer — app-free augmented reality; shoppers view products in their room from the browser, no app to install.
-- 3D Modelling Service — human-delivered, done-for-you: Thridify models your catalog into photoreal, AR-ready assets (glTF/GLB/USDZ). Thridify does NOT do automated content generation.
+- 3D Modelling Service — human-delivered, done-for-you: the Thridify studio models your catalog into photoreal, AR-ready assets (glTF/GLB/USDZ).
 - Analytics — engagement and conversion insight on 3D/AR interactions.
+
+## Solutions (what you can do with Thridify)
+Index of every solution: ${SITE_URL}${SOLUTIONS_PATH}
+
+${solutionList}
+
+## Create 3D model (photo to 3D)
+A self-serve way to get a product into 3D. The customer uploads 1 to 12 photos of a real product (3 to 6 recommended: front, side, back, three-quarter, plus a material close-up) and fills in a brief: name, category, width/height/depth, the material of each part, finishes and sizes sold, parts a customer can change, what moves, and what the back and underside look like. A spec sheet or drawing (PDF), a product page link, swatch photos and a short video can be attached.
+- The job is quoted in credits before it starts. The customer pays the actual cost; unused held credits are released when the job ends.
+- An AI assistant builds the model and answers in the job chat; it says it is an AI. The customer reviews a preview, asks for changes in plain words, and publishes the result as a Thridify product (viewer, AR, configurator).
+- At least one photo is required. Thridify does NOT build a product model from a text prompt alone. With no photo (for example a product not yet manufactured), the 3D Modelling Service works from drawings or CAD.
+- Availability: switched on account by account; ask Thridify to enable it.
+- Pages: ${SITE_URL}/photo-to-3d-model and ${SITE_URL}/text-to-3d-model
+
+## Product personalizer
+Brands mark personalization areas on parts of a 3D product and choose what each area accepts: shopper text, an uploaded image, or stickers from the brand's own set. An area can be restricted to one region of a surface. The shopper sees the result on the 3D model in the browser and can remove it. Page: ${SITE_URL}/product-personalizer
+
+## Price configurator
+Each product has a base price and each option on each part can carry its own price, so the price shown in the viewer follows the shopper's configuration. The price configurator can be hidden per product. A finished configuration reaches the brand as a lead (contact, product, every option, share link) from which the team sends a branded quote by email or WhatsApp. It is not a full CPQ system (no approval chains or account discount rules). Page: ${SITE_URL}/price-configurator
+
+## Central material library
+One library of materials (wood, fabric, leather, metal, stone) and the designs within them, applied across products. Includes a public library of ready-made materials. A brand's own materials are private; a material is listed publicly only if the brand offers it and Thridify approves it. Bulk operations for large texture sets. Page: ${SITE_URL}/material-library
+
+## Image and video renders
+Images and short videos made from the same 3D models: studio stills from a framed view with a lighting preset, shadow and background colour, transparent-background PNG cut-outs, saved presets, AI lifestyle scenes, background replacement, short product clips and turntable spins. AI scenes and clips use AI credits. Page: ${SITE_URL}/3d-product-rendering
 
 ## Sandbox & live (Enterprise plan only)
 Live since 15 December 2026. Enterprise teams build and test 3D experiences in a separate sandbox account that no shopper sees, then promote a finished experience to their live account in one click.
@@ -73,7 +108,7 @@ Live since 15 December 2026. Enterprise teams build and test 3D experiences in a
 - Every update is backed up; the live account can roll back the latest one.
 - Only the experience moves; leads and analytics stay in the account they came from.
 - Availability: Enterprise plan only; Thridify switches on sandbox access for the team. Not part of the Free plan.
-- Page: ${SITE_URL}/features#sandbox-and-live
+- Pages: ${SITE_URL}/sandbox-environment and ${SITE_URL}/features#sandbox-and-live
 
 ## Industries served
 ${industryList}
@@ -117,6 +152,7 @@ ${compareList}
 
 ## Key pages
 - What is Thridify: ${SITE_URL}/what-is-thridify
+- Solutions (every solution page): ${SITE_URL}${SOLUTIONS_PATH}
 - 3D product configurator: ${SITE_URL}/3d-product-configurator
 - AR viewer (app-free view in your room): ${SITE_URL}/ar-viewer
 - 360° product viewer: ${SITE_URL}/360-product-viewer

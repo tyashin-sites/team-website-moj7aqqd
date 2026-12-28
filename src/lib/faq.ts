@@ -165,7 +165,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: "ai-generated",
         q: "Does Thridify generate 3D models automatically with AI?",
-        a: "No. 3D for commerce is only meaningful when it shows true product realism — exact geometry, materials, finishes and scale — and AI generation cannot achieve that today. Thridify builds models through its in-house 3D team and vetted modelling partners, from your references, with quality checks before delivery.",
+        a: "Thridify has two routes into 3D. The 3D Modelling Service is built by 3D artists, Thridify's in-house team and vetted partners, with quality checks before delivery. Create 3D model, which is switched on account by account, uses an AI assistant to build a model from your product photos and a written brief of sizes, materials and options. You review the preview and ask for changes before you publish. Thridify does not build a product model from a text prompt alone, because a product page needs the real product.",
+        links: [
+          { label: "Photo to 3D model", href: "/photo-to-3d-model" },
+          { label: "3D Modelling Service", href: "/services/3d-modelling" },
+        ],
       },
       {
         id: "who-builds",
