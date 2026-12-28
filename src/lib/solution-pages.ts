@@ -587,9 +587,9 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     lead: 'Give each option its own price. As a shopper changes the finish, the size or a part on the 3D model, the price on screen follows, so the figure they see belongs to the exact product they built.',
     media: {
       kind: 'experience',
-      previewId: EXP.arloSofa,
-      label: 'sofa',
-      caption: 'A sofa configurator built in Thridify. Open Customize to change the fabric, the size and the legs. This demo is set up without prices.',
+      previewId: EXP.veronaSofa,
+      label: 'leather sofa',
+      caption: 'A sofa configurator built in Thridify. Open Customize to change the leather, the size, the arms and the base. This demo is set up without prices.',
     },
     definition: {
       heading: 'What a price configurator is',
@@ -742,9 +742,9 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     lead: 'Keep every wood, fabric, leather, metal and stone in one library. Apply a material to as many products as you like, and change it in one place when the collection changes.',
     media: {
       kind: 'experience',
-      previewId: EXP.veronaSofa,
-      label: 'leather sofa',
-      caption: 'One sofa, many leathers. Each finish comes from the library and is applied to the same model.',
+      previewId: EXP.napaKitchen,
+      label: 'kitchen',
+      caption: 'One kitchen, several looks. The door finishes and worktops come from the library and are applied to the same model.',
     },
     definition: {
       heading: 'What a central material library is',
@@ -900,7 +900,7 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
       images: [
         { src: '/posters/napa-courtyard-kitchen.jpg', alt: 'Still image of a 3D kitchen with an island, taken from the Thridify viewer' },
         { src: '/posters/verona-leather-sofa.jpg', alt: 'Still image of a 3D leather sofa, taken from the Thridify viewer' },
-        { src: '/posters/arlo-curved-sofa.jpg', alt: 'Still image of a 3D curved fabric sofa, taken from the Thridify viewer' },
+        { src: '/posters/dering-lounger-still.jpg', alt: 'Still image of a 3D chaise lounger, taken from the Thridify viewer' },
       ],
       caption: 'Stills taken from live 3D products in Thridify. None of these was photographed.',
     },
