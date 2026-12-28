@@ -93,12 +93,13 @@ export const PLACEHOLDER_POSTER = '/models/sheen-chair-poster.webp';
  *  posters where known, local placeholder otherwise (see PLACEHOLDER_POSTER —
  *  swap in each experience's own poster as the URLs become available). */
 export const POSTER_BY_PREVIEW: Record<string, string> = {
-  // Showcase experiences: frames captured from the live viewer (public/posters).
-  'q2zws7': '/posters/arlo-curved-sofa.jpg',
+  // Showcase experiences: clean renders from the live viewer, no controls in the
+  // picture (phones show them under a "View in 3D" button; public/posters).
+  'q2zws7': '/posters/arlo-curved-sofa-still.jpg',
   'c-tyth': '/posters/dering-lounger-still.jpg', // clean render at the viewer's default orbit, no UI (tyashin-platform#105)
-  'txop68': '/posters/verona-leather-sofa.jpg',
-  '$z6_bw': '/posters/napa-courtyard-kitchen.jpg',
-  'hz98_g': '/posters/flacon-perfume-bottle.jpg',
+  'txop68': '/posters/verona-leather-sofa-still.jpg',
+  '$z6_bw': '/posters/napa-courtyard-kitchen-still.jpg',
+  'hz98_g': '/posters/flacon-perfume-bottle-still.jpg',
   'fzxh-c': '/posters/velvet-sofa-violet.jpg',
 };
 
