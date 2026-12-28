@@ -344,7 +344,7 @@ export default async function IntegrationPage({
               </ol>
             </div>
             <aside className="lg:col-span-4">
-              <div className="card p-6 lg:sticky lg:top-28">
+              <div className="card p-6 lg:sticky lg:top-32">
                 <p className="eyebrow">{guide.gotchasHeading}</p>
                 <ul className="mt-4 space-y-4">
                   {guide.gotchas.map((g) => (

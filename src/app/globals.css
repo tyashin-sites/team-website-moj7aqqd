@@ -899,13 +899,13 @@ html:root {
   }
 
   /* ── Wayfinding: sticky section index (SectionIndex.tsx) ───────────────
-     Desktop (xl+): a fixed rail of hairline ticks at the viewport's left
-     edge, vertically centred. Labels sit beside the ticks from 2xl up (the
-     container leaves ≥8rem of gutter there); at xl they surface only for
-     the active/hovered/focused item as a glass pill so they never collide
-     with content. Mobile/tablet: a slim horizontal strip pinned under the
-     72px header. Both fade in after the hero and out before the
-     closing band — the component toggles .is-visible. */
+     Wide screens (1640px+): a fixed left-edge rail, labels always shown. The
+     longest label ends ~195px in, and .container-x text only starts further
+     right than that from ~1630px up, so below 1640px a side label would sit
+     on the headings (tyashin-platform#230). Every narrower screen gets the
+     slim horizontal strip pinned under the 72px header instead. Both fade in
+     after the hero and out before the closing band — the component toggles
+     .is-visible. Labels longer than "3D Configurator" need a new breakpoint. */
   .section-index {
     position: fixed;
     left: 1.25rem;
@@ -921,7 +921,7 @@ html:root {
     opacity: 1;
     pointer-events: auto;
   }
-  @media (min-width: 1280px) {
+  @media (min-width: 1640px) {
     .section-index {
       display: block;
     }
@@ -970,34 +970,7 @@ html:root {
   .section-index .label {
     white-space: nowrap;
   }
-  /* xl: labels collapse into a pill that only surfaces on active/hover. */
-  @media (min-width: 1280px) and (max-width: 1535.98px) {
-    .section-index .label {
-      position: absolute;
-      left: 2.5rem;
-      top: 50%;
-      transform: translate(-0.25rem, -50%);
-      padding: 0.3rem 0.7rem;
-      border-radius: var(--brand-radius-full);
-      background: color-mix(in oklab, var(--brand-bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--brand-border);
-      box-shadow: var(--shadow-rest);
-      opacity: 0;
-      pointer-events: none;
-      transition:
-        opacity var(--dur-ui) var(--ease-brand),
-        transform var(--dur-ui) var(--ease-brand);
-    }
-    .section-index a:hover .label,
-    .section-index a:focus-visible .label,
-    .section-index a[aria-current='location'] .label {
-      opacity: 1;
-      transform: translate(0, -50%);
-    }
-  }
-
-  /* Mobile / tablet strip. */
+  /* Strip: everything below 1640px. */
   .section-index-bar {
     position: fixed;
     top: 72px; /* the sticky header's constant height */
@@ -1020,7 +993,7 @@ html:root {
     transform: none;
     pointer-events: auto;
   }
-  @media (min-width: 1280px) {
+  @media (min-width: 1640px) {
     .section-index-bar {
       display: none;
     }
@@ -1483,5 +1456,15 @@ html:root {
     filter: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Section jumps on pages with the strip: land below the header (72px) AND the
+   strip (44px), so the strip never covers the heading jumped to. Unlayered and
+   more specific than the sections' scroll-mt-20 utility, which only clears the
+   header. */
+@media (max-width: 1639.98px) {
+  body:has(.section-index-bar) [id][class*='scroll-mt-'] {
+    scroll-margin-top: 7.75rem;
   }
 }
