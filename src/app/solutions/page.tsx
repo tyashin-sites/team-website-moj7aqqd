@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
 import { StartFreeCtas } from '@/components/StartFreeCtas';
 import { SOLUTION_GROUPS, SOLUTIONS_PATH } from '@/lib/solutions';
+import { clipLd } from '@/lib/solution-pages';
 
 /**
  * /solutions: every solution page in one place, grouped by the job it does.
@@ -32,6 +33,19 @@ export const metadata = pageMetadata({
   path: SOLUTIONS_PATH,
   image: '/og/default.png',
 });
+
+const HERO_CLIP = {
+  kind: 'clip' as const,
+  file: 'velvet-sofa-finishes',
+  name: 'One 3D sofa, five finishes',
+  description:
+    'A velvet sofa in the Thridify 3D viewer. The camera circles it while the sofa and pillow colours change, then moves in close on the velvet.',
+  caption: 'One 3D model in the Thridify viewer. Every colour here is a finish on the same sofa.',
+  durationSeconds: 14,
+  uploadDate: '2026-12-28T00:00:00+00:00',
+  width: 960,
+  height: 720,
+};
 
 const QUESTIONS = [
   {
@@ -88,6 +102,7 @@ export default function SolutionsPage() {
         nodes={[
           webPageLd({ path: SOLUTIONS_PATH, name: 'Thridify solutions', description: DESCRIPTION }),
           listLd,
+          clipLd(SOLUTIONS_PATH, HERO_CLIP),
           breadcrumbLd(SOLUTIONS_PATH, [
             { name: 'Home', path: '/' },
             { name: 'Solutions', path: SOLUTIONS_PATH },
@@ -97,7 +112,8 @@ export default function SolutionsPage() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 aurora opacity-60 pointer-events-none" aria-hidden />
-        <div className="container-x relative section pb-10">
+        <div className="container-x relative section pb-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7">
           <Reveal>
             <p className="eyebrow">Solutions</p>
           </Reveal>
@@ -110,6 +126,26 @@ export default function SolutionsPage() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <StartFreeCtas campaign="solutions" />
           </div>
+          </div>
+          {/* One 3D model, filmed in the Thridify viewer: the finish changes, then the camera moves in. */}
+          <figure className="lg:col-span-5">
+            <video
+              className="w-full h-auto rounded-2xl border border-border bg-surface shadow-sm"
+              style={{ aspectRatio: '4 / 3' }}
+              width={960}
+              height={720}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={`/videos/${HERO_CLIP.file}.jpg`}
+              aria-label={HERO_CLIP.name}
+            >
+              <source src={`/videos/${HERO_CLIP.file}.mp4`} type="video/mp4" />
+            </video>
+            <figcaption className="mt-3 text-sm text-foreground/65">{HERO_CLIP.caption}</figcaption>
+          </figure>
         </div>
       </section>
 

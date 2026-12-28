@@ -33,6 +33,10 @@ export const EXP = {
   veronaSofa: 'txop68', // Verona Leather Sofa: leathers, sizes, arms, base (movablefurniture)
   napaKitchen: '$z6_bw', // Napa Courtyard Kitchen: looks, door style, hood, larder animation (fixedfurniture)
   flaconBottle: 'hz98_g', // Flacon Atelier perfume bottle studio (hello)
+  // The Noorvale pieces in movablefurniture (Sahn rug /p/t1gp4z, Saelin lounge chair /p/x6z7cx) are
+  // NOT embedded live: their lighting file is on assets.thridify.com, which only answers the admin
+  // origin, so they render empty on thridify.com. The site shows stills of them (public/posters).
+  velvetSofa: 'fzxh-c', // Purple Velvet Sofa: five sofa and pillow colours, plain studio backdrop (movablefurniture)
   // --- older store samples (kept for the verticals with no showcase experience yet) ---
   modernSofa: 'k5h0f_', // Store Modern Sofa (5 finishes) — flagship configure + AR
   bicycle: '8_-uco', // Store Bicycle — detailed 360° viewer
@@ -56,6 +60,7 @@ export const PID_BY_PREVIEW: Record<string, string> = {
   'txop68': 'OPAA-VERONA',
   '$z6_bw': 'ATL-NAPA',
   'hz98_g': 'FLACON-ATELIER',
+  'fzxh-c': 'S3',
   'k5h0f_': 'StoreModernSofa',
   '8_-uco': '51',
   'jthf23': 'DiningTable',
@@ -94,6 +99,7 @@ export const POSTER_BY_PREVIEW: Record<string, string> = {
   'txop68': '/posters/verona-leather-sofa.jpg',
   '$z6_bw': '/posters/napa-courtyard-kitchen.jpg',
   'hz98_g': '/posters/flacon-perfume-bottle.jpg',
+  'fzxh-c': '/posters/velvet-sofa-violet.jpg',
 };
 
 /** Preview id → owning account, for experiences that live outside the site's
@@ -102,6 +108,7 @@ export const ACCOUNT_BY_PREVIEW: Record<string, string> = {
   'q2zws7': ACCOUNT_MOVABLE_FURNITURE,
   'c-tyth': ACCOUNT_MOVABLE_FURNITURE,
   'txop68': ACCOUNT_MOVABLE_FURNITURE,
+  'fzxh-c': ACCOUNT_MOVABLE_FURNITURE,
   '$z6_bw': ACCOUNT_FIXED_FURNITURE,
 };
 

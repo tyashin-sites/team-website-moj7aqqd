@@ -117,9 +117,9 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     availability: CREATE_AVAILABILITY,
     media: {
       kind: 'experience',
-      previewId: EXP.deringLounger,
-      label: 'lounge chair',
-      caption: 'A finished model in the Thridify viewer. Drag it to turn it around.',
+      previewId: EXP.velvetSofa,
+      label: 'velvet sofa',
+      caption: 'A finished model in the Thridify viewer. Drag it to turn it around, then open Customize to change the colour.',
     },
     definition: {
       heading: 'What photo to 3D model means here',
@@ -586,10 +586,14 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     h1: 'The price moves with every option the shopper picks.',
     lead: 'Give each option its own price. As a shopper changes the finish, the size or a part on the 3D model, the price on screen follows, so the figure they see belongs to the exact product they built.',
     media: {
-      kind: 'experience',
-      previewId: EXP.veronaSofa,
-      label: 'leather sofa',
-      caption: 'A sofa configurator built in Thridify. Open Customize to change the leather, the size, the arms and the base. This demo is set up without prices.',
+      kind: 'stills',
+      images: [
+        { src: '/posters/saelin-chair-cream.jpg', alt: '3D lounge chair with ottoman and side table in cream boucle' },
+        { src: '/posters/saelin-chair-forest.jpg', alt: 'The same 3D lounge chair in forest green velvet' },
+        { src: '/posters/saelin-chair-rust.jpg', alt: 'The same 3D lounge chair in rust velvet' },
+        { src: '/posters/saelin-chair-ink.jpg', alt: 'The same 3D lounge chair in ink blue velvet' },
+      ],
+      caption: 'One lounge chair configured four ways in Thridify. Each upholstery, the ottoman and the side table are options that can carry their own price.',
     },
     definition: {
       heading: 'What a price configurator is',
@@ -741,10 +745,14 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     h1: 'Build a finish once. Use it on every product.',
     lead: 'Keep every wood, fabric, leather, metal and stone in one library. Apply a material to as many products as you like, and change it in one place when the collection changes.',
     media: {
-      kind: 'experience',
-      previewId: EXP.napaKitchen,
-      label: 'kitchen',
-      caption: 'One kitchen, several looks. The door finishes and worktops come from the library and are applied to the same model.',
+      kind: 'stills',
+      images: [
+        { src: '/posters/sahn-rug-madder-close.jpg', alt: 'Close view of a 3D hand-knotted rug in a red and navy medallion design, showing the pile' },
+        { src: '/posters/sahn-rug-lagoon.jpg', alt: 'The same 3D rug in a teal brushstroke design, under a chair and coffee table' },
+        { src: '/posters/sahn-rug-terracotta.jpg', alt: 'The same 3D rug in a terracotta lattice design' },
+        { src: '/posters/sahn-rug-lagoon-close.jpg', alt: 'Close view of the teal brushstroke design on the 3D rug' },
+      ],
+      caption: 'One 3D rug, three of its sixteen designs. Each design is a finish from the library applied to the same model.',
     },
     definition: {
       heading: 'What a central material library is',
@@ -898,11 +906,12 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
     media: {
       kind: 'stills',
       images: [
-        { src: '/posters/napa-courtyard-kitchen.jpg', alt: 'Still image of a 3D kitchen with an island, taken from the Thridify viewer' },
-        { src: '/posters/verona-leather-sofa.jpg', alt: 'Still image of a 3D leather sofa, taken from the Thridify viewer' },
-        { src: '/posters/dering-lounger-still.jpg', alt: 'Still image of a 3D chaise lounger, taken from the Thridify viewer' },
+        { src: '/posters/velvet-sofa-violet.jpg', alt: 'Still of a 3D velvet sofa in violet, taken from the Thridify viewer' },
+        { src: '/posters/velvet-sofa-blue.jpg', alt: 'The same 3D sofa in blue with white pillows, from the same camera' },
+        { src: '/posters/velvet-sofa-green.jpg', alt: 'The same 3D sofa in green, from the same camera' },
+        { src: '/posters/velvet-sofa-close.jpg', alt: 'Close view of the violet velvet on the 3D sofa arm and pillow' },
       ],
-      caption: 'Stills taken from live 3D products in Thridify. None of these was photographed.',
+      caption: 'One 3D sofa, three finishes from the same camera, and a close view of the velvet. None of these was photographed.',
     },
     definition: {
       heading: 'What 3D product rendering is',
@@ -928,12 +937,12 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
           b: 'Choose a lighting preset, set the shadow, and pick a background colour or a transparent background for a cut-out.',
         },
         {
-          t: 'Render the still',
-          b: 'Save the image. Keep the setup as a preset and the next product gets the same look in one step.',
+          t: 'Export the still',
+          b: 'Export the image at 2048 by 2048 pixels. A still is your own 3D render and uses no credits. Keep the setup as a preset and the next product gets the same look in one step.',
         },
         {
           t: 'Add a scene or a clip with AI',
-          b: 'Place the product in a lifestyle setting, swap a background, or make a short product video or a turntable spin. These use AI credits.',
+          b: 'Send the still to an AI render to place the product in a lifestyle setting or swap its background, or make a short product video or a turntable spin. These use AI credits and follow the AI labelling policy.',
         },
       ],
     },
