@@ -11,9 +11,8 @@
  * paint. No layout shift: the viewer fills the already-sized box.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ThridifyExperience } from '@/components/signature/ThridifyExperience';
-import { restoreAuthoredFieldOfView } from '@/lib/thridify-fit';
 
 export function DeferredExperience({
   previewId,
@@ -31,12 +30,6 @@ export function DeferredExperience({
   fitAuthoredView?: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!mounted || !fitAuthoredView || !boxRef.current) return;
-    return restoreAuthoredFieldOfView(boxRef.current);
-  }, [mounted, fitAuthoredView]);
 
   useEffect(() => {
     let raf1 = 0;
@@ -64,7 +57,7 @@ export function DeferredExperience({
   }, []);
 
   return (
-    <div ref={boxRef} className={`relative overflow-hidden ${className}`} data-print="hide">
+    <div className={`relative overflow-hidden ${className}`} data-print="hide">
       {/* Neutral placeholder: stays underneath; the viewer paints over it. */}
       <div
         aria-hidden
@@ -75,6 +68,7 @@ export function DeferredExperience({
           previewId={previewId}
           label={label}
           mode="ready"
+          fitAuthoredView={fitAuthoredView}
           style={{ position: 'absolute', inset: 0 }}
         />
       )}
