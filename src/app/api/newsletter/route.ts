@@ -19,7 +19,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Result = { ok: boolean; message?: string; error?: string; status: number };
 
-async function subscribe(email: string, pageUrl: string | undefined): Promise<Result> {
+async function subscribe(
+  email: string,
+  pageUrl: string | undefined,
+  visitor: string,
+): Promise<Result> {
   const { apiKey, apiUrl } = tyashinApi();
   if (!apiKey) {
     console.log('NEWSLETTER: no TYASHIN_API_KEY binding — not forwarded');
@@ -28,7 +32,12 @@ async function subscribe(email: string, pageUrl: string | undefined): Promise<Re
   try {
     const res = await fetch(`${apiUrl}/api/v1/newsletter/public/subscribe`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': apiKey,
+        // Signed by dispatch; lets the platform see the visitor, not this Worker.
+        'X-Tyashin-Visitor': visitor,
+      },
       body: JSON.stringify({ email, source: 'thridify-blog-dispatch', metadata: pageUrl ? { pageUrl } : undefined }),
     });
     const data = (await res.json().catch(() => ({}))) as { success?: boolean; data?: { message?: string } };
@@ -70,7 +79,11 @@ export async function POST(request: Request) {
   }
 
   const result = EMAIL_RE.test(email)
-    ? await subscribe(email.toLowerCase(), pageUrl)
+    ? await subscribe(
+        email.toLowerCase(),
+        pageUrl,
+        request.headers.get('x-tyashin-visitor') ?? '',
+      )
     : ({ ok: false, error: 'Please enter a valid email address.', status: 400 } as Result);
 
   if (isJson) {

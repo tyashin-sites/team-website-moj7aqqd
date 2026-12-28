@@ -7,18 +7,16 @@ import { tyashinApi, visitorContext } from '@/lib/tyashin-api';
  * POST /api/contact
  *   1. Validates the payload (name, email required; company/category/message
  *      optional — `industry` is accepted as a legacy alias for `category`).
- *   2. ALWAYS logs the lead to the worker console with a `LEAD:` prefix so no
- *      lead is ever lost (visible in `wrangler tail` / Cloudflare logs).
- *   3. If a TYASHIN_API_KEY binding exists, forwards the lead in the
- *      background (waitUntil) to the Tyashin platform's Contact Form & Lead
- *      Capture plugin (`/api/v1/contact/public/submit`, X-API-Key auth). The
+ *   2. Sends it to the Tyashin platform's Contact Form & Lead Capture plugin
+ *      (`/api/v1/contact/public/submit`, X-API-Key auth) and waits for the
+ *      answer: "sent" is shown only when the lead is stored. The
  *      plugin stores the lead in the admin inbox, syncs it to the CRM, meters
  *      it, emails the team, and (when the admin configures a Slack webhook in
  *      the plugin settings) posts it to Slack. `company` and `category` are
  *      sent as FIRST-CLASS fields so the plugin can qualify/segment/route by
  *      them — not just buried in the message body.
- *   4. Always responds fast — forwarding never blocks the response.
- *   5. Attribution (policy §3/§9): the optional `howHeard` answer (verbatim)
+ *   3. Logs the lead's id or the error status, never what the visitor typed.
+ *   4. Attribution (policy §3/§9): the optional `howHeard` answer (verbatim)
  *      and the first/last-touch `attribution` captured client-side go into
  *      the submission's `metadata`, with the visitor's real IP and country in
  *      `metadata.visitor` (the platform's own columns see this Worker, not the
@@ -131,34 +129,25 @@ export async function POST(request: Request) {
     return reply(native, request, { ok: false, error: 'A valid email is required' }, 400);
   }
 
-  const lead = {
-    name,
-    email,
-    company: company || undefined,
-    category: category || undefined,
-    message: message || undefined,
-    howHeard: howHeard || undefined,
-    howHeardOther: howHeardOther || undefined,
-    utm: attribution?.first?.utm,
-    submittedAt: new Date().toISOString(),
-  };
+  const { apiKey, apiUrl } = tyashinApi();
+  const failed = { ok: false, error: 'We could not send your message. Please try again.' };
+  if (!apiKey) {
+    console.error('LEAD: no TYASHIN_API_KEY binding, nothing was sent');
+    return reply(native, request, failed, 503);
+  }
 
-  // Insurance: the lead is ALWAYS visible in worker logs, even if platform
-  // forwarding is unavailable or fails.
-  console.log('LEAD:', JSON.stringify(lead));
-
-  // Best-effort background forward to the Tyashin platform CRM inbox.
-  const { apiKey, apiUrl, waitUntil } = tyashinApi();
-  if (apiKey) {
-    const referer = request.headers.get('referer') || undefined;
+  try {
+    const referer = request.headers.get('referer')?.slice(0, 500) || undefined;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'X-API-Key': apiKey,
+      // Signed by dispatch; lets the platform see the visitor, not this Worker.
+      'X-Tyashin-Visitor': request.headers.get('x-tyashin-visitor') ?? '',
     };
     // The platform records these two from its request headers.
     if (visitor.userAgent) headers['User-Agent'] = visitor.userAgent;
     if (referer) headers['Referer'] = referer;
-    const forward = fetch(`${apiUrl}/api/v1/contact/public/submit`, {
+    const res = await fetch(`${apiUrl}/api/v1/contact/public/submit`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
@@ -182,22 +171,16 @@ export async function POST(request: Request) {
           visitor: { ip: visitor.ip, country: visitor.country },
         },
       }),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          console.log(
-            `LEAD: platform forward failed with status ${res.status} — lead preserved in log above`
-          );
-        }
-      })
-      .catch((err) => {
-        console.log(
-          `LEAD: platform forward errored (${String(err)}) — lead preserved in log above`
-        );
-      });
-    waitUntil(forward);
-  } else {
-    console.log('LEAD: no TYASHIN_API_KEY binding — log-only fallback used');
+    });
+    const data = (await res.json().catch(() => null)) as { data?: { id?: number } } | null;
+    if (!res.ok) {
+      console.error(`LEAD: the platform answered ${res.status}`);
+      return reply(native, request, failed, 502);
+    }
+    console.log(`LEAD: stored, id ${data?.data?.id ?? 'unknown'}`);
+  } catch (err) {
+    console.error(`LEAD: the platform could not be reached (${String(err)})`);
+    return reply(native, request, failed, 502);
   }
 
   return reply(native, request, { ok: true }, 200);
