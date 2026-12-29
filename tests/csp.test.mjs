@@ -32,6 +32,14 @@ test('ad tags installed as platform plugins stay allowed (issue 252)', () => {
   has('connect-src', 'https:');
 });
 
+test('LinkedIn, TikTok and Google Ads tags can load once switched on (issue 253)', () => {
+  has('script-src', 'https://snap.licdn.com');
+  has('script-src', 'https://analytics.tiktok.com');
+  has('script-src', 'https://www.googletagmanager.com');
+  has('script-src', 'https://www.googleadservices.com');
+  has('script-src', 'https://googleads.g.doubleclick.net');
+});
+
 test('protective directives are kept', () => {
   has('object-src', "'none'");
   has('base-uri', "'self'");

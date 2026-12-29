@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { tyashinApi, visitorContext } from '@/lib/tyashin-api';
+import { hasClickId, pickClickIds, type ClickIds } from '@/lib/click-ids';
 
 /**
  * Contact-form lead pipeline (BUILD-PLAN Phase 0).
@@ -17,8 +18,10 @@ import { tyashinApi, visitorContext } from '@/lib/tyashin-api';
  *      them — not just buried in the message body.
  *   3. Logs the lead's id or the error status, never what the visitor typed.
  *   4. Attribution (policy §3/§9): the optional `howHeard` answer (verbatim)
- *      and the first/last-touch `attribution` captured client-side go into
- *      the submission's `metadata`, with the visitor's real IP and country in
+ *      and the first/last-touch `attribution` captured client-side (utm_*
+ *      tags and the ad click ids gclid / fbclid / li_fat_id / ttclid) go into
+ *      the submission's `metadata`, which the Tyashin admin shows on the
+ *      enquiry as "Where this enquiry came from", with the visitor's real IP and country in
  *      `metadata.visitor` (the platform's own columns see this Worker, not the
  *      visitor). The visitor's User-Agent and page are forwarded as headers.
  *
@@ -44,10 +47,8 @@ type LeadPayload = {
   attribution?: unknown;
 };
 
-type CleanTouch = {
+type CleanTouch = ClickIds & {
   utm: Record<string, string>;
-  gclid?: string;
-  fbclid?: string;
   referrer?: string;
   landingPath?: string;
   at?: string;
@@ -73,13 +74,13 @@ function cleanTouch(v: unknown): CleanTouch | undefined {
   }
   const t: CleanTouch = {
     utm,
-    gclid: str(o.gclid, 200) || undefined,
-    fbclid: str(o.fbclid, 200) || undefined,
+    // Which ad the visitor clicked: gclid, fbclid, li_fat_id, ttclid.
+    ...pickClickIds(o),
     referrer: str(o.referrer, 300) || undefined,
     landingPath: str(o.landingPath, 200) || undefined,
     at: str(o.at, 40) || undefined,
   };
-  return t.landingPath || Object.keys(utm).length || t.referrer ? t : undefined;
+  return t.landingPath || Object.keys(utm).length || t.referrer || hasClickId(t) ? t : undefined;
 }
 
 function cleanAttribution(v: unknown): { first?: CleanTouch; last?: CleanTouch } | undefined {

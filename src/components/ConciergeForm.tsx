@@ -14,6 +14,7 @@ import { FormField, inputClass } from './FormField';
 import { homeContent } from '@/lib/content';
 import { getAttribution } from '@/lib/attribution';
 import { calendlyHref } from '@/lib/calendly';
+import { announceLead } from '@/lib/lead-event';
 
 const CALENDLY_URL = calendlyHref('contact');
 
@@ -81,6 +82,9 @@ export function ConciergeForm({ fallbackEmail }: { fallbackEmail: string }) {
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong');
+      // The lead is stored: tell the ad tags (Meta Lead and the like). Once
+      // per submission, consent-gated by each tag, no form values.
+      announceLead();
       setDone(true);
       setStatus('idle');
       setHowHeard('');

@@ -13,7 +13,11 @@ import {
   OFFICER,
 } from '@/content/legal/group';
 
-// Privacy policy for thridify.com and Thridify account holders. 2 November
+// Privacy policy for thridify.com and Thridify account holders. 29 December
+// 2026 (tyashin-platform issue 253): LinkedIn Insight Tag, TikTok Pixel and
+// Google Ads tag named before any of them is switched on, the enquiry-sent
+// signal, and the campaign tags kept with an enquiry. Wording by the coding
+// session, not yet read by counsel: see the issue. 2 November
 // 2026: rights in Canada and Quebec (publish kit K6-CA v1.0). 27 October
 // 2026: three-entity model (publish kit v2.0 K1) and the GDPR / UK GDPR
 // section (K6-EU v2.0, verbatim; COUNSEL-DETERMINATIONS v2.0 E1). Updated
@@ -77,8 +81,9 @@ export default function PrivacyPage() {
             commerce platform and 3D modelling service. We collect the details you send
             through our contact form or our chat assistant so we can reply and set up a demo,
             the details you give us when you open a Thridify account, and basic information
-            about how the site and its 3D demos are used. We use one advertising tool, the
-            Meta Pixel, and only if you agree to it. We do not sell your personal information. This policy explains, in
+            about how the site and its 3D demos are used. We use advertising tools (the Meta Pixel and, on the networks where we run
+            ads, the LinkedIn Insight Tag, the TikTok Pixel and the Google Ads tag), each only
+            if you agree to it. We do not sell your personal information. This policy explains, in
             plain terms, what we collect, why, how long we keep it, who we share it with, and
             the rights you have, including under the EU/UK GDPR, India&rsquo;s Digital
             Personal Data Protection Act 2023 (DPDP Act) and Canada&rsquo;s PIPEDA.
@@ -147,6 +152,30 @@ export default function PrivacyPage() {
               Facebook or Instagram ad. Meta keeps them for up to 90 days.
             </li>
             <li>
+              <strong>
+                LinkedIn Insight Tag, TikTok Pixel and Google Ads tag (advertising, only after
+                you accept, and only on the networks where we run ads):
+              </strong>{' '}
+              LinkedIn&rsquo;s code sets cookies such as <code>li_sugr</code>,{' '}
+              <code>bcookie</code> and <code>lidc</code>, and <code>li_fat_id</code> when you
+              arrive from a LinkedIn ad (kept for up to one year). TikTok&rsquo;s code sets{' '}
+              <code>_ttp</code> and <code>_tt_enable_cookie</code> (up to 13 months). Google&rsquo;s
+              code sets <code>_gcl_au</code>, and <code>_gcl_aw</code> when you arrive from a Google
+              or YouTube ad (up to 90 days). The cookie banner names each tool that is switched
+              on, and a tool added after you made your choice stays off until you are asked again.
+            </li>
+            <li>
+              <strong>Which ad or campaign brought you here:</strong> the campaign tags on the
+              link you followed (<code>utm_source</code>, <code>utm_medium</code>,{' '}
+              <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_term</code>), the
+              click ID an ad network adds to its links (<code>gclid</code>, <code>fbclid</code>,{' '}
+              <code>li_fat_id</code>, <code>ttclid</code>), the page you came from and the page
+              you landed on. If you send our contact form, these are stored with your enquiry so
+              we know which campaign it came from. They may also be kept in your browser (
+              <code>thridify_attribution</code> in local storage); they are not kept there if you
+              reject analytics cookies.
+            </li>
+            <li>
               <strong>3D demos:</strong> the Thridify viewer in our demos records how they are
               used (the product and experience, the features used, the page address and
               referrer, and the device type). Without your consent it keeps its session ID only
@@ -192,8 +221,11 @@ export default function PrivacyPage() {
               understanding how our website is used.
             </li>
             <li>
-              <strong>To show our ads on Facebook and Instagram and measure them</strong> (the
-              Meta Pixel), only if you accept advertising cookies in the cookie banner. Legal
+              <strong>
+                To show our ads on Facebook, Instagram, LinkedIn, TikTok, Google and YouTube and
+                measure them
+              </strong>{' '}
+              (the Meta Pixel, LinkedIn Insight Tag, TikTok Pixel and Google Ads tag), only if you accept advertising cookies in the cookie banner. Legal
               basis: your consent (GDPR Art. 6(1)(a) and the ePrivacy rules on cookies; under
               the DPDP Act, consent for that purpose; under PIPEDA, your express consent). You
               can withdraw it at any time through the Cookie settings link at the foot of every
@@ -263,6 +295,27 @@ export default function PrivacyPage() {
             Limited in the EU/EEA, Meta Platforms, Inc. elsewhere); what Meta then does with it
             is covered by Meta&rsquo;s own privacy policy. If you do not accept, the pixel never
             loads and Meta receives nothing from this site.
+          </p>
+          <p>
+            <strong>
+              LinkedIn, TikTok and Google (advertising), only if you accept advertising cookies:
+            </strong>{' '}
+            on the networks where we run ads, the LinkedIn Insight Tag, the TikTok Pixel and the
+            Google Ads tag send that network the pages you visit on this site, your browser and
+            device details, your IP address and the network&rsquo;s own cookie IDs, so we can show
+            our ads to people who visited and see how they perform. The companies are LinkedIn
+            Ireland Unlimited Company (LinkedIn Corporation outside the EU/EEA and Switzerland),
+            TikTok Technology Limited in the EU/EEA, TikTok Information Technologies UK Limited
+            in the UK and TikTok Pte. Ltd. or TikTok Inc. elsewhere, and Google Ireland Limited
+            (Google LLC outside the EU/EEA and Switzerland). What each of them then does with
+            the data is covered by its own privacy policy. If you do not accept, none of these
+            tags loads and those companies receive nothing from this site.
+          </p>
+          <p>
+            <strong>When you send our contact form:</strong> the advertising tools you accepted
+            are told only that an enquiry was sent, so we can count it against the ad that
+            brought you. They are not sent your name, email address, phone number, company or
+            message.
           </p>
           <p>
             We may also disclose information where required by law, to protect our rights, or
