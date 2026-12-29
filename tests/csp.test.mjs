@@ -24,6 +24,14 @@ test('analytics tags stay allowed', () => {
   has('script-src', 'https://www.googletagmanager.com');
 });
 
+test('YOM analytics can load and send (tyashin-platform issue 256)', () => {
+  // Without this host yom.min.js is blocked and no visit is recorded.
+  has('script-src', 'https://yom.aapastech.com');
+  has('script-src', 'https://*.yourownmetrics.aapastech.com');
+  // Events go to ingest.yourownmetrics.aapastech.com by fetch / sendBeacon.
+  has('connect-src', 'https:');
+});
+
 test('ad tags installed as platform plugins stay allowed (issue 252)', () => {
   // Meta Pixel: without this host fbevents.js is blocked and no visit is recorded.
   has('script-src', 'https://connect.facebook.net');
