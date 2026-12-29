@@ -14,6 +14,10 @@ import {
 } from '@/content/legal/group';
 
 // Privacy policy for thridify.com and Thridify account holders. 29 December
+// 2026 (tyashin-platform issue 258): Google's IDE cookie on doubleclick.net
+// and TikTok's ttcsid / ttclid cookies named with the vendors' own times
+// (business.safety.google/adscookies, TikTok "Using cookies with TikTok
+// Pixel"). 29 December
 // 2026 (tyashin-platform issue 253): LinkedIn Insight Tag, TikTok Pixel and
 // Google Ads tag named before any of them is switched on, the enquiry-sent
 // signal, and the campaign tags kept with an enquiry. Wording by the coding
@@ -159,9 +163,14 @@ export default function PrivacyPage() {
               LinkedIn&rsquo;s code sets cookies such as <code>li_sugr</code>,{' '}
               <code>bcookie</code> and <code>lidc</code>, and <code>li_fat_id</code> when you
               arrive from a LinkedIn ad (kept for up to one year). TikTok&rsquo;s code sets{' '}
-              <code>_ttp</code> and <code>_tt_enable_cookie</code> (up to 13 months). Google&rsquo;s
-              code sets <code>_gcl_au</code>, and <code>_gcl_aw</code> when you arrive from a Google
-              or YouTube ad (up to 90 days). The cookie banner names each tool that is switched
+              <code>_ttp</code>, <code>_tt_enable_cookie</code> and <code>ttcsid</code> cookies
+              (the name starts with <code>ttcsid_</code>) on this site, <code>ttclid</code> when
+              you arrive from a TikTok ad, and its own <code>_ttp</code> cookie on{' '}
+              <code>tiktok.com</code> (each kept for 13 months from the last time it was used).
+              Google&rsquo;s code sets <code>_gcl_au</code>, and <code>_gcl_aw</code> when you
+              arrive from a Google or YouTube ad, on this site (up to 90 days). Google also sets
+              its <code>IDE</code> cookie on <code>doubleclick.net</code>, kept for 13 months if
+              you are in the EEA or the UK and 24 months elsewhere. The cookie banner names each tool that is switched
               on, and a tool added after you made your choice stays off until you are asked again.
             </li>
             <li>
