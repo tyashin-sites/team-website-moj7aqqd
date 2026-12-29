@@ -24,6 +24,8 @@ import type React from 'react';
 import { useDemoWarm } from '@/components/signature/useDemoWarm';
 import { ThridifyExperience } from '@/components/signature/ThridifyExperience';
 import type { ThridifyMode } from '@/lib/thridify';
+import { loadModelViewer } from '@/lib/model-viewer-loader';
+import { canRenderWebGL } from '@/lib/webgl-support';
 
 const MODEL_SRC = '/models/sheen-chair.glb';
 const AR_QR_SRC = '/models/ar-qr-chair.svg';
@@ -90,6 +92,8 @@ export function HeroObject({
   const [loadViewer, setLoadViewer] = useState(false);
   const [loading, setLoading] = useState(false);
   const [autoStarted, setAutoStarted] = useState(false);
+  // No WebGL in this browser: the picture stays and nothing offers 3D.
+  const [stillOnly, setStillOnly] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [active, setActive] = useState(0);
   const [displayPrice, setDisplayPrice] = useState(FINISHES[0].price);
@@ -120,13 +124,15 @@ export function HeroObject({
   // Pull in model-viewer + the model on engagement / auto-present. Idempotent.
   function activate() {
     if (loadViewer || loading) return;
+    if (!canRenderWebGL()) {
+      setStillOnly(true);
+      return;
+    }
     setLoading(true);
-    import('@google/model-viewer')
-      .then(() => {
-        setLoadViewer(true);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    void loadModelViewer().then((ok) => {
+      if (ok) setLoadViewer(true);
+      setLoading(false);
+    });
   }
 
   // §6a/§10: warm library on idle, prefetch GLB on viewport, preload AR QR, and
@@ -141,6 +147,7 @@ export function HeroObject({
       setAutoStarted(true);
       activate();
     },
+    onUnavailable: () => setStillOnly(true),
   });
 
   // Apply a finish's base color to the model fabric material. Safe to call
@@ -267,13 +274,13 @@ export function HeroObject({
             so the live viewer reveals with no "Loading…" flash. The button
             remains for the reduced-motion / Save-Data fallback (no auto-present)
             and as a keyboard affordance until then. */}
-        {!loadViewer && !autoStarted && (
+        {!loadViewer && !autoStarted && !stillOnly && (
           <button
             type="button"
             onClick={activate}
             onMouseEnter={() => {
               // Warm the model-viewer module on hover too (belt-and-braces).
-              import('@google/model-viewer').catch(() => {});
+              void loadModelViewer();
             }}
             className="absolute inset-0 flex items-end justify-center pb-6 group focus-visible:outline-none"
             aria-label="Spin it in 3D — loads the live interactive model"
@@ -322,7 +329,7 @@ export function HeroObject({
           </p>
 
           {/* AR chip */}
-          {isCoarse ? (
+          {isCoarse && stillOnly ? null : isCoarse ? (
             <button type="button" onClick={activateAR} className="btn btn-primary text-sm py-2.5 px-4">
               View in your room
             </button>
