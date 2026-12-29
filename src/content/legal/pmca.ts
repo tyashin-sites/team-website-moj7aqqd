@@ -1,5 +1,5 @@
 // GENERATED from THRIDIFY-PUBLIC-MATERIAL-CONTRIBUTION-AGREEMENT-DRAFT.md (v0.2,
-// approved 2026-10-19): Part A (PMCA), Part B (PML-1.0) and Part C (PEL-1.0) only; the draft
+// approved 2026-10-19): Part A (PMCA), Part B (PML-1.0), Part C (PEL-1.0) and Part D (PSL-1.0) only; the draft
 // banner and notes for counsel are excluded. Edit the source and regenerate,
 // and bump the version labels for any change in meaning (accepted versions are
 // recorded per submission).
@@ -9,6 +9,10 @@
 // PEL-1.0 (20 November 2026): Part C adds the Approved Experiences schedule
 // for the Public Experience Library. Experience submissions record PEL-1.0;
 // material acceptances (PMCA-1.1) are unaffected.
+// PSL-1.0: Part D is the whole agreement for 3D spaces in the public space
+// library. It stands on its own and says the same as PSL_TERMS in thridify-fe
+// (src/modules/spaceLibrary/SpaceTerms.tsx). A change of meaning needs a new
+// version in both places and in thridify-be PSL_LICENCE_VERSION.
 // Keep PMCA_VERSION equal to the app's CONTRIBUTION_AGREEMENT_VERSION and
 // PEL_VERSION equal to thridify-be PEL_LICENCE_VERSION.
 
@@ -20,6 +24,8 @@ export const PMCA_VERSION = 'PMCA-1.1';
 export const PML_VERSION = 'PML-1.0';
 /** Part C, the Approved Experiences schedule (Public Experience Library). */
 export const PEL_VERSION = 'PEL-1.0';
+/** Part D, the terms for 3D spaces (public space library). */
+export const PSL_VERSION = 'PSL-1.0';
 export const PEL_EFFECTIVE_DATE = '20 November 2026';
 export const PMCA_EFFECTIVE_DATE = '2 November 2026';
 
@@ -601,6 +607,149 @@ export const PMCA_DOCUMENT: TLegalPart[] = [
           {
             "type": "p",
             "text": "A new version of this schedule applies only to experiences submitted after you accept it. Snapshots and Imports made under an earlier version stay under that version."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "PART D — 3D SPACES (PSL-1.0)",
+    "sections": [
+      {
+        "title": "About these terms",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These terms apply when you submit a 3D space, such as a room, a shop or a garden, to the public library of 3D spaces on Thridify. You accept them in the app by typing your full name when you submit, and we record your acceptance with the submission under version **PSL-1.0**. They apply to that space from then on. They stand on their own: Parts A, B and C are about materials and experiences and do not apply to spaces."
+          },
+          {
+            "type": "p",
+            "text": "**\"We\"** and **\"Thridify\"** mean Aapastech Private Limited, the company named in Part A, which runs Thridify. **\"You\"** means the account that submits the space."
+          }
+        ]
+      },
+      {
+        "title": "D-1 The space stays yours",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You keep ownership of your 3D space and everything in it. Nothing is transferred to us or to anyone else, and you may go on using the space, selling it or licensing it elsewhere."
+          }
+        ]
+      },
+      {
+        "title": "D-2 What you allow us to do",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You give us a permanent, worldwide, non-exclusive, royalty-free licence to store, review, publish, retire and remove the space, together with the pictures made from it, and to let any Thridify account use it as described in D-3. The licence is permanent because other people's product pages will depend on it."
+          }
+        ]
+      },
+      {
+        "title": "D-3 What other accounts may do",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "An account may:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "show its products in your space;",
+              "add a copy of the space to its own spaces, and change that copy;",
+              "use the space and its copy on its website, in its store and on its sales channels, including in pictures and videos of its products."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If an account shares a product shown in your space in the experience library, the space goes along with that product, and the accounts that add the product may use the space in the same way."
+          },
+          {
+            "type": "p",
+            "text": "Nobody may sell or give away the files of the space on their own, for example as a download, in an asset pack or on a 3D model marketplace."
+          }
+        ]
+      },
+      {
+        "title": "D-4 The copy we take",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When you submit, we take a frozen copy of the version you published. That copy is what we review and what the library shows. If you change your own space later, the library does not change; submit the space again to update it. When we approve the new version it takes the place of the old one. Nothing else in your account is shared."
+          },
+          {
+            "type": "p",
+            "text": "If we turn a submission down, or you withdraw it before we decide, we delete the frozen copy."
+          }
+        ]
+      },
+      {
+        "title": "D-5 Review",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We review every submission before it appears. We may correct its title, description and room types. We may turn it down, and we may take it out of the library later. We choose the order in which spaces are listed and which ones are featured."
+          },
+          {
+            "type": "p",
+            "text": "The library lists the space under the library name you give when you submit. Nobody pays, or gets paid, for a space in the library."
+          }
+        ]
+      },
+      {
+        "title": "D-6 Taking a space out",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You can take your space out of the library at any time in the app. From then on nobody can add it. Products already shown in it keep working, and so do copies that accounts have already added, because their product pages would break otherwise."
+          },
+          {
+            "type": "p",
+            "text": "If the law or someone's rights require it, we may remove the space from those products and copies too."
+          }
+        ]
+      },
+      {
+        "title": "D-7 What you confirm",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When you submit, you confirm that:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "you made the space, or you have permission for every part of it, including models, textures and photos that others made;",
+              "it shows no logos or trademarks of others, no artwork you may not share, no people and no personal data;",
+              "if the space was made from photos, scans or files that you provided, you own them or have permission to use them here, and if they show someone's home, the owner agreed to it."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If you think a space in the library uses your work, or shows your home, without your permission, write to contact@aapastech.com with a link to the space. We will look into it and take the space down if you are right."
+          }
+        ]
+      },
+      {
+        "title": "D-8 What a space is not",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The furniture and decoration in a space are there to set the scene. They are not products for sale. A space says nothing about how a real room is built, so do not plan or build from it."
+          }
+        ]
+      },
+      {
+        "title": "D-9 Other terms, and changes to these",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Thridify Platform Terms (https://thridify.com/legal/platform-terms), which the app calls the Terms of Service, apply as well. If they say something different about a space you submitted, these terms count."
+          },
+          {
+            "type": "p",
+            "text": "If we change these terms, the new version applies only to spaces submitted after you accept it. A space you submitted earlier stays under the version you accepted then."
           }
         ]
       }
