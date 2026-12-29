@@ -7,7 +7,7 @@
  * <img> paints immediately (fixed-size box → no CLS); the model-viewer
  * library + GLB only load once the stage comes within ~900px of the
  * viewport, after `window.load`, and never in lite mode (reduced motion /
- * Save-Data), where the poster simply stays. On the model's `load` the
+ * Save-Data) or without WebGL, where the poster simply stays. On the model's `load` the
  * poster cross-fades out under the live canvas (the model reveals at the
  * poster's own pose, so the swap is silent).
  *
@@ -19,6 +19,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
+import { canRenderWebGL } from '@/lib/webgl-support';
 import { CALLOUTS, START_POSE } from './beats';
 import { createModelViewerBackend, createThridifyViewBackend, type BackendKind, type SceneBackend } from './backend';
 
@@ -78,6 +79,7 @@ export function StoryStage({
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io?.disconnect();
+          if (!canRenderWebGL()) return;
           ensureModelViewer()
             .then(() => !cancelled && setLibReady(true))
             .catch(() => {});

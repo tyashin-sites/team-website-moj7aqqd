@@ -32,9 +32,13 @@
  * in "lite" mode it still warms the library on idle (instant click) but does
  * NOT prefetch the heavy GLB and does NOT auto-present — it falls back to
  * click-to-activate.
+ *
+ * A browser that cannot start WebGL warms nothing: `onUnavailable` fires and
+ * the demo stays a picture.
  */
 
 import { useEffect, useRef } from 'react';
+import { canRenderWebGL } from '@/lib/webgl-support';
 
 type Conn = { saveData?: boolean; effectiveType?: string };
 
@@ -65,6 +69,7 @@ export function useDemoWarm({
   qrSrc,
   autoPresent = false,
   onAutoPresent,
+  onUnavailable,
 }: {
   /** GLB to prefetch into the HTTP cache. */
   modelSrc: string;
@@ -74,10 +79,14 @@ export function useDemoWarm({
   autoPresent?: boolean;
   /** Called to bring the live viewer up (should be idempotent). */
   onAutoPresent?: () => void;
+  /** Called when this browser cannot run the live viewer at all. */
+  onUnavailable?: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const onAutoRef = useRef(onAutoPresent);
   onAutoRef.current = onAutoPresent;
+  const onUnavailableRef = useRef(onUnavailable);
+  onUnavailableRef.current = onUnavailable;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -99,6 +108,10 @@ export function useDemoWarm({
 
     function begin() {
       if (cancelled) return;
+      if (!canRenderWebGL()) {
+        onUnavailableRef.current?.();
+        return;
+      }
       // (1) Warm the model-viewer library on idle — always, even in lite mode.
       let libWarmed = false;
       onIdle(() => {
