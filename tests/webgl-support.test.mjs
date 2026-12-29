@@ -23,15 +23,20 @@ test('a working context is reported and given straight back', () => {
   assert.equal(probeWebGL(docWith(() => ({ getExtension: () => null }))), true);
 });
 
-test('every component that loads or mounts model-viewer asks first', () => {
-  const src = new URL('../src/', import.meta.url);
-  const files = readdirSync(src, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
-  const users = files.filter((f) => {
-    const code = readFileSync(new URL(f, src), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
-    return /<model-viewer\b|import\(['"]@google\/model-viewer/.test(code);
-  });
-  assert.ok(users.length >= 4, `expected the known users, got ${users}`);
-  for (const f of users) {
-    assert.match(readFileSync(new URL(f, src), 'utf8'), /canRenderWebGL\(\)/, `${f} must check canRenderWebGL()`);
-  }
+const src = new URL('../src/', import.meta.url);
+const code = (f) => readFileSync(new URL(f, src), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
+const files = readdirSync(src, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
+
+test('the library is loaded in one place, after the WebGL check', () => {
+  const importers = files.filter((f) => /['"]@google\/model-viewer['"]/.test(code(f)));
+  assert.deepEqual(importers, ['lib/model-viewer-loader.ts']);
+  const loader = code(importers[0]);
+  const check = loader.indexOf('if (!canRenderWebGL()) return false');
+  assert.ok(check > 0 && check < loader.indexOf('import('));
+});
+
+test('every component that mounts model-viewer goes through that loader', () => {
+  const mounts = files.filter((f) => /<model-viewer\b/.test(code(f)));
+  assert.equal(mounts.length, 3, `known: story, hero, capability demo; got ${mounts}`);
+  for (const f of mounts) assert.match(code(f), /loadModelViewer\(\)/, `${f} must use loadModelViewer()`);
 });

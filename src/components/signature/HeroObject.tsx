@@ -24,6 +24,7 @@ import type React from 'react';
 import { useDemoWarm } from '@/components/signature/useDemoWarm';
 import { ThridifyExperience } from '@/components/signature/ThridifyExperience';
 import type { ThridifyMode } from '@/lib/thridify';
+import { loadModelViewer } from '@/lib/model-viewer-loader';
 import { canRenderWebGL } from '@/lib/webgl-support';
 
 const MODEL_SRC = '/models/sheen-chair.glb';
@@ -128,12 +129,10 @@ export function HeroObject({
       return;
     }
     setLoading(true);
-    import('@google/model-viewer')
-      .then(() => {
-        setLoadViewer(true);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    void loadModelViewer().then((ok) => {
+      if (ok) setLoadViewer(true);
+      setLoading(false);
+    });
   }
 
   // §6a/§10: warm library on idle, prefetch GLB on viewport, preload AR QR, and
@@ -281,7 +280,7 @@ export function HeroObject({
             onClick={activate}
             onMouseEnter={() => {
               // Warm the model-viewer module on hover too (belt-and-braces).
-              if (canRenderWebGL()) import('@google/model-viewer').catch(() => {});
+              void loadModelViewer();
             }}
             className="absolute inset-0 flex items-end justify-center pb-6 group focus-visible:outline-none"
             aria-label="Spin it in 3D — loads the live interactive model"

@@ -19,7 +19,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
-import { canRenderWebGL } from '@/lib/webgl-support';
+import { loadModelViewer } from '@/lib/model-viewer-loader';
 import { CALLOUTS, START_POSE } from './beats';
 import { createModelViewerBackend, createThridifyViewBackend, type BackendKind, type SceneBackend } from './backend';
 
@@ -30,26 +30,6 @@ function isLiteMode(): boolean {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
   return reducedMotion || !!conn?.saveData;
-}
-
-/**
- * Resolve once a `model-viewer` element is registered. The Thridify viewer
- * runtime (mviewer.js, loaded by the live embeds elsewhere on the page)
- * bundles and registers model-viewer itself, and a second registration
- * throws — in whichever bundle defines it last. So when that runtime is on
- * the page, wait for ITS definition rather than racing it with ours; only
- * import @google/model-viewer on pages without it.
- */
-function ensureModelViewer(): Promise<void> {
-  if (customElements.get('model-viewer')) return Promise.resolve();
-  if (document.querySelector('script[data-thridify-mviewer]')) {
-    return customElements.whenDefined('model-viewer').then(() => undefined);
-  }
-  return import('@google/model-viewer')
-    .then(() => undefined)
-    .catch(() => {
-      if (!customElements.get('model-viewer')) throw new Error('model-viewer unavailable');
-    });
 }
 
 export function StoryStage({
@@ -79,10 +59,9 @@ export function StoryStage({
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io?.disconnect();
-          if (!canRenderWebGL()) return;
-          ensureModelViewer()
-            .then(() => !cancelled && setLibReady(true))
-            .catch(() => {});
+          void loadModelViewer().then((ok) => {
+            if (ok && !cancelled) setLibReady(true);
+          });
         },
         { rootMargin: '900px 0px' },
       );

@@ -32,6 +32,7 @@ import { RotateCcw, SlidersHorizontal, Smartphone, Play } from 'lucide-react';
 import { useDemoWarm } from '@/components/signature/useDemoWarm';
 import { ThridifyExperience } from '@/components/signature/ThridifyExperience';
 import type { ThridifyMode } from '@/lib/thridify';
+import { loadModelViewer } from '@/lib/model-viewer-loader';
 import { canRenderWebGL } from '@/lib/webgl-support';
 
 const AR_QR_SRC = '/models/ar-qr-chair.svg';
@@ -156,12 +157,10 @@ export function CapabilityDemo({
       return;
     }
     setLoading(true);
-    import('@google/model-viewer')
-      .then(() => {
-        setLive(true);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    void loadModelViewer().then((ok) => {
+      if (ok) setLive(true);
+      setLoading(false);
+    });
   }
 
   // Warm the library on idle + prefetch the GLB into cache on viewport (§6a/§10).
@@ -297,7 +296,7 @@ export function CapabilityDemo({
             onClick={activate}
             onMouseEnter={() => {
               // Warm the module on hover too (belt-and-braces with §6a warming).
-              if (canRenderWebGL()) import('@google/model-viewer').catch(() => {});
+              void loadModelViewer();
             }}
             className="absolute inset-0 flex items-end justify-center pb-5 group focus-visible:outline-none"
             aria-label={`${meta.verb} — loads the live 3D demo`}

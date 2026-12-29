@@ -38,6 +38,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { loadModelViewer } from '@/lib/model-viewer-loader';
 import { canRenderWebGL } from '@/lib/webgl-support';
 
 type Conn = { saveData?: boolean; effectiveType?: string };
@@ -61,8 +62,6 @@ function onIdle(cb: () => void) {
   if (typeof ric === 'function') ric(cb, { timeout: 2000 });
   else setTimeout(cb, 1200);
 }
-
-const warmLibrary = () => import('@google/model-viewer').catch(() => {});
 
 export function useDemoWarm({
   modelSrc,
@@ -116,7 +115,7 @@ export function useDemoWarm({
       let libWarmed = false;
       onIdle(() => {
         libWarmed = true;
-        void warmLibrary();
+        void loadModelViewer();
       });
 
       // (3) Preload the AR QR SVG once (cheap, always safe).
@@ -139,7 +138,7 @@ export function useDemoWarm({
       const prefetchGlb = (): Promise<number> => {
         if (prefetched) return Promise.resolve(0);
         prefetched = true;
-        if (!libWarmed) void warmLibrary();
+        if (!libWarmed) void loadModelViewer();
         // (2) Pull the GLB into the HTTP cache before any interaction, at LOW
         // priority so the heavy placeholder never competes with the LCP poster
         // or other critical resources (§10).
