@@ -163,9 +163,14 @@ export default function PrivacyHindiPage() {
               </strong>{' '}
               LinkedIn का कोड <code>li_sugr</code>, <code>bcookie</code> और <code>lidc</code> जैसी
               कुकीज़ सेट करता है, और LinkedIn विज्ञापन से आने पर <code>li_fat_id</code> भी (अधिकतम एक
-              साल तक)। TikTok का कोड <code>_ttp</code> और <code>_tt_enable_cookie</code> सेट करता है
-              (अधिकतम 13 महीने तक)। Google का कोड <code>_gcl_au</code> सेट करता है, और Google या
-              YouTube विज्ञापन से आने पर <code>_gcl_aw</code> भी (अधिकतम 90 दिन तक)। कुकी बैनर हर चालू
+              साल तक)। TikTok का कोड इस साइट पर <code>_ttp</code>, <code>_tt_enable_cookie</code> और{' '}
+              <code>ttcsid</code> कुकीज़ (जिनका नाम <code>ttcsid_</code> से शुरू होता है) सेट करता है,
+              TikTok विज्ञापन से आने पर <code>ttclid</code> भी, और <code>tiktok.com</code> पर अपनी{' '}
+              <code>_ttp</code> कुकी (हर एक आख़िरी बार इस्तेमाल होने के बाद 13 महीने तक रखी जाती है)।
+              Google का कोड इस साइट पर <code>_gcl_au</code> सेट करता है, और Google या YouTube
+              विज्ञापन से आने पर <code>_gcl_aw</code> भी (अधिकतम 90 दिन तक)। Google{' '}
+              <code>doubleclick.net</code> पर अपनी <code>IDE</code> कुकी भी सेट करता है, जो EEA या UK
+              में होने पर 13 महीने और बाकी जगह 24 महीने तक रखी जाती है। कुकी बैनर हर चालू
               टूल का नाम बताता है, और आपके चुनाव के बाद जोड़ा गया टूल तब तक बंद रहता है जब तक आपसे
               दोबारा पूछा न जाए।
             </li>

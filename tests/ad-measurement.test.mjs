@@ -60,3 +60,18 @@ test('the contact form announces the lead only after the server confirmed it', (
   assert.ok(fetchAt > 0 && ok > fetchAt && announce > ok, 'announceLead() must come after the success check');
   assert.equal(src.split('announceLead()').length - 1, 1, 'announced in exactly one place');
 });
+
+// tyashin-platform issue 258: the privacy pages state the vendors' own cookie
+// names and times (business.safety.google/adscookies; TikTok "Using cookies
+// with TikTok Pixel"), in English and Hindi.
+test('privacy pages name the Google IDE and TikTok ttcsid / ttclid cookies', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const file of ['src/app/privacy/page.tsx', 'src/app/privacy/hi/page.tsx']) {
+    const cookies = (await readFile(new URL(`../${file}`, import.meta.url), 'utf8')).replace(/\s+/g, ' ');
+    for (const name of ['<code>IDE</code>', '<code>doubleclick.net</code>', '<code>ttcsid_</code>', '<code>tiktok.com</code>']) {
+      assert.ok(cookies.includes(name), `${file} names ${name}`);
+    }
+    assert.match(cookies, /13 (months|महीने)[^.।]*24 (months|महीने)/, `${file} gives both IDE times`);
+    assert.match(cookies, /TikTok (ad|विज्ञापन)[^.।]*<code>ttclid<\/code>|<code>ttclid<\/code> when you arrive from a TikTok ad/, `${file} names ttclid as a cookie`);
+  }
+});
