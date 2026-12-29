@@ -147,8 +147,9 @@ export default function SecurityPage() {
 
         <LegalSection title="Cookies and tracking">
           <p>
-            The only advertising tag on this website is the Meta Pixel, and it loads only after
-            you accept advertising cookies in the cookie banner; Cloudflare may set strictly
+            The advertising tags on this website (the Meta Pixel and, on the networks where we
+            run ads, the LinkedIn Insight Tag, the TikTok Pixel and the Google Ads tag) load only
+            after you accept advertising cookies in the cookie banner; Cloudflare may set strictly
             necessary security cookies. Our chat assistant and site analytics
             keep random IDs in your browser&rsquo;s local and session storage, and the 3D demos
             do so only with your consent. The{' '}

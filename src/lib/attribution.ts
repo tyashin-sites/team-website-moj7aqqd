@@ -5,31 +5,30 @@
  * Contract:
  *   - `captureTouch()` runs on every page view. The FIRST touch is written
  *     once and never overwritten. The LAST touch is replaced only when a view
- *     carries new campaign evidence (a UTM, gclid/fbclid, or an external
+ *     carries new campaign evidence (a UTM, an ad click id, or an external
  *     referrer), so internal navigation never erases where they came from.
  *   - Persisted to localStorage only while `mayStore('analytics')` is true.
  *     Without consent the touch lives in memory for this page only, and is
  *     persisted the moment consent arrives (see AttributionCapture).
- *   - Stores campaign parameters, the referring ORIGIN + path (no query), and
- *     the landing path. Never an email, a name or any form value.
+ *   - Stores campaign parameters, the ad click ids on the landing URL (gclid,
+ *     fbclid, li_fat_id, ttclid: src/lib/click-ids.ts), the referring
+ *     ORIGIN + path (no query), and the landing path. Never an email, a name or any form value.
  *   - Everything is clipped and validated on read, so a tampered entry can't
  *     inject arbitrary data into a submission.
  */
 
 import { mayStore } from './consent';
+import { hasClickId, pickClickIds, type ClickIds } from './click-ids';
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
-const CLICK_KEYS = ['gclid', 'fbclid'] as const;
 const STORAGE_KEY = 'thridify_attribution';
 const VERSION = 1;
 const MAX = 200;
 
 export type UtmKey = (typeof UTM_KEYS)[number];
 
-export type Touch = {
+export type Touch = ClickIds & {
   utm: Partial<Record<UtmKey, string>>;
-  gclid?: string;
-  fbclid?: string;
   /** Referring origin + path, query stripped. Empty for direct visits. */
   referrer?: string;
   /** Path (no query) of the first page of this touch. */
@@ -73,8 +72,7 @@ function sanitizeTouch(t: unknown): Touch | null {
   if (!landingPath || !landingPath.startsWith('/')) return null;
   return {
     utm,
-    gclid: clip(o.gclid),
-    fbclid: clip(o.fbclid),
+    ...pickClickIds(o),
     referrer: clip(o.referrer),
     landingPath,
     at: clip(o.at) ?? new Date().toISOString(),
@@ -122,13 +120,12 @@ export function captureTouch(href: string = window.location.href, referrer: stri
   }
   const touch: Touch = {
     utm,
-    gclid: clip(url.searchParams.get('gclid')),
-    fbclid: clip(url.searchParams.get('fbclid')),
+    ...pickClickIds(url.searchParams),
     referrer: cleanReferrer(referrer, url.hostname),
     landingPath: url.pathname.slice(0, MAX),
     at: new Date().toISOString(),
   };
-  const hasEvidence = Object.keys(utm).length > 0 || CLICK_KEYS.some((k) => touch[k]) || !!touch.referrer;
+  const hasEvidence = Object.keys(utm).length > 0 || hasClickId(touch) || !!touch.referrer;
 
   const existing = memory ?? (mayStore('analytics') ? readStored() : null);
   if (!existing) {

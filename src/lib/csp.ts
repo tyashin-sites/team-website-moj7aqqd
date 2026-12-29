@@ -65,6 +65,14 @@ export const CSP_DIRECTIVES: Record<string, string[]> = {
     // accepts advertising cookies, so this host is never requested before that.
     // Its beacons (www.facebook.com/tr) are covered by img-src / connect-src.
     'https://connect.facebook.net',
+    // LinkedIn Insight Tag, TikTok Pixel and Google Ads conversion scripts
+    // (platform plugins linkedin-insight, tiktok-pixel, google-tag with an AW-
+    // ID; issue 253). Same rule: each loads only after the visitor accepts
+    // advertising cookies for it, so none of these hosts is requested before.
+    'https://snap.licdn.com',
+    'https://analytics.tiktok.com',
+    'https://www.googleadservices.com',
+    'https://googleads.g.doubleclick.net',
   ],
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
