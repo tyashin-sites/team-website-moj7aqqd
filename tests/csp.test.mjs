@@ -24,6 +24,14 @@ test('analytics tags stay allowed', () => {
   has('script-src', 'https://www.googletagmanager.com');
 });
 
+test('ad tags installed as platform plugins stay allowed (issue 252)', () => {
+  // Meta Pixel: without this host fbevents.js is blocked and no visit is recorded.
+  has('script-src', 'https://connect.facebook.net');
+  // Its beacons go out as images and fetches.
+  has('img-src', 'https:');
+  has('connect-src', 'https:');
+});
+
 test('protective directives are kept', () => {
   has('object-src', "'none'");
   has('base-uri', "'self'");
