@@ -21,6 +21,13 @@
  * back to 'report-only' first, then find the missing source in the
  * `csp_violation` log lines.
  *
+ * 29 Dec 2026 (tyashin-platform issue 252): the policy blocked the Meta Pixel
+ * the day its plugin was installed, because connect.facebook.net was not
+ * listed. A third-party tag added in the Tyashin admin (Plugins) needs its
+ * script host added here too, or it fails silently for every visitor. The
+ * platform's own list is `SCRIPT_HOSTS` in tyashin-platform
+ * aapastech-backend/src/lib/site-csp.ts; keep the ad and analytics hosts in step.
+ *
  * Not ours: a second `content-security-policy-report-only` header with
  * `connect-src 'none'` and a report-uri on csp-reporting.cloudflare.com is
  * Cloudflare's script monitor (zone setting). Ignore its console noise.
@@ -53,6 +60,11 @@ export const CSP_DIRECTIVES: Record<string, string[]> = {
     'https://www.gstatic.com',
     'https://ajax.googleapis.com',
     'https://static.cloudflareinsights.com',
+    // Meta Pixel (platform facebook-pixel plugin): fbevents.js and its
+    // signals/config script. The plugin only adds the tag after the visitor
+    // accepts advertising cookies, so this host is never requested before that.
+    // Its beacons (www.facebook.com/tr) are covered by img-src / connect-src.
+    'https://connect.facebook.net',
   ],
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
