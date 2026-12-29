@@ -28,6 +28,10 @@
  * platform's own list is `SCRIPT_HOSTS` in tyashin-platform
  * aapastech-backend/src/lib/site-csp.ts; keep the ad and analytics hosts in step.
  *
+ * 29 Dec 2026 (tyashin-platform issue 256): the same thing happened to YOM
+ * analytics the day it was switched on: yom.aapastech.com was not listed, so
+ * the SDK never ran and no visit was recorded. Added, with a test.
+ *
  * Not ours: a second `content-security-policy-report-only` header with
  * `connect-src 'none'` and a report-uri on csp-reporting.cloudflare.com is
  * Cloudflare's script monitor (zone setting). Ignore its console noise.
@@ -60,6 +64,13 @@ export const CSP_DIRECTIVES: Record<string, string[]> = {
     'https://www.gstatic.com',
     'https://ajax.googleapis.com',
     'https://static.cloudflareinsights.com',
+    // YOM analytics (platform yom-analytics plugin, tyashin-platform issue
+    // 256): the SDK is served from yom.aapastech.com. Its events go to
+    // ingest.yourownmetrics.aapastech.com, which connect-src already covers.
+    // Without this host the SDK is blocked and the site records no visits,
+    // while the admin still says it is collecting.
+    'https://yom.aapastech.com',
+    'https://*.yourownmetrics.aapastech.com',
     // Meta Pixel (platform facebook-pixel plugin): fbevents.js and its
     // signals/config script. The plugin only adds the tag after the visitor
     // accepts advertising cookies, so this host is never requested before that.
