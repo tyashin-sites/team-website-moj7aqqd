@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const read = async (file) =>
@@ -10,6 +11,12 @@ const group = await read('content/legal/group.ts');
 const terms = await read('app/legal/platform-terms/page.tsx');
 const rules = section(terms, '8. ', '9. ');
 const ai = section(terms, '9. ', '10. ');
+const previous = await read('app/legal/platform-terms/2026-11-02/page.tsx');
+const before = {
+  5: section(previous, '5. ', '8. '),
+  8: section(previous, '8. ', '9. '),
+  9: previous.slice(previous.indexOf('title="9. ')),
+};
 
 test('the effective date of the country terms is set before they are published', () => {
   assert.doesNotMatch(
@@ -48,4 +55,32 @@ test('billing follows the currency paid, and both payment processors are named',
     assert.match(page, /Stripe/);
     assert.match(page, /BILLING_AGENCY_SENTENCE/);
   }
+});
+
+test('the terms say under their date what changed, for whom and when, and link the previous wording', () => {
+  const note = terms.slice(terms.indexOf('note={'), terms.indexOf('title="1. '));
+  assert.match(note, /changed section 5 .* and sections 8 and 9/);
+  assert.match(note, /opened before this date, the changes apply to you 30 days after we tell you about them in Thridify or by email/);
+  assert.match(note, /href="\/legal\/platform-terms\/2026-11-02"/);
+});
+
+test('the previous wording is a record: nobody edits it', () => {
+  const text = Object.values(before).map((s) => s.replace(/<[^>]*>|\s+/g, ' ').replace(/ +/g, ' ').trim()).join('\n');
+  assert.equal(createHash('sha256').update(text).digest('hex'), '19a76ea2990c814e202527b1fcb8d60049f830fa319e470d5fc30c84fd004d30');
+});
+
+// The note promises customers in India that only the billing sentence changed.
+test('nothing changes for customers in India in sections 8 and 9', () => {
+  const firstList = (text) => text.match(/<ol .*?<\/ol>/)[0];
+  assert.equal(firstList(rules), firstList(before[8]));
+  const india = (text) => text.split('<li>').find((li) => li.includes('<strong>India:</strong>'));
+  for (const part of [
+    /you may face penalties under the Information Technology Act, 2000 and other laws\./,
+    /If the breach is an offence that .*?, 2012, we will report it to the authorities\./,
+  ])
+    assert.equal(india(rules).match(part)?.[0], before[8].match(part)[0]);
+  const penalties = /can lead to penalties under .*?, 1956\./;
+  assert.equal(india(ai).match(penalties)?.[0], before[9].match(penalties)[0]);
+  assert.match(india(ai), /tell a victim who complains who you are where the law allows/);
+  assert.match(rules, /Outside India, the person who posted unlawful content can also face claims in court, fines or prison/);
 });

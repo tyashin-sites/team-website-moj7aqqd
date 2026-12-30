@@ -66,6 +66,18 @@ export default function PlatformTermsPage() {
         title="Thridify Platform Terms"
         breadcrumbLabel="Platform Terms"
         effectiveDate={COUNTRY_TERMS_UPDATE_DATE}
+        note={
+          <>
+            On this date we changed section 5 (who bills you) and sections 8 and 9 (the rules for
+            content and the laws that apply in each country). If your account was opened before
+            this date, the changes apply to you 30 days after we tell you about them in Thridify
+            or by email. Until then, the terms you had before still apply. For customers in India
+            nothing changes, except that section 5 now says more clearly who bills you.{' '}
+            <LegalLink href="/legal/platform-terms/2026-11-02">
+              Read the previous wording of sections 5, 8 and 9
+            </LegalLink>
+          </>
+        }
       >
         <LegalSection title="1. About these terms" id="about">
           <RegionalEntityBlock />
@@ -365,9 +377,9 @@ export default function PlatformTermsPage() {
           <p>
             <strong>What we can do.</strong> If you break these rules, our privacy policy or
             these terms, we can suspend or end your access immediately, and remove or disable
-            access to the content, or both. If content is unlawful, the person who posted it can
-            also face claims in court, fines or prison. Depending on your country, this applies
-            too:
+            access to the content, or both. Outside India, the person who posted unlawful content
+            can also face claims in court, fines or prison. Depending on your country, this
+            applies too:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
