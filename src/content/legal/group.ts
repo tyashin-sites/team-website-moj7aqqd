@@ -26,15 +26,18 @@ export const ESTONIA_ENTITY = {
 } as const;
 
 /**
- * Publish kit v2.1: each regional company bills and collects payment from its
- * own customers (owner statement, 27 Oct 2026). Name kept for import stability.
+ * Who bills for Thridify. thridify.com only: this file is not shared with the Tyashin, YOM or
+ * aapastech.com sites, whose own sentence (publish kit v2.1) stays as it is. The seller follows who
+ * took the money: rupees go through Razorpay to the Indian company, every other currency through
+ * Stripe to the Canadian one (thridify-be Controller/Orders/invoices.ts, thridify-be#863). Name kept
+ * for import stability.
  */
 export const BILLING_AGENCY_SENTENCE =
-  'Each company bills and collects payment from its own customers: Aapastech Private Limited in India, Aapastech OÜ in the European Union and the United Kingdom, and 14818032 Canada Inc. everywhere else.';
+  'Aapastech Private Limited bills and collects payments in Indian rupees. 14818032 Canada Inc. bills and collects all other payments, including from customers in the European Union and the United Kingdom. Your invoice names the company you paid.';
 
 /** Hindi translation of BILLING_AGENCY_SENTENCE for the Hindi privacy policy (the English prevails). */
 export const BILLING_AGENCY_SENTENCE_HI =
-  'हर कंपनी अपने ग्राहकों को स्वयं बिल भेजती है और उनसे भुगतान लेती है: भारत में Aapastech Private Limited, यूरोपीय संघ और यूनाइटेड किंगडम में Aapastech OÜ, और बाकी सभी जगह 14818032 Canada Inc.।';
+  'भारतीय रुपये में होने वाले भुगतानों का बिल Aapastech Private Limited भेजती है और वही भुगतान लेती है। बाकी सभी भुगतानों का बिल 14818032 Canada Inc. भेजती है और वही भुगतान लेती है, यूरोपीय संघ और यूनाइटेड किंगडम के ग्राहकों के लिए भी। आपके इनवॉइस पर उसी कंपनी का नाम होता है जिसे आपने भुगतान किया है।';
 
 export const CANADA_ENTITY = {
   name: '14818032 Canada Inc.',
@@ -61,7 +64,16 @@ export const OFFICER = {
 export const LEGAL_UPDATE_DATE = '2 November 2026';
 
 /**
- * Privacy Policy and Security page only. 11 November 2026: the Meta Pixel (consent-gated advertising
- * tag) and the cookie-settings link. The other legal pages did not change, so they keep LEGAL_UPDATE_DATE.
+ * Security page only. 11 November 2026: the Meta Pixel (consent-gated advertising tag) and the
+ * cookie-settings link. The other legal pages did not change, so they keep LEGAL_UPDATE_DATE.
  */
 export const PRIVACY_UPDATE_DATE = '11 November 2026';
+
+/**
+ * SET BOTH DATES ON THE DAY THIS IS PUBLISHED, e.g. '5 January 2027' and '5 जनवरी 2027'. Until then
+ * the pages show this text as their date, and tests/terms-by-country.test.mjs fails.
+ * Platform Terms and Privacy Policy, and the Hindi privacy and grievance pages: rules, laws and
+ * reminders by country, and who bills for Thridify.
+ */
+export const COUNTRY_TERMS_UPDATE_DATE = 'DATE TO BE SET WHEN PUBLISHED';
+export const COUNTRY_TERMS_UPDATE_DATE_HI = 'DATE TO BE SET WHEN PUBLISHED';

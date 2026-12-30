@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
 import { GrievanceForm } from '@/components/GrievanceForm';
-import { INDIA_ENTITY, OFFICER } from '@/content/legal/group';
+import { COUNTRY_TERMS_UPDATE_DATE_HI, INDIA_ENTITY, OFFICER } from '@/content/legal/group';
 
 // Grievance Officer page in Hindi (publish kit K3 and K3b user rules, verbatim,
 // v1.1). The EU/UK and
@@ -52,7 +52,7 @@ export default function GrievanceHindiPage() {
       <LegalDocument
         eyebrow="Thridify"
         title="शिकायत अधिकारी"
-        effectiveDate="2 नवंबर 2026"
+        effectiveDate={COUNTRY_TERMS_UPDATE_DATE_HI}
         lang="hi"
         labels={{ home: 'होम', effectiveDate: 'प्रभावी तिथि:' }}
       >
@@ -212,8 +212,8 @@ export default function GrievanceHindiPage() {
             अपराधों से बालकों का संरक्षण अधिनियम, 2012 के तहत, तो हम उसकी सूचना प्राधिकरणों को देंगे।
             AI टूल्स का दुरुपयोग करके गैरकानूनी सामग्री, जैसे असली लोगों के नकली चित्र या वीडियो,
             बनाना भी इन्हीं कानूनों के तहत दंडनीय हो सकता है। AI से बनी सामग्री पर लगे लेबल या
-            मेटाडेटा न हटाएँ। हम हर तीन महीने में कम से कम एक बार सभी उपयोगकर्ताओं को इन नियमों की
-            याद दिलाते हैं।
+            मेटाडेटा न हटाएँ। हम हर तीन महीने में कम से कम एक बार भारत के सभी उपयोगकर्ताओं को इन
+            नियमों की याद दिलाते हैं।
           </p>
         </LegalSection>
 
