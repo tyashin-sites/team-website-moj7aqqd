@@ -275,5 +275,29 @@
   "kicker": "Texture painting · How-to",
   "title": "Texture painting that survives the web.",
   "poster": "hub-veneer-still"
+ },
+ {
+  "file": "blog-3d-modelling-with-ai.png",
+  "kicker": "3D modelling · AI",
+  "title": "3D modelling with AI.",
+  "poster": "sheen-chair"
+ },
+ {
+  "file": "blog-3d-modelling-with-opus-5-6.png",
+  "kicker": "3D modelling · Opus 5.6",
+  "title": "3D modelling with Opus 5.6.",
+  "poster": "machinery-camera"
+ },
+ {
+  "file": "blog-3d-renders-with-ai.png",
+  "kicker": "3D rendering · AI",
+  "title": "3D renders with AI.",
+  "poster": "hub-furniture-still"
+ },
+ {
+  "file": "blog-kitchen-renders-with-ai.png",
+  "kicker": "Kitchen renders · AI",
+  "title": "Kitchen renders with AI.",
+  "poster": "hub-wardrobe-still"
  }
 ]

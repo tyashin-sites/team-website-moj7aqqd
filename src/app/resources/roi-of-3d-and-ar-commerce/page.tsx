@@ -20,6 +20,7 @@ import { calendlyHref } from '@/lib/calendly';
 const PATH = '/resources/roi-of-3d-and-ar-commerce';
 const CALENDLY = calendlyHref('resources-roi-of-3d-and-ar-commerce');
 const PUBLISHED = '2026-09-11';
+const MODIFIED = '2027-01-02';
 
 const SOURCES = [
   {
@@ -37,6 +38,38 @@ const SOURCES = [
     label: 'Eightx — Furniture and Home Return Rate Benchmarks (industry benchmark compilation, 2025)',
     href: 'https://eightx.co/blog/average-furniture-and-home-return-rate-benchmarks',
   },
+];
+
+/**
+ * The three questions people type (aapastech/tyashin-platform#266). Each is an
+ * H2 on the page and opens with a direct answer of 40 to 60 words; the same
+ * text goes into the FAQ markup. tests/roi-answers.test.mjs holds the length
+ * and the "no promise" wording.
+ */
+const RETURNS_ARTICLE = '/blog/how-3d-product-configurators-reduce-ecommerce-returns';
+const ANSWERS = [
+  {
+    id: 'increase-sales',
+    q: 'Does a 3D product configurator increase sales?',
+    a: 'It can, when buyers hesitate over options. The public figures are for a 3D viewer and AR on one fashion brand, not for configurators: Shopify reports Rebecca Minkoff shoppers were 44% more likely to add to cart after viewing in 3D and 65% more likely to purchase after AR. Run the calculator on your own numbers.',
+  },
+  {
+    id: 'reduce-returns',
+    q: 'Does a 3D product configurator reduce the product return rate?',
+    a: 'It targets the returns caused by a wrong size, finish or fit, because the buyer sees the exact build to scale before ordering. It does not reduce returns caused by damage or late delivery. How much it moves your rate depends on how many of your returns come from those choices, so measure that share first.',
+  },
+  {
+    id: 'get-roi',
+    q: 'How do you get ROI from a 3D product configurator?',
+    a: 'Start with one product that has many options and record its conversion and return rate before launch. Run the configurator for a full return window, compare the product with a similar one without 3D, and extend to more products only when the numbers hold. The return comes from fewer returns and more completed orders.',
+  },
+];
+const ROI_STEPS = [
+  'Start with one product that has many options.',
+  'Record its conversion rate and return rate before you launch.',
+  'Run the configurator for a full return window.',
+  'Compare it with a similar product that has no 3D.',
+  'Extend to more products once the numbers hold.',
 ];
 
 const FAQS = [
@@ -59,7 +92,7 @@ const FAQS = [
 ];
 
 export const metadata = pageMetadata({
-  title: 'The ROI of 3D & AR Commerce — Returns, Conversion, Content Cost',
+  title: 'ROI of 3D Product Configurators and AR',
   description:
     'A data-backed guide to the return on 3D product viewers, configurators and app-free AR: NRF returns data, Shopify case studies, and a calculator for your own numbers.',
   keywords: [
@@ -67,6 +100,8 @@ export const metadata = pageMetadata({
     'does AR reduce returns',
     'ecommerce returns cost 2025',
     '3D configurator ROI',
+    'does a 3D product configurator increase sales',
+    '3D product configurator return rate',
     'AR conversion rate uplift',
   ],
   path: PATH,
@@ -80,7 +115,7 @@ export default function RoiGuide() {
     headline: 'The ROI of 3D and AR commerce: returns, conversion and content cost',
     description: metadata.description as string,
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: MODIFIED,
     author: { '@type': 'Organization', name: 'Thridify', url: siteUrl('/') },
     publisher: { '@type': 'Organization', name: 'Thridify', url: siteUrl('/') },
     mainEntityOfPage: siteUrl(PATH),
@@ -88,7 +123,7 @@ export default function RoiGuide() {
   };
   const faqLd: LdNode = {
     '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: [...ANSWERS, ...FAQS].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
   return (
     <>
@@ -127,6 +162,40 @@ export default function RoiGuide() {
               runs on your numbers — not ours.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* 0. The questions people ask, answered first (#266) */}
+      <section className="section pt-0">
+        <div className="container-x max-w-3xl space-y-12">
+          <div id={ANSWERS[0].id} className="scroll-mt-24">
+            <h2 className="tt-2">{ANSWERS[0].q}</h2>
+            <p className="mt-4 text-foreground/75 leading-relaxed">{ANSWERS[0].a}</p>
+            <p className="mt-3 text-sm text-foreground/70">
+              <a href="#calculator" className="text-primary underline underline-offset-2">Open the calculator</a>
+              {' · '}
+              <a href="#src-shopify" className="underline underline-offset-2">Source: Shopify</a>
+            </p>
+          </div>
+          <div id={ANSWERS[1].id} className="scroll-mt-24">
+            <h2 className="tt-2">{ANSWERS[1].q}</h2>
+            <p className="mt-4 text-foreground/75 leading-relaxed">{ANSWERS[1].a}</p>
+            <p className="mt-3 text-sm text-foreground/70">
+              {/* /blog is platform-served: plain <a>, not <Link>. */}
+              <a href={RETURNS_ARTICLE} className="text-primary underline underline-offset-2">
+                How 3D product configurators reduce ecommerce returns
+              </a>
+            </p>
+          </div>
+          <div id={ANSWERS[2].id} className="scroll-mt-24">
+            <h2 className="tt-2">{ANSWERS[2].q}</h2>
+            <p className="mt-4 text-foreground/75 leading-relaxed">{ANSWERS[2].a}</p>
+            <ol className="mt-4 space-y-2 list-decimal pl-5 text-foreground/75 leading-relaxed">
+              {ROI_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -211,7 +280,8 @@ export default function RoiGuide() {
             <h2 className="tt-2">Run it on your numbers.</h2>
             <p className="mt-4 text-foreground/70 max-w-2xl">
               Enter your monthly orders, order value and return rate. The two sliders are the only
-              assumptions. Their defaults are only a starting point; set them to what you expect.
+              assumptions. Their defaults (10% and 10%) are starting points, not results; set them
+              to what you expect.
             </p>
           </div>
           <ReturnsCalculator />
