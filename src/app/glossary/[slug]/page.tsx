@@ -126,8 +126,9 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
             // first paint (DeferredExperience), so the text stays the LCP.
             <figure className="mt-8 max-w-3xl">
               <DeferredExperience
-                previewId={EXP.flaconBottle}
-                label="perfume bottle"
+                previewId={EXP.velvetSofa}
+                label="velvet sofa"
+                fitAuthoredView
                 className="aspect-[4/3] rounded-lg border border-foreground/10 bg-tint"
               />
               <figcaption className="mt-3 text-sm text-foreground/60">{guide.liveCaption}</figcaption>
