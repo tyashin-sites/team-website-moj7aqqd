@@ -7,9 +7,9 @@ import { pageMetadata } from '@/lib/seo';
 import {
   BILLING_AGENCY_SENTENCE,
   CANADA_ENTITY,
+  COUNTRY_TERMS_UPDATE_DATE,
   ESTONIA_ENTITY,
   INDIA_ENTITY,
-  PRIVACY_UPDATE_DATE,
   OFFICER,
 } from '@/content/legal/group';
 
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
     <>
       <JsonLd nodes={[breadcrumbLd]} />
 
-      <LegalDocument eyebrow="Legal" title="Privacy Policy" effectiveDate={PRIVACY_UPDATE_DATE}>
+      <LegalDocument eyebrow="Legal" title="Privacy Policy" effectiveDate={COUNTRY_TERMS_UPDATE_DATE}>
         <p lang="hi" className="text-sm">
           <LegalLink href="/privacy/hi" hrefLang="hi">
             हिन्दी में पढ़ें
@@ -285,9 +285,10 @@ export default function PrivacyPage() {
               password resets.
             </li>
             <li>
-              <strong>Razorpay:</strong> processes payments for plans and services you buy from
-              us directly. If you use our Shopify app, Shopify bills you instead.{' '}
-              {BILLING_AGENCY_SENTENCE}
+              <strong>Razorpay and Stripe:</strong> process payments for plans and services you buy
+              from us directly. Razorpay handles payments in Indian rupees, and Stripe handles
+              payments in all other currencies. {BILLING_AGENCY_SENTENCE} If you use our Shopify
+              app, Shopify bills you instead.
             </li>
             <li>
               <strong>The other companies in our group</strong> ({INDIA_ENTITY.name},{' '}

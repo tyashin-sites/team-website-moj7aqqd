@@ -17,6 +17,7 @@ export function LegalDocument({
   eyebrow,
   title,
   effectiveDate,
+  note,
   breadcrumbLabel,
   lang,
   labels,
@@ -25,6 +26,8 @@ export function LegalDocument({
   eyebrow: string;
   title: string;
   effectiveDate: string;
+  /** A short paragraph right under the date, e.g. what changed on it and for whom. */
+  note?: ReactNode;
   /** Short label for the visible breadcrumb trail (defaults to the title). */
   breadcrumbLabel?: string;
   /** Language of the document when it is not English (e.g. 'hi' for /grievance/hi). */
@@ -59,6 +62,9 @@ export function LegalDocument({
             <p className="text-sm text-foreground/70">
               {labels?.effectiveDate ?? 'Effective date:'} {effectiveDate}
             </p>
+            {note && (
+              <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-foreground/75">{note}</p>
+            )}
           </div>
         </div>
       </section>

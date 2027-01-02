@@ -7,6 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 import {
   BILLING_AGENCY_SENTENCE_HI,
   CANADA_ENTITY,
+  COUNTRY_TERMS_UPDATE_DATE_HI,
   ESTONIA_ENTITY,
   INDIA_ENTITY,
   OFFICER,
@@ -59,7 +60,7 @@ export default function PrivacyHindiPage() {
       <LegalDocument
         eyebrow="Thridify"
         title="गोपनीयता नीति"
-        effectiveDate="11 नवंबर 2026"
+        effectiveDate={COUNTRY_TERMS_UPDATE_DATE_HI}
         lang="hi"
         labels={{ home: 'होम', effectiveDate: 'प्रभावी तिथि:' }}
       >
@@ -283,9 +284,10 @@ export default function PrivacyHindiPage() {
               रीसेट।
             </li>
             <li>
-              <strong>Razorpay:</strong> उन प्लान और सेवाओं के भुगतान प्रोसेस करता है जो आप सीधे
-              हमसे खरीदते हैं। अगर आप हमारा Shopify ऐप इस्तेमाल करते हैं, तो इसके बजाय Shopify आपको
-              बिल भेजता है। {BILLING_AGENCY_SENTENCE_HI}
+              <strong>Razorpay और Stripe:</strong> उन प्लान और सेवाओं के भुगतान प्रोसेस करते हैं जो
+              आप सीधे हमसे खरीदते हैं। भारतीय रुपये में होने वाले भुगतान Razorpay और बाकी सभी मुद्राओं
+              में होने वाले भुगतान Stripe प्रोसेस करता है। {BILLING_AGENCY_SENTENCE_HI} अगर आप हमारा
+              Shopify ऐप इस्तेमाल करते हैं, तो इसके बजाय Shopify आपको बिल भेजता है।
             </li>
             <li>
               <strong>हमारे समूह की अन्य कंपनियाँ</strong> (<span lang="en">{INDIA_ENTITY.name}</span>,{' '}

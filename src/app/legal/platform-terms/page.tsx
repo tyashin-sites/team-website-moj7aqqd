@@ -6,9 +6,9 @@ import { pageMetadata } from '@/lib/seo';
 import {
   BILLING_AGENCY_SENTENCE,
   CANADA_ENTITY,
+  COUNTRY_TERMS_UPDATE_DATE,
   ESTONIA_ENTITY,
   INDIA_ENTITY,
-  LEGAL_UPDATE_DATE,
   OFFICER,
 } from '@/content/legal/group';
 
@@ -25,6 +25,10 @@ import {
 // 26 October 2026: Razorpay orders (Controller/Orders), Shopify Billing
 // subscriptions and one-time purchases (Controller/Shopify/billing.ts),
 // India GST tax-inclusive invoices (services/invoice.ts). No prices here.
+// Sections 8 and 9 say the same, by country, as the rules notices in the admin
+// (thridify-be#862, constants of the user rules notice). India keeps the K4 and
+// K5 wording and the three-month reminder; everywhere else has its own list and
+// its own laws, once a year. Change both places together.
 
 const CANONICAL = '/legal/platform-terms';
 
@@ -61,7 +65,19 @@ export default function PlatformTermsPage() {
         eyebrow="Legal"
         title="Thridify Platform Terms"
         breadcrumbLabel="Platform Terms"
-        effectiveDate={LEGAL_UPDATE_DATE}
+        effectiveDate={COUNTRY_TERMS_UPDATE_DATE}
+        note={
+          <>
+            On this date we changed section 5 (who bills you) and sections 8 and 9 (the rules for
+            content and the laws that apply in each country). If your account was opened before
+            this date, the changes apply to you 30 days after we tell you about them in Thridify
+            or by email. Until then, the terms you had before still apply. For customers in India
+            nothing changes, except that section 5 now says more clearly who bills you.{' '}
+            <LegalLink href="/legal/platform-terms/2026-11-02">
+              Read the previous wording of sections 5, 8 and 9
+            </LegalLink>
+          </>
+        }
       >
         <LegalSection title="1. About these terms" id="about">
           <RegionalEntityBlock />
@@ -178,8 +194,8 @@ export default function PlatformTermsPage() {
           <p>
             <strong>Paying us directly.</strong> If you buy a Plan, credits or services from us
             directly, you pay at checkout through the payment processor shown there (Razorpay
-            in India), in the currency shown there. The processor handles your payment details
-            under its own terms.
+            for payments in Indian rupees, Stripe for all other currencies), in the currency
+            shown there. The processor handles your payment details under its own terms.
             Your Order Form may set other payment terms, such as payment against an invoice.{' '}
             {BILLING_AGENCY_SENTENCE}
           </p>
@@ -284,9 +300,13 @@ export default function PlatformTermsPage() {
         <LegalSection title="8. Rules for content you put on Thridify" id="rules">
           <p>
             You are responsible for everything you upload, publish or host through Thridify,
-            including content your own visitors or staff add. You must not use Thridify, and
-            must not let anyone use your account or site, to host, display, upload, change,
-            publish, send, store or share anything that:
+            including content your own visitors or staff add. Which list of rules applies to
+            you depends on the country of your billing address (see section 1).
+          </p>
+          <p>
+            <strong>Customers in India.</strong> You must not use Thridify, and must not let
+            anyone use your account or site, to host, display, upload, change, publish, send,
+            store or share anything that:
           </p>
           <ol className="list-decimal pl-5 space-y-2">
             <li>belongs to someone else and that you have no right to use;</li>
@@ -321,14 +341,87 @@ export default function PlatformTermsPage() {
             <li>breaks any law in force.</li>
           </ol>
           <p>
+            <strong>Customers everywhere else.</strong> You must not use Thridify, and must not
+            let anyone use your account or site, to store, publish or share anything that:
+          </p>
+          <ol className="list-decimal pl-5 space-y-2">
+            <li>belongs to someone else, if you have no right to use it;</li>
+            <li>infringes a copyright, trademark, patent, design or other right;</li>
+            <li>
+              sexually exploits children or harms them in any other way, including in images made
+              with AI;
+            </li>
+            <li>
+              shows a person naked or in a sexual way without their consent, whether the image is
+              real or fake;
+            </li>
+            <li>is obscene or pornographic, or invades someone&rsquo;s privacy;</li>
+            <li>
+              threatens, bullies or harasses anyone, or stirs up hatred or violence against
+              people because of who they are;
+            </li>
+            <li>
+              pretends to come from another person or business, or tries to deceive people in some
+              other way;
+            </li>
+            <li>
+              promotes violence, terrorism, money laundering, illegal gambling or any other
+              crime;
+            </li>
+            <li>
+              contains a virus or other code meant to damage, disrupt or break into a computer
+              system; or
+            </li>
+            <li>breaks any other law that applies to it.</li>
+          </ol>
+          <p>
             <strong>What we can do.</strong> If you break these rules, our privacy policy or
             these terms, we can suspend or end your access immediately, and remove or disable
-            access to the content, or both. If the content breaks the law, you may face
-            penalties under the Information Technology Act, 2000 and other laws. If the breach
-            is an offence that the law requires us to report, for example under the Bharatiya
-            Nagarik Suraksha Sanhita, 2023 or the Protection of Children from Sexual Offences
-            Act, 2012, we will report it to the authorities. We remind all users of these rules
-            at least once every three months.
+            access to the content, or both. Outside India, the person who posted unlawful content
+            can also face claims in court, fines or prison. Depending on your country, this
+            applies too:
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>India:</strong> if the content breaks the law, you may face penalties under
+              the Information Technology Act, 2000 and other laws. If the breach is an offence
+              that the law requires us to report, for example under the Bharatiya Nagarik
+              Suraksha Sanhita, 2023 or the Protection of Children from Sexual Offences Act,
+              2012, we will report it to the authorities.
+            </li>
+            <li>
+              <strong>European Union:</strong> if we remove your content or limit your access, we
+              tell you why and how you can challenge it, as the EU Digital Services Act
+              (Regulation (EU) 2022/2065) requires. Anyone can report illegal content on Thridify
+              to us. If we suspect a crime that threatens someone&rsquo;s life or safety, we must
+              tell the authorities, and we do. If you think we have broken the Digital Services
+              Act, you can complain to the Digital Services Coordinator of your country.
+            </li>
+            <li>
+              <strong>United Kingdom:</strong> if we remove your content or limit your access in
+              breach of these terms, you have the right to bring a claim for breach of contract.
+              Anyone can report illegal content on Thridify to us. The Online Safety Act 2023
+              requires us to act on illegal content once we know about it, and to report child
+              sexual abuse material to the National Crime Agency.
+            </li>
+            <li>
+              <strong>Canada:</strong> if a copyright owner sends us a notice about content on
+              your account, the Copyright Act requires us to pass it on to you and to keep a
+              record of it for at least six months. A notice does not mean that a court has found
+              you did anything wrong. The law also requires us to report child sexual abuse and
+              exploitation material, and we do. We may report other serious crimes too.
+            </li>
+            <li>
+              <strong>The United States and every other country:</strong> our policy is to close
+              accounts that repeatedly infringe copyright. The law requires us to report child
+              sexual abuse material to the authorities, and we do. We may report other serious
+              crimes too.
+            </li>
+          </ul>
+          <p>
+            <strong>Reminders.</strong> We remind users in India of these rules at least once
+            every three months. Everywhere else, we show them once a year, and again when they
+            change.
           </p>
         </LegalSection>
 
@@ -336,15 +429,49 @@ export default function PlatformTermsPage() {
           <p>
             Some Thridify features create or change images, video or audio with AI. You must not
             use them to make anything unlawful, including realistic fakes of real people or
-            events. Misusing them can lead to penalties under the Information Technology Act,
-            2000, the Bharatiya Nyaya Sanhita, 2023, the Protection of Children from Sexual
-            Offences Act, 2012, the Representation of the People Act, 1951, the Indecent
-            Representation of Women (Prohibition) Act, 1986, the Sexual Harassment of Women at
-            Workplace (Prevention, Prohibition and Redressal) Act, 2013 and the Immoral Traffic
-            (Prevention) Act, 1956. If you misuse them we may remove the content at once,
-            suspend or close your account (keeping the evidence), tell a victim who complains
-            who you are where the law allows, and report offences to the authorities. Do not
-            remove labels or metadata that mark content as AI-generated.
+            events. The laws on this differ by country:
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>India:</strong> misusing them can lead to penalties under the Information
+              Technology Act, 2000, the Bharatiya Nyaya Sanhita, 2023, the Protection of Children
+              from Sexual Offences Act, 2012, the Representation of the People Act, 1951, the
+              Indecent Representation of Women (Prohibition) Act, 1986, the Sexual Harassment of
+              Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 and the
+              Immoral Traffic (Prevention) Act, 1956. We may also tell a victim who complains who
+              you are where the law allows.
+            </li>
+            <li>
+              <strong>European Union:</strong> if you publish an image, video or audio made or
+              changed with AI that looks like a real person, object, place or event and could
+              pass as genuine, the EU AI Act (Regulation (EU) 2024/1689) requires you to say that
+              it was made with AI.
+            </li>
+            <li>
+              <strong>United Kingdom:</strong> in England and Wales, the Sexual Offences Act 2003
+              makes it a crime to share an intimate image of a person without their consent, to
+              threaten to share one, or to make a fake one without their consent. The law on child
+              sexual abuse images also covers images made with AI. Scotland and Northern Ireland
+              have their own laws on this.
+            </li>
+            <li>
+              <strong>Canada:</strong> the Criminal Code makes it a crime to share an intimate
+              image of a person without their consent, and since 2026 that includes realistic
+              fakes made with AI. Its rules on child sexual abuse and exploitation material also
+              cover images made by computer.
+            </li>
+            <li>
+              <strong>The United States and every other country:</strong> in the United States,
+              publishing an intimate image of a person without their consent can be a crime under
+              the TAKE IT DOWN Act, and that includes fakes made with AI. US law on child sexual
+              abuse images also covers images made or changed by computer. Many other countries
+              have similar laws, and you must follow the law of the country you are in.
+            </li>
+          </ul>
+          <p>
+            If you misuse these features we may remove the content at once, suspend or close your
+            account (keeping the evidence), and report offences to the authorities. Do not remove
+            labels or metadata that mark content as AI-generated.
           </p>
         </LegalSection>
 
