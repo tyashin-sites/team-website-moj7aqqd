@@ -124,6 +124,23 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+// Low-cost modelling: what to check, and how to lower the cost without
+// lowering the model (aapastech/tyashin-platform#266). No prices here.
+const MODELLING_PRICE_ARTICLE =
+  '/blog/3d-modelling-price-what-product-brands-really-pay-and-why-quotes-differ-so-much';
+const LOW_COST_CHECKS: string[] = [
+  'GLB for the web and USDZ for iPhone AR, both included.',
+  'Real dimensions, so the product stands at true size in a room.',
+  'Separate materials, so a finish can change without a rebuild.',
+  'A revision round written into the quote.',
+  'Ownership of the files once you have paid.',
+];
+const LOWER_THE_COST: string[] = [
+  'Send good photos from every side, with measurements.',
+  'Group similar products, so shared parts are built once.',
+  'Reuse one model for all its finishes instead of ordering one per colour.',
+];
+
 const WEDGE_STEPS: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Sofa,
@@ -267,6 +284,48 @@ export default function ThreeDModellingServicePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* LOW COST — what to check before choosing (#266) */}
+      <section id="low-cost-3d-modelling" className="section scroll-mt-20 bg-surface">
+        <div className="container-x">
+          <div className="max-w-3xl mb-10">
+            <p className="eyebrow">Before you choose</p>
+            <h2 className="tt-2">Low cost 3D modelling services: what to check before you choose</h2>
+            <p className="mt-4 lead">
+              A cheap model that fails in AR gets paid for twice: once to the first studio and
+              once to the one that rebuilds it. Ask for these five things in writing before you
+              compare quotes.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="card p-7">
+              <h3 className="font-heading text-lg font-semibold tracking-tight mb-4">What to ask for</h3>
+              <ul className="space-y-2 list-disc pl-5 text-sm text-foreground/70 leading-relaxed">
+                {LOW_COST_CHECKS.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="card p-7">
+              <h3 className="font-heading text-lg font-semibold tracking-tight mb-4">How to lower the cost</h3>
+              <ul className="space-y-2 list-disc pl-5 text-sm text-foreground/70 leading-relaxed">
+                {LOWER_THE_COST.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-8">
+            {/* /blog is platform-served: plain <a>, not <Link>. */}
+            <a
+              href={MODELLING_PRICE_ARTICLE}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5 transition-all"
+            >
+              3D modelling price: what product brands really pay <ArrowRight className="w-4 h-4" aria-hidden />
+            </a>
           </div>
         </div>
       </section>

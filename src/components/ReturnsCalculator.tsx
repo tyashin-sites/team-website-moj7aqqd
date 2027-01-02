@@ -6,7 +6,9 @@
  * The visitor supplies THEIR numbers (orders, order value, return rate, cost
  * per return, conversion). The only assumptions are the two sliders, both
  * labelled as the reader's own assumptions: the returns reduction defaults
- * to 40% (slider 10–75%) and the conversion uplift to +50%. No Thridify
+ * to 10% (slider 0–75%) and the conversion uplift to +10% (slider 0–200%).
+ * The defaults are low on purpose (aapastech/tyashin-platform#266): 40% and
+ * +50% read as promises. They are starting points, not results. No Thridify
  * performance figure is cited (WCR-026: none has a citable source).
  * Nothing here is presented as a guarantee — see the copy around it.
  */
@@ -53,14 +55,17 @@ function Field({
 const inputCls =
   "w-full rounded-xl border border-foreground/15 bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition tt-mono";
 
+export const DEFAULT_RETURNS_REDUCTION = 10;
+export const DEFAULT_CONVERSION_UPLIFT = 10;
+
 export function ReturnsCalculator() {
   const [currency, setCurrency] = useState<Currency>("USD");
   const [orders, setOrders] = useState(400);
   const [aov, setAov] = useState(900);
   const [returnRate, setReturnRate] = useState(20);
   const [returnCost, setReturnCost] = useState(120);
-  const [reduction, setReduction] = useState(40);
-  const [convUplift, setConvUplift] = useState(50);
+  const [reduction, setReduction] = useState(DEFAULT_RETURNS_REDUCTION);
+  const [convUplift, setConvUplift] = useState(DEFAULT_CONVERSION_UPLIFT);
 
   const r = useMemo(() => {
     const returnsNow = orders * (returnRate / 100);
@@ -148,11 +153,11 @@ export function ReturnsCalculator() {
           </Field>
           <Field
             label={`Expected returns reduction: ${reduction}%`}
-            hint="Your assumption. 40% is only a starting point."
+            hint={`Your assumption. ${DEFAULT_RETURNS_REDUCTION}% is a starting point, not a result.`}
           >
             <input
               type="range"
-              min={10}
+              min={0}
               max={75}
               step={5}
               value={reduction}
@@ -162,11 +167,11 @@ export function ReturnsCalculator() {
           </Field>
           <Field
             label={`Expected conversion uplift: +${convUplift}%`}
-            hint="Your assumption. +50% is only a starting point."
+            hint={`Your assumption. +${DEFAULT_CONVERSION_UPLIFT}% is a starting point, not a result.`}
           >
             <input
               type="range"
-              min={10}
+              min={0}
               max={200}
               step={10}
               value={convUplift}

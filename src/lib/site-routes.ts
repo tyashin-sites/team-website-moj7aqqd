@@ -65,6 +65,9 @@ export const LAST_MODIFIED: Record<string, string> = {
   "/360-product-viewer": "2027-01-02",
   "/industries/furniture": "2027-01-02",
   "/integrations/shopify": "2027-01-02",
+  // aapastech/tyashin-platform#266
+  "/resources/roi-of-3d-and-ar-commerce": "2027-01-02",
+  "/services/3d-modelling": "2027-01-02",
 };
 
 /**
