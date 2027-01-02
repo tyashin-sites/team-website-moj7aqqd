@@ -65,7 +65,7 @@ test('modelling page has the low-cost section, a link to the price article and n
   assert.doesNotMatch(section + modelling.split('LOW COST')[1].split('THE WEDGE')[0], /[$€£₹]\s?\d|\bfree\b/i);
 });
 
-test('the four blog covers are listed for generate-og and exist', () => {
+test('the four marketing-made blog covers are not duplicated in /og (issue 266 scope change)', () => {
   const covers = JSON.parse(read('scripts/blog-covers.json')).map((c) => c.file);
   for (const f of [
     'blog-3d-modelling-with-ai.png',
@@ -73,7 +73,7 @@ test('the four blog covers are listed for generate-og and exist', () => {
     'blog-3d-renders-with-ai.png',
     'blog-kitchen-renders-with-ai.png',
   ]) {
-    assert.ok(covers.includes(f), f);
-    assert.ok(existsSync(new URL(`../public/og/${f}`, import.meta.url)), `public/og/${f}`);
+    assert.ok(!covers.includes(f), f);
+    assert.ok(!existsSync(new URL(`../public/og/${f}`, import.meta.url)), `public/og/${f}`);
   }
 });
