@@ -283,7 +283,7 @@ export default function ArViewerPage() {
               { href: '/3d-product-configurator', t: '3D product configurator', b: 'Let them specify it, then place it.' },
               { href: '/room-visualizer', t: '3D room visualizer', b: 'AR of the whole composed room, not one product.' },
               { href: '/device-compatibility', t: 'Device compatibility', b: 'What supports AR, and what falls back.' },
-              { href: '/industries/furniture', t: 'AR for furniture', b: 'The category AR was made for.' },
+              { href: '/industries/furniture', t: '3D furniture configurator', b: 'Configure the piece, then place it with AR.' },
             ].map((r) => (
               <li key={r.href}>
                 <Link

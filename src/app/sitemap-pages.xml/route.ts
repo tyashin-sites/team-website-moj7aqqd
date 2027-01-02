@@ -45,8 +45,9 @@ function escapeXml(value: string): string {
 const PLATFORM_LISTED_PATHS = new Set(["/blog"]);
 
 export function GET(): Response {
-  // No <lastmod>: the site has no per-page change dates, and the build date
-  // would tell Google every page changed on every deploy.
+  // <lastmod> only for pages with a recorded content change (LAST_MODIFIED in
+  // lib/site-routes.ts). Never the build date: it would tell Google every page
+  // changed on every deploy.
 
   const urls = getSiteRoutes()
     // /blog is served by the Tyashin platform's blog plugin, which lists it in
@@ -75,6 +76,7 @@ export function GET(): Response {
       return [
         "  <url>",
         `    <loc>${loc}</loc>`,
+        ...(route.lastModified ? [`    <lastmod>${route.lastModified}</lastmod>`] : []),
         `    <changefreq>${route.changeFrequency}</changefreq>`,
         `    <priority>${route.priority.toFixed(1)}</priority>`,
         ...videoLines,

@@ -8,20 +8,22 @@ import { getPageVideo, videoObjectLd } from '@/lib/page-videos';
 import { Reveal } from '@/components/Reveal';
 import { CANONICAL_METRICS } from '@/lib/industries';
 import { calendlyHref } from '@/lib/calendly';
+import { TERM_LINKS, PRIORITY_PAGES_REVIEWED } from '@/lib/priority-terms';
 
 /**
- * /360-product-viewer — owns the viewer cluster: "360 product viewer",
- * "360 degree product view", "3D product viewer", "3D viewer for website".
+ * /360-product-viewer — owns the 360 cluster: "360 product viewer",
+ * "360 degree product view", "360 viewer for website".
  *
- * Deliberately ONE page rather than two: "360 viewer" and "3D product viewer"
- * are the same capability in different words, and splitting them would put two
- * thin pages of ours in competition for one intent.
+ * "3d product viewer" is owned by /glossary/3d-product-viewer, which Google
+ * already ranks higher for it (aapastech/tyashin-platform#265). This page
+ * keeps to 360 in its title and links there with the anchor "3D product
+ * viewer", so the two pages do not compete.
  */
 
 const PATH = '/360-product-viewer';
 const pageVideo = getPageVideo(PATH);
 const CALENDLY = calendlyHref('360-product-viewer');
-const UPDATED = '2026-09-19';
+const UPDATED = PRIORITY_PAGES_REVIEWED;
 
 /** The three things people mean when they say "360 viewer" — named honestly. */
 const KINDS = [
@@ -94,16 +96,14 @@ const FAQS = [
 ];
 
 export const metadata = pageMetadata({
-  title: '360° Product Viewer & 3D Viewer for Websites',
+  title: '360° Product Viewer for Websites',
   description:
     'Add a 360° product viewer to your store: free-orbit real-time 3D, geometry hotspots, compressed assets that load on mobile data, and the same model feeding AR. No app, no plugin for the shopper.',
   keywords: [
     '360 product viewer',
     '360 viewer',
-    '3D viewer',
-    '3D product viewer',
     '360 degree product view',
-    '3D viewer for website',
+    '360 viewer for website',
     'interactive product viewer',
     'WebGL product viewer',
   ],
@@ -203,7 +203,12 @@ export default function ViewerPage() {
             <h2 className="tt-2">&ldquo;360° viewer&rdquo; means at least three things. They are not equivalent.</h2>
             <p className="mt-4 text-foreground/70 leading-relaxed">
               Worth knowing which one a vendor is quoting you for, because the cost, the build time
-              and the ceiling are completely different.
+              and the ceiling are completely different. For the full guide to the real-time kind,
+              read{' '}
+              <Link href={TERM_LINKS.viewer.href} className="font-semibold text-primary hover:underline">
+                {TERM_LINKS.viewer.anchor}
+              </Link>
+              .
             </p>
           </div>
           <ol className="grid md:grid-cols-3 gap-5">

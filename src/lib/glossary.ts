@@ -58,7 +58,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: '3d-product-viewer',
     term: '3D product viewer',
-    aka: ['360° product viewer', '3D viewer'],
+    aka: ['3D viewer', 'interactive 3D viewer'],
     short:
       'A 3D product viewer is an interactive, rotatable 3D model embedded on a product page so shoppers can spin, zoom and inspect a product from every angle.',
     body: [
@@ -68,7 +68,10 @@ export const GLOSSARY: GlossaryTerm[] = [
     whyItMatters:
       'Inspection builds confidence. A shopper who can turn the product over and zoom in on the finish has fewer reasons to guess.',
     related: ['3d-product-configurator', 'hotspots', 'webgl', 'gltf-glb'],
-    seeAlso: [{ label: '3D 360° Viewer', href: '/platform#viewer' }],
+    seeAlso: [
+      { label: '3D 360° Viewer', href: '/platform#viewer' },
+      { label: '360° product viewer', href: '/360-product-viewer' },
+    ],
   },
   {
     slug: 'webar',

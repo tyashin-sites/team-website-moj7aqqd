@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TERM_LINKS } from '@/lib/priority-terms';
 import { ShopifyAppNote } from '@/components/ShopifyAppNote';
 import { WooCommercePluginNote } from '@/components/WooCommercePluginNote';
 import { ArrowRight } from 'lucide-react';
@@ -276,7 +277,15 @@ export default function ConfiguratorPage() {
               </p>
               <p>
                 It matters most where a photo per combination is impossible: furniture, kitchens,
-                doors and windows, luggage, lighting. For the longer explanation, read{' '}
+                doors and windows, luggage, lighting. See the{' '}
+                <Link href={TERM_LINKS.furniture.href} className="text-primary underline underline-offset-4">
+                  {TERM_LINKS.furniture.anchor}
+                </Link>{' '}
+                for sofas, beds and storage, or the{' '}
+                <Link href={TERM_LINKS.shopify.href} className="text-primary underline underline-offset-4">
+                  {TERM_LINKS.shopify.anchor}
+                </Link>{' '}
+                if your store runs there. For the longer explanation, read{' '}
                 <Link
                   href="/blog/what-is-a-3d-product-configurator-a-complete-guide-for-modern-e-commerce-brands"
                   className="text-primary underline underline-offset-4"

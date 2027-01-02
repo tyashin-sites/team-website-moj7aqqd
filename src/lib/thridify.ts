@@ -133,7 +133,7 @@ export const DEFAULT_VARIANT_BY_PREVIEW: Record<string, string> = {
 
 /** Industry slug → live experience preview id (undefined = keep placeholder). */
 export const INDUSTRY_EXPERIENCE: Record<string, string | undefined> = {
-  furniture: EXP.deringLounger,
+  furniture: EXP.veronaSofa, // a sofa buyers configure: leathers, sizes, arms, base (tyashin-platform#265)
   'modular-kitchens': EXP.napaKitchen,
   'doors-and-windows': EXP.door,
   'prefab-structures': EXP.realisticRoom,
