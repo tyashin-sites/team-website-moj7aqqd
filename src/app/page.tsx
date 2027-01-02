@@ -30,6 +30,7 @@ import { CTABand } from '@/components/signature/CTABand';
 import { SITE_URL } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
 import { calendlyHref } from '@/lib/calendly';
+import { TERM_LINKS } from '@/lib/priority-terms';
 
 export const metadata = pageMetadata({
   title: 'Thridify — 3D Product Configurator & AR Commerce Platform',
@@ -228,6 +229,22 @@ export default function HomePage() {
             <ShopifyAppNote />
             <WooCommercePluginNote />
           </div>
+          {/* Exact-anchor links to the pages that own these terms (lib/priority-terms.ts). */}
+          <p className="mt-6 text-sm text-foreground/70">
+            Popular starting points:{' '}
+            <Link href={TERM_LINKS.furniture.href} className="font-semibold text-primary hover:underline">
+              {TERM_LINKS.furniture.anchor}
+            </Link>
+            ,{' '}
+            <Link href={TERM_LINKS.shopify.href} className="font-semibold text-primary hover:underline">
+              {TERM_LINKS.shopify.anchor}
+            </Link>{' '}
+            and{' '}
+            <Link href={TERM_LINKS.viewer.href} className="font-semibold text-primary hover:underline">
+              {TERM_LINKS.viewer.anchor}
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

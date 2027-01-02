@@ -39,6 +39,7 @@ import { pageMetadata } from '@/lib/seo';
 import { ORG_ID } from '@/lib/schema';
 import { calendlyHref } from '@/lib/calendly';
 import { StartFreeCtas } from '@/components/StartFreeCtas';
+import { FURNITURE_GUIDE, TERM_LINKS, PRIORITY_PAGES_REVIEWED } from '@/lib/priority-terms';
 
 const SITE_URL =
   process.env.SITE_URL ?? 'https://team-website-moj7aqqd.sites.tyashin.com';
@@ -106,6 +107,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
   const canonicalUrl = `${SITE_URL}/industries/${ind.slug}`;
   const HeroIcon = INDUSTRY_ICON[ind.icon];
+  // "3d furniture configurator" is owned by /industries/furniture, so that page
+  // carries the "best" and "what's new" sections (lib/priority-terms.ts).
+  const termGuide = ind.slug === 'furniture' ? FURNITURE_GUIDE : null;
 
   // ── JSON-LD (addendum §3b): Service + FAQPage + BreadcrumbList ──────────
   const serviceLd = {
@@ -222,6 +226,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           ...(pageVideo ? [{ id: 'video', label: 'Video' }] : []),
           ...(roomFilm ? [{ id: 'room-film', label: 'In a room' }] : []),
           { id: 'how-it-works', label: 'How it works' },
+          ...(termGuide ? [{ id: 'choose', label: 'How to choose' }, { id: 'whats-new', label: 'What’s new' }] : []),
           { id: 'impact', label: 'The impact' },
           { id: 'faq', label: 'FAQ' },
           { id: 'related', label: 'Related' },
@@ -278,6 +283,73 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
         </section>
+      ) : null}
+
+      {/* HOW TO CHOOSE + WHAT'S NEW: the "best" and "latest" versions of the
+          page's head term, kept on this page (tyashin-platform#265). */}
+      {termGuide ? (
+        <>
+          <section id="choose" className="section scroll-mt-20">
+            <div className="container-x">
+              <div className="max-w-3xl mb-8">
+                <p className="eyebrow">Buyer’s checklist</p>
+                <h2 className="tt-2">{termGuide.choose.heading}</h2>
+                <p className="mt-4 text-foreground/75 leading-relaxed">{termGuide.choose.intro}</p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[44rem] text-left text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b border-foreground/15">
+                      <th scope="col" className="py-3 pr-5 font-semibold">What to check</th>
+                      <th scope="col" className="py-3 pr-5 font-semibold">Why it matters</th>
+                      <th scope="col" className="py-3 font-semibold">How to test it</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {termGuide.choose.rows.map((r) => (
+                      <tr key={r.check} className="border-b border-foreground/10 align-top">
+                        <th scope="row" className="py-3 pr-5 font-semibold">{r.check}</th>
+                        <td className="py-3 pr-5 text-foreground/75">{r.why}</td>
+                        <td className="py-3 text-foreground/75">{r.test}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-6 text-sm text-foreground/70 max-w-3xl">
+                Selling on Shopify? See the{' '}
+                <Link href={TERM_LINKS.shopify.href} className="font-semibold text-primary hover:underline">
+                  {TERM_LINKS.shopify.anchor}
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+
+          <section id="whats-new" className="section pt-0 scroll-mt-20">
+            <div className="container-x">
+              <div className="max-w-3xl mb-8">
+                <p className="eyebrow">Latest</p>
+                <h2 className="tt-2">{termGuide.whatsNew.heading}</h2>
+                <p className="mt-4 text-foreground/75 leading-relaxed">{termGuide.whatsNew.intro}</p>
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {termGuide.whatsNew.items.map((n) => (
+                  <li key={n.when} className="card p-6">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">{n.when}</p>
+                    <p className="mt-2 text-foreground/75 leading-relaxed">{n.text}</p>
+                    {n.link ? (
+                      <Link href={n.link.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5 transition-all">
+                        {n.link.label} <ArrowRight className="w-4 h-4" aria-hidden />
+                      </Link>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-foreground/60">Last reviewed {PRIORITY_PAGES_REVIEWED}.</p>
+            </div>
+          </section>
+        </>
       ) : null}
 
       {/* OUTCOMES — canonical metric set ONLY (§7.2), industry-framed */}

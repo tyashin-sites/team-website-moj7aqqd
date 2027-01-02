@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TERM_LINKS } from '@/lib/priority-terms';
 import { ArrowRight } from 'lucide-react';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { breadcrumbLd, webPageLd, type LdNode } from '@/lib/knowledge-graph';
@@ -540,6 +541,13 @@ export default function RoomVisualizerPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-foreground/70">
+            Furnishing the room piece by piece? Start with a{' '}
+            <Link href={TERM_LINKS.furniture.href} className="font-semibold text-primary hover:underline">
+              {TERM_LINKS.furniture.anchor}
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

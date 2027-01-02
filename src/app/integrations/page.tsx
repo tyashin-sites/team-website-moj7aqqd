@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TERM_LINKS } from '@/lib/priority-terms';
 import { ShopifyAppNote } from '@/components/ShopifyAppNote';
 import { WooCommercePluginNote } from '@/components/WooCommercePluginNote';
 import {
@@ -132,6 +133,13 @@ export default function IntegrationsIndexPage() {
               <ShopifyAppNote text="New: Thridify is live on the Shopify App Store." />
               <WooCommercePluginNote text="New: the free Thridify plugin for WooCommerce." />
             </div>
+            <p className="mt-5 text-sm text-foreground/70">
+              Most asked for: the{' '}
+              <Link href={TERM_LINKS.shopify.href} className="font-semibold text-primary hover:underline">
+                {TERM_LINKS.shopify.anchor}
+              </Link>
+              .
+            </p>
           </div>
 
           {/* Quick links to each integration page */}

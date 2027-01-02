@@ -19,6 +19,7 @@ import {
   SHOPIFY_INDUSTRIES,
   SHOPIFY_FAQS,
 } from '@/lib/shopify-app';
+import { SHOPIFY_GUIDE, TERM_LINKS, PRIORITY_PAGES_REVIEWED } from '@/lib/priority-terms';
 
 /**
  * /integrations/shopify — the canonical thridify.com page for the Thridify
@@ -40,10 +41,10 @@ import {
 
 const PATH = SHOPIFY_PAGE_PATH;
 const CALENDLY = calendlyHref('integrations-shopify');
-const UPDATED = '2026-11-03';
+const UPDATED = PRIORITY_PAGES_REVIEWED;
 const BLOG_HOWTO = '/blog/how-to-add-3d-and-ar-to-a-shopify-product-page';
 
-const TITLE = 'Shopify 3D Product Configurator & AR App';
+const TITLE = SHOPIFY_GUIDE.title;
 const DESCRIPTION =
   'Add a 3D product viewer, live 3D configurator and AR view in your room to Shopify product pages. No theme code edits. Free plan on the Shopify App Store.';
 
@@ -289,6 +290,57 @@ export default function ShopifyAppPage() {
         </div>
       </section>
 
+      {/* HOW TO CHOOSE + WHAT'S NEW: the "best" and "latest" versions of this
+          page's head term, kept on this page (tyashin-platform#265). */}
+      <section id="choose" className="section pt-0 scroll-mt-20">
+        <div className="container-x">
+          <div className="max-w-3xl mb-8">
+            <p className="eyebrow">Buyer’s checklist</p>
+            <h2 className="tt-2">{SHOPIFY_GUIDE.choose.heading}</h2>
+            <p className="mt-4 text-foreground/75 leading-relaxed">{SHOPIFY_GUIDE.choose.intro}</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[44rem] text-left text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-foreground/15">
+                  <th scope="col" className="py-3 pr-5 font-semibold">What to check</th>
+                  <th scope="col" className="py-3 pr-5 font-semibold">Why it matters</th>
+                  <th scope="col" className="py-3 font-semibold">How to test it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SHOPIFY_GUIDE.choose.rows.map((r) => (
+                  <tr key={r.check} className="border-b border-foreground/10 align-top">
+                    <th scope="row" className="py-3 pr-5 font-semibold">{r.check}</th>
+                    <td className="py-3 pr-5 text-foreground/75">{r.why}</td>
+                    <td className="py-3 text-foreground/75">{r.test}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="whats-new" className="section pt-0 scroll-mt-20">
+        <div className="container-x">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Latest</p>
+            <h2 className="tt-2">{SHOPIFY_GUIDE.whatsNew.heading}</h2>
+            <ul className="mt-6 space-y-4">
+              {SHOPIFY_GUIDE.whatsNew.items.map((n) => (
+                <li key={n.when}>
+                  <p className="text-sm font-semibold text-primary">{n.when}</p>
+                  <p className="mt-1 text-foreground/75 leading-relaxed">{n.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-foreground/75 leading-relaxed">{SHOPIFY_GUIDE.whatsNew.today}</p>
+            <p className="mt-4 text-sm text-foreground/60">Last reviewed {UPDATED}.</p>
+          </div>
+        </div>
+      </section>
+
       {/* INDUSTRIES */}
       <section id="industries" className="section bg-surface/50 border-y border-foreground/5 scroll-mt-20">
         <div className="container-x">
@@ -309,6 +361,13 @@ export default function ShopifyAppPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-foreground/70">
+            Selling sofas, beds or storage? See how a{' '}
+            <Link href={TERM_LINKS.furniture.href} className="font-semibold text-primary hover:underline">
+              {TERM_LINKS.furniture.anchor}
+            </Link>{' '}
+            handles fabrics, sizes and modules.
+          </p>
         </div>
       </section>
 

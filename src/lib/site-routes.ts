@@ -50,7 +50,22 @@ export interface SiteRoute {
   path: string;
   priority: number;
   changeFrequency: ChangeFrequency;
+  /** Date (YYYY-MM-DD) of the page's last real content change, when known. */
+  lastModified?: string;
 }
+
+/**
+ * Pages with a known content-change date. Set a date here only when the
+ * page's content really changed; a build date on every page would tell Google
+ * that everything changed on every deploy.
+ */
+export const LAST_MODIFIED: Record<string, string> = {
+  // aapastech/tyashin-platform#265 (lib/priority-terms.ts)
+  "/glossary/3d-product-viewer": "2027-01-02",
+  "/360-product-viewer": "2027-01-02",
+  "/industries/furniture": "2027-01-02",
+  "/integrations/shopify": "2027-01-02",
+};
 
 /**
  * Every STATIC indexable page in `src/app/**\/page.tsx`.
@@ -148,7 +163,9 @@ export function getSiteRoutes(): SiteRoute[] {
     ...GLOSSARY_ROUTES,
     ...INTEGRATION_ROUTES,
     ...COMPARE_ROUTES,
-  ];
+  ].map((route) =>
+    LAST_MODIFIED[route.path] ? { ...route, lastModified: LAST_MODIFIED[route.path] } : route,
+  );
 }
 
 /**
