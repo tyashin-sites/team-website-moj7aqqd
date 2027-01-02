@@ -37,7 +37,7 @@ export type Faq = { q: string; a: string };
 export const VIEWER_PAGE = {
   title: '3D Product Viewer: What It Is and How to Add One',
   h1: '3D product viewer',
-  liveCaption: 'This is a live 3D product viewer. Drag to turn the bottle, pinch or scroll to zoom.',
+  liveCaption: 'This is a live 3D product viewer. Drag to turn the sofa, pinch or scroll to zoom, and open Customize to change its colour.',
 
   compare: {
     heading: '3D product viewer vs 360 spin photos vs video',
@@ -58,7 +58,7 @@ export const VIEWER_PAGE = {
 
   howTo: {
     heading: 'How to add a 3D product viewer to your website',
-    intro: 'The steps are the same on every platform. Only the last one changes.',
+    intro: 'The steps are the same on every platform. Only step 3 changes.',
     steps: [
       {
         name: 'Get a 3D model of the product',
