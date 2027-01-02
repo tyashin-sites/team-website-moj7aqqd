@@ -28,7 +28,6 @@ export const ACCOUNT_FIXED_FURNITURE = '9bf923043d31e17975a130e25ac74c6c'; // fi
  *  checks every id against models.thridify.com. */
 export const EXP = {
   // --- showcase experiences (see SHOWCASE accounts above) ---
-  arloSofa: 'q2zws7', // Arlo Curved Sofa: fabrics, sizes, legs, cushions (movablefurniture)
   deringLounger: 'c-tyth', // Dering Lounger: arm side, base, seat, fabrics (movablefurniture)
   veronaSofa: 'txop68', // Verona Leather Sofa: leathers, sizes, arms, base (movablefurniture)
   napaKitchen: '$z6_bw', // Napa Courtyard Kitchen: looks, door style, hood, larder animation (fixedfurniture)
@@ -36,6 +35,8 @@ export const EXP = {
   // The Noorvale pieces in movablefurniture (Sahn rug /p/t1gp4z, Saelin lounge chair /p/x6z7cx) are
   // NOT embedded live: their lighting file is on assets.thridify.com, which only answers the admin
   // origin, so they render empty on thridify.com. The site shows stills of them (public/posters).
+  // The Arlo Curved Sofa (/p/q2zws7) was taken off the site on 2 Jan 2027: the CEO does not want it
+  // shown (28 Dec 2026). Use the velvet sofa below for sofa slots.
   velvetSofa: 'fzxh-c', // Purple Velvet Sofa: five sofa and pillow colours, plain studio backdrop (movablefurniture)
   // --- older store samples (kept for the verticals with no showcase experience yet) ---
   modernSofa: 'k5h0f_', // Store Modern Sofa (5 finishes) — flagship configure + AR
@@ -55,7 +56,6 @@ export const EXP = {
 /** The <thridify-view> viewer requires the product id (pid); preview-id alone
  *  throws "Product ID is required". Map every embedded preview id → its pid. */
 export const PID_BY_PREVIEW: Record<string, string> = {
-  'q2zws7': 'OPAA-ARLO',
   'c-tyth': 'OPAA-DERING',
   'txop68': 'OPAA-VERONA',
   '$z6_bw': 'ATL-NAPA',
@@ -95,7 +95,6 @@ export const PLACEHOLDER_POSTER = '/models/sheen-chair-poster.webp';
 export const POSTER_BY_PREVIEW: Record<string, string> = {
   // Showcase experiences: clean renders from the live viewer, no controls in the
   // picture (phones show them under a "View in 3D" button; public/posters).
-  'q2zws7': '/posters/arlo-curved-sofa-still.jpg',
   'c-tyth': '/posters/dering-lounger-still.jpg', // clean render at the viewer's default orbit, no UI (tyashin-platform#105)
   'txop68': '/posters/verona-leather-sofa-still.jpg',
   '$z6_bw': '/posters/napa-courtyard-kitchen-still.jpg',
@@ -106,7 +105,6 @@ export const POSTER_BY_PREVIEW: Record<string, string> = {
 /** Preview id → owning account, for experiences that live outside the site's
  *  connected account. Anything not listed resolves to THRIDIFY_ACCOUNT_ID. */
 export const ACCOUNT_BY_PREVIEW: Record<string, string> = {
-  'q2zws7': ACCOUNT_MOVABLE_FURNITURE,
   'c-tyth': ACCOUNT_MOVABLE_FURNITURE,
   'txop68': ACCOUNT_MOVABLE_FURNITURE,
   'fzxh-c': ACCOUNT_MOVABLE_FURNITURE,

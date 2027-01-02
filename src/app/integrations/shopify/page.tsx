@@ -204,7 +204,7 @@ export default function ShopifyAppPage() {
               aspect="aspect-[4/3]"
               modelLabel="Shopify product"
               priority
-              experiencePreviewId={EXP.arloSofa}
+              experiencePreviewId={EXP.velvetSofa}
             />
           </div>
         </div>

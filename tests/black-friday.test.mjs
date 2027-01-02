@@ -138,21 +138,21 @@ test('layout: a tag for every step, and the same rules as the copy', async () =>
   assert.doesNotMatch(text, /shopify/i);
 });
 
-test('page: three booking buttons share the campaign link; viewer is the Arlo sofa, deferred', async () => {
+test('page: three booking buttons share the campaign link; viewer is the velvet sofa, deferred', async () => {
   const { readFile } = await import('node:fs/promises');
   const page = await readFile(new URL('../src/app/black-friday/page.tsx', import.meta.url), 'utf8');
   assert.equal(page.match(/<BookCallButton /g).length, 3);
   assert.equal(page.match(/BLACK_FRIDAY_CALL_PATH\}/g).length, 1);
-  assert.match(page, /previewId=\{EXP\.arloSofa\}/);
+  assert.match(page, /previewId=\{EXP\.velvetSofa\}/);
   assert.match(page, /<DeferredExperience/);
   assert.match(page, /fitAuthoredView/);
   assert.doesNotMatch(page, /aspect-square/);
   assert.match(page, /export const dynamic = 'force-dynamic'/);
   assert.match(page, /index: false/);
   const lib = await readFile(new URL('../src/lib/thridify.ts', import.meta.url), 'utf8');
-  assert.match(lib, /arloSofa: 'q2zws7'/);
-  assert.match(lib, /'q2zws7': 'OPAA-ARLO'/);
-  assert.match(lib, /'q2zws7': ACCOUNT_MOVABLE_FURNITURE/);
+  assert.match(lib, /velvetSofa: 'fzxh-c'/);
+  assert.match(lib, /'fzxh-c': 'S3'/);
+  assert.match(lib, /'fzxh-c': ACCOUNT_MOVABLE_FURNITURE/);
   assert.match(lib, /ACCOUNT_MOVABLE_FURNITURE = 'ba821df5e38769800893b524e86f01be'/);
 });
 

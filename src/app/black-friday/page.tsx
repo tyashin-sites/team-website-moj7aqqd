@@ -110,7 +110,7 @@ export default function BlackFridayPage() {
               {/* Reserved box: wider than tall (a touch on phones, 4:3 from md), so the whole sofa is in frame
                   before anyone touches it; capped at ~55% of a phone's height. */}
               <DeferredExperience
-                previewId={EXP.arloSofa}
+                previewId={EXP.velvetSofa}
                 label="sofa"
                 fitAuthoredView
                 className="mx-auto aspect-[11/10] w-full max-h-[55svh] md:aspect-[4/3] rounded-lg border border-paper/15 bg-paper/[0.04] md:max-h-[560px] md:max-w-[640px]"

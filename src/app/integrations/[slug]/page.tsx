@@ -251,7 +251,7 @@ export default async function IntegrationPage({
               aspect="aspect-[4/3]"
               modelLabel={`${it.name} product`}
               priority
-              experiencePreviewId={EXP.arloSofa}
+              experiencePreviewId={EXP.velvetSofa}
             />
           </div>
         </div>

@@ -26,7 +26,7 @@ import {
 import { EXP } from "@/lib/thridify";
 
 // Platform Experience-pillar deep-dives → one live experience per capability.
-const PILLAR_EXPERIENCE: Record<string, string> = { viewer: EXP.flaconBottle, configurator: EXP.arloSofa, ar: EXP.veronaSofa };
+const PILLAR_EXPERIENCE: Record<string, string> = { viewer: EXP.flaconBottle, configurator: EXP.velvetSofa, ar: EXP.veronaSofa };
 import { CTABand } from "@/components/signature/CTABand";
 import { PILLARS, getPillar, topFeatures, type Pillar } from "@/lib/features";
 import { pageMetadata } from "@/lib/seo";
